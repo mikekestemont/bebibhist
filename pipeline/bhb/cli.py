@@ -151,6 +151,11 @@ def main(argv: list[str] | None = None) -> None:
     ccross.add_argument("--year", type=int, default=2024)
     ccross.add_argument("--threshold", type=float, default=None, help="score from which an article is proposed (default: crossref_candidates.THRESHOLD)")
 
+    ckbr = cands_sub.add_parser("kbr", help="candidates from KBR's Belgian Bibliography for one year, from the harvest on disk, for review (internal): build/candidates/kbr-<year>.csv, .jsonl and .ris, and kbr-report.md")
+    ckbr.add_argument("--year", type=int, default=2024)
+    ckbr.add_argument("--threshold", type=float, default=None, help="score from which a book is proposed (default: kbr_candidates.THRESHOLD)")
+    ckbr.add_argument("--fetch", action="store_true", help="ask KBR for the year of publication of the proposals not in the cache (one a second)")
+
     journals = sub.add_parser("journals", help="one name per journal (docs/JOURNAL_PROPOSAL.md)")
     journals_sub = journals.add_subparsers(dest="journals_command", required=True)
     journals_sub.add_parser("apply", help="resolve Ibid., write data/curated/journals.csv and the spelling map, give articles a journal id")
@@ -302,6 +307,11 @@ def main(argv: list[str] | None = None) -> None:
         from bhb.crossref_candidates import THRESHOLD
 
         _candidates_crossref(args.year, THRESHOLD if args.threshold is None else args.threshold)
+        return
+    if args.command == "candidates" and args.candidates_command == "kbr":
+        from bhb.kbr_candidates import THRESHOLD
+
+        _candidates_kbr(args.year, THRESHOLD if args.threshold is None else args.threshold, args.fetch)
         return
     if args.command == "identifiers" and args.identifiers_command == "kbr-harvest":
         from bhb.identifiers import USER_AGENT
@@ -951,11 +961,12 @@ def _write_candidates(out: Path, name: str, rows: list[dict]) -> None:
     (out / f"{name}.ris").write_text("".join(ris(row) for row in rows), encoding="utf-8")
     with (out / f"{name}.csv").open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["group", "score", "type", "authors", "editors", "title", "container", "series", "volume", "issue", "pages", "language",
+        writer.writerow(["group", "score", "type", "authors", "editors", "title", "container", "series", "volume", "issue", "pages", "publisher", "place", "year", "deposited", "language",
                          "language_suggested", "doi", "isbn", "issn", "reasons", "url"])
         for row in rows:
             writer.writerow([row["group"], row["score"], row["type"], *("; ".join(row.get(key, [])) for key in ("authors", "editors")),
-                             *(row.get(key, "") for key in ("title", "container", "series", "volume", "issue", "pages", "language", "language_suggested", "doi")),
+                             *(row.get(key, "") for key in ("title", "container", "series", "volume", "issue", "pages", "publisher", "place", "year", "deposited", "language",
+                                                            "language_suggested", "doi")),
                              *("; ".join(row.get(key, [])) for key in ("isbn", "issn", "reasons")), row["url"]])
 
 
@@ -1031,11 +1042,61 @@ def _candidates_crossref(year: int, threshold: float) -> None:
     print("\n".join(lines))
 
 
+def _candidates_kbr(year: int, threshold: float, fetch: bool) -> None:
+    from bhb.kbr import books, ermes, parse_ermes
+    from bhb.kbr_candidates import DEPOSITED_WITHIN, GROUP_A, SOURCE, TEST_YEARS, TRAIN_YEARS, Earlier, distinct, listed, publication, tokens
+    from bhb.vabb_candidates import by_language, candidate_row, candidates, known_from, measure, train
+
+    deposits = range(year, year + DEPOSITED_WITHIN + 1)
+    wanted = {*TRAIN_YEARS, *TEST_YEARS, *deposits}
+    pubs = {book.number: publication(book) for book in books(build_dir() / "external" / "kbr") if book.shelf_year in wanted}
+    taken = listed(read_jsonl(build_dir() / "records.jsonl"), pubs, build_dir() / "identifiers" / "kbr.csv")
+    known = Earlier(known_from(read_jsonl(build_dir() / "records.jsonl"), repo_root() / "data" / "curated" / "journals.csv"))
+    covered = frozenset([*TRAIN_YEARS, *TEST_YEARS])
+    evaluation, _ = measure(pubs, taken, known, TRAIN_YEARS, TEST_YEARS, tokens)
+    model = train(pubs, taken, known, covered, tokens)
+    found = distinct(candidates(pubs, model, threshold, known, frozenset(taken), set(deposits), tokens))
+    cache = build_dir() / "cache" / "kbr-ermes"
+    missing = [pub.id for pub, _ in found if not (cache / f"{pub.id}.xml.gz").exists()]
+    if fetch:
+        print(f"kbr: asking for {len(missing)} fuller records (one a second)", flush=True)
+        for number, key in enumerate(missing, 1):
+            ermes(key, cache)
+            if number % 250 == 0:
+                print(f"  {number}", flush=True)
+    rows, other = [], 0
+    for pub, value in found:
+        published = parse_ermes(ermes(pub.id, cache, offline=True) or "").year
+        if published not in (None, year):
+            other += 1
+            continue
+        row = {**candidate_row(pub, value, known, GROUP_A, SOURCE), "deposited": pub.year}
+        row.pop("year")
+        rows.append({**row, **({"year": published} if published else {})})
+    out = build_dir() / "candidates"
+    out.mkdir(parents=True, exist_ok=True)
+    # Internal, for review in the same inbox as VABB's: not on the site, not in a release.
+    _write_candidates(out, f"kbr-{year}", rows)
+    unknown = sum("year" not in row for row in rows)
+    counts = {year: {"A": sum(row["group"] == "A" for row in rows), "B": sum(row["group"] == "B" for row in rows), **by_language(rows)}}
+    lines = [
+        "# KBR candidates", "",
+        f"Books of the legal deposit. Measured on the deposits of {TEST_YEARS.start} ({evaluation.test} books, {evaluation.test_positive} listed), trained on those of "
+        f"{TRAIN_YEARS.start}–{TRAIN_YEARS.stop - 1} ({evaluation.train}, {evaluation.train_positive}). Average precision {evaluation.average_precision:.2f}.", "",
+        *_measure_table(evaluation.rows), "",
+        *_language_table(counts), "",
+        f"Deposited {deposits.start}–{deposits.stop - 1}, from a score of {threshold:.2f}: {len(found)}; {other} published in another year (left out), "
+        f"{len(rows) - unknown} in {year}, {unknown} of a year not known yet (`--fetch`). In `kbr-{year}.csv`, `.jsonl` and `.ris` (for review, internal).",
+    ]
+    (out / "kbr-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
 def _candidates_vabb(threshold: float, years: list[int] | None = None) -> None:
     from collections import Counter
 
     from bhb.vabb import load
-    from bhb.vabb_candidates import CANDIDATE_YEARS, TEST_YEARS, TRAIN_YEARS, by_language, candidate_row, candidates, known_from, labels, measure, train
+    from bhb.vabb_candidates import CANDIDATE_YEARS, TEST_YEARS, TRAIN_YEARS, by_language, candidate_row, candidates, known_from, labels, measure, not_in, train
 
     pubs = load(build_dir() / "external")
     missing = [year for year in years or CANDIDATE_YEARS if not any(pub.year == year for pub in pubs.values())]
@@ -1051,11 +1112,15 @@ def _candidates_vabb(threshold: float, years: list[int] | None = None) -> None:
     model = train(pubs, listed, known)
     out = build_dir() / "candidates"
     out.mkdir(parents=True, exist_ok=True)
-    counts = {}
+    counts, in_crossref = {}, {}
     # One file a year, for review in a Zotero inbox once the Commission's Zotero library is set up (Mike, 11 Nov 2026).
     # Internal: neither the site nor the data release carries the candidates.
     for year in years:
         rows = [candidate_row(pub, score, known) for pub, score in candidates(pubs, model, threshold, known, frozenset(listed), {year})]
+        # An article Crossref's list of the year already proposes (bhb candidates crossref) goes in once, from there.
+        crossref = [json.loads(line) for name in (f"crossref-{year}", f"crossref-{year}-reviews") if (out / f"{name}.jsonl").exists()
+                    for line in (out / f"{name}.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        rows, in_crossref[year] = not_in(rows, crossref)
         counts[year] = {"A": 0, "B": 0, **Counter(row["group"] for row in rows), **by_language(rows)}
         _write_candidates(out, f"vabb-{year}", rows)
     lines = [
@@ -1068,6 +1133,8 @@ def _candidates_vabb(threshold: float, years: list[int] | None = None) -> None:
         *_language_table(counts), "",
         f"Candidates from a score of {threshold:.2f}, in `vabb-<year>.csv`, `.jsonl` and `.ris` (for review, internal); the publications already "
         "matched to an entry are left out." + (f" Not in VABB's open data yet: {', '.join(map(str, missing))}." if missing else ""),
+        *([f"Left out because Crossref's list of the year has the same DOI: "
+           + ", ".join(f"{count} of {year}" for year, count in in_crossref.items() if count) + "."] if any(in_crossref.values()) else []),
     ]
     (out / "vabb-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))

@@ -584,10 +584,11 @@ Bibliography (VABB-SHW, CC BY 4.0) that the bibliography would include. The list
 the Commission's Zotero library once that is set up, where an editor reviews it (Mike, 11 Nov 2026). It is not shown on
 the site and not put in a data release.
 
-- **Data.** Edition 15 (2014–2023) has no publication of 2024. Edition 16 covers 2015–2024 (ECOOM's FAQ); on 25 Nov 2026
-  it was not on Zenodo, but ECOOM's public portal (anet.be/opac/opacvabbg) already had 2024 ("belg*": 459 titles of 2024,
-  520 of 2023, none of 2025). The last five editions came between 26 Nov and 23 Dec. Put its CSVs in
-  `build/external/vabb-16`, run `bhb identifiers vabb`, then `bhb candidates vabb --year 2024`.
+- **Data.** Edition 16 (2015–2024) was published on Zenodo on 30 Nov 2026 (10.5281/zenodo.24680339) and is read from
+  `build/external/vabb-16` since 6 Dec 2026: 8,925 publications of 2024; 2023 grew from 8,148 in edition 15 to 9,752, 2022
+  from 10,006 to 10,495. Same files and columns as edition 15, plus `mergecolumn` (unused) in the standard numbers.
+  With it `bhb identifiers vabb` accepts 8,416 matches (8,357 with edition 15): 66 gained, 55 of them of 2020–2021, 7
+  lost and 66 moved to another VABB record (records VABB revised or merged); compare before a release.
 - **Model** (`bhb/vabb_candidates.py`): the logistic regression of 1 and 11 Nov, unchanged. It is measured on 2018–2021,
   the four most recent complete volumes, trained on 2000–2017 (before: on 2006–2008), then trained on 2000–2021.
 - **Measured** (42,593 VABB publications of 2018–2021, 2,018 matched to an entry): average precision 0.50. From 0.5 it
@@ -625,16 +626,20 @@ the site and not put in a data release.
 - **Recurring journals.** 60 % of the Dutch articles of 2018–2021 are in 144 journals found in at least three of the four
   volumes, 93 % of them without a DOI; 48 % of the French ones in 95 journals, 77 % without.
 - **A newest year is incomplete.** Of the publications of 2017 the bibliography lists, edition IX, whose newest year was 2017,
-  had 445 of the 544 in edition 15 (82 %). The 2023 list (499 from 0.5) is the guide for the size of 2024's.
-- **Output.** `build/candidates/vabb-<year>.csv`, `.jsonl` and `.ris`, and `vabb-report.md`: 626 for 2022 and 499 for 2023.
+  had 445 of the 544 in edition 15 (82 %). The 2023 list grew from 499 (edition 15) to 656 (edition 16).
+- **Output** (6 Dec 2026, edition 16; same measure, average precision 0.50). `build/candidates/vabb-<year>.csv`, `.jsonl`
+  and `.ris`, and `vabb-report.md`: 662 for 2022, 656 for 2023 and **571 for 2024** (326 in A, 245 in B), of which 57
+  articles are left out because Crossref's 2024 list has their DOI (43 in A), so 514 remain (115 Dutch, 366 English, 26
+  French, 1 German, 6 other). By the shares of 2018–2021 the 571 hold about 295 titles a volume would list and 58 in
+  scope outside it (at 2021's rate 251 and 68). The lists of 25 Nov are in `build/candidates/superseded-2026-11-25`.
   The report counts them by language. Each row has its group, the reasons known to the bibliography (an author's family name, the journal, the series), and
   what VABB gives; the RIS file imports into Zotero with the source and group as tags. VABB has no volume or issue
   number and no place. The lists of 11 Nov (2018–2023) are in `build/candidates/superseded-2026-11-11`.
 
-Next: (a) when edition 16 is there, the run for 2024; (b) when the manuscripts of 2022 and 2023 arrive, `bhb identifiers
+Next: (a) done 6 Dec 2026, the run for 2024 on edition 16; (b) when the manuscripts of 2022 and 2023 arrive, `bhb identifiers
 vabb` leaves out what they contain, and the rest goes to the editor as possible additions; (c) reading accepted titles
 back from Zotero (`MAINTENANCE_PLAN.md` §5); (d) the same inbox for, by readiness, Crossref articles by the ISSN of our journals (§4j, done
-for 2024), KBR (17,194 records other than periodicals with a 2024 shelf mark in the harvest of 3 Nov), a checklist of the
+for 2024), KBR (§4k, done for 2024), a checklist of the
 recurring journals for Dutch and French, K10plus, and the francophone repositories for balance (OAI-PMH: ORBi
 `orbi.uliege.be/oai/request`, DIAL `research.dial.uclouvain.be/server/oai/request`; DI-fusion's is not found yet); (e) a shortlist of subject codes: a linear model trained on 2009–2020 has the right
 code first for 40 % and among its first five for 67 % of the 470 entries of 2021 that are in VABB.
@@ -660,11 +665,39 @@ like VABB's list: for review in the same inbox, not on the site, not in a releas
   ones are mostly present-day politics and society in La Revue Nouvelle (the volumes took 56 of 126 articles in 2020, 19 of 119
   in 2021) and the Courrier hebdomadaire du CRISP (39 of 50 in 2020–2021).
 - **With VABB.** The lists hardly overlap: for 2021 VABB's 273 and Crossref's 281 entries make 509 (5.7 % of the volume), 45 in
-  both: 222 Dutch, 149 English, 122 French. To do when edition 16 is in: drop by DOI from its list what is in this one.
+  both: 222 Dutch, 149 English, 122 French. Done 6 Dec 2026: VABB's 2024 list leaves out the 57 articles whose DOI is on this one.
 - **Book reviews** are in a list of their own, `crossref-2024-reviews.*` (72 by the same score; WT 20, BMGN 18, TSEG 11). The
   volumes list none: of 17,495 reviews of 2018–2021 in these journals one is in them (a survey of periodicals), and of 242,000
   entries since 1952 fifteen begin like a review; now and then the older ones note a review with the book (bhb:1960-1792).
   Whether to list them is a question for the editor and the Commission (Mike, 25 Nov 2026).
+
+## 4k. Candidates from KBR's Belgian Bibliography for 2024 (25 Nov 2026)
+
+`bhb candidates kbr --year 2024` (`bhb/kbr_candidates.py`): the books of the legal deposit in the harvest of 3 Nov, scored by the
+model of §4i with the publisher, its place, KBR's subjects and the kind of shelf mark, trained on the deposits of 2018–2021.
+Internal, like the other lists.
+
+- **The year.** KBR's copy (Dublin Core) has the year of deposit only. Of the books of the volumes 2018–2021 41 % were deposited in
+  the volume's year, 45 % the year after, 10 % and 4 % in the next two. So the list for 2024 is drawn from the deposits of
+  2024–2026, and the year of publication is read from KBR's fuller (`ermes`) records: from the cache, and with `--fetch` from
+  KBR, one a second (2,054 fetched on 25 Nov). A book of another year is left out; one whose year is not known yet stays, without a year.
+- **Listed.** `kbr.csv` (the entry's book, or the volume of a listed chapter) misses books whose titles differ in a letter or a
+  subtitle; a looser comparison with an author, editor or publisher in common finds 532 more among the deposits of 2016–2024.
+  The bibliography knows an author only from volumes three years before the deposit, so a book does not see its own entry.
+- **Measured** by deposit year, a book KBR describes twice counted once: of 2021 (trained on 2018–2020, 788 of 17,468 listed) 348
+  from 0.9 with 191 listed (55 %), and 499 from 0.7 to 0.9 with 178 (36 %); of 2020 (on 2018–2019, 626 of 11,175) 191 with 134
+  (70 %) and 290 with 126 (43 %). From 0.5 to 0.7: 21 % and 32 %.
+- **The list for 2024**: 605 (239 from 0.9, group A, and 366 from 0.7, group B): 339 Dutch, 205 French, 42 English, 5 German, 14 another
+  language or none (of a book in several the first counts). The other 1,545 of the 2,150 deposited 2024–2026 with such a score are of other
+  years: 28 % are of 2024, not the 40 % (about 860) that a sample of 100 gave before the years were read. Publisher
+  605, author or editor 531, ISBN 445. At the rates measured a volume would list 260 to 330 of them. The copy stops at 3 Nov 2026, so
+  a later harvest adds some (one book in seven of a volume is deposited two or three years after it). Two records of one book whose
+  titles differ, or a work and its parts, are still listed apart.
+- **Read by Claude** (118 of the 605, two random samples): in A 40 clearly in scope, 9 doubtful, 4 not, of 53; in B 35, 12 and 18 of
+  65. More than the volumes took: the reading may be more generous than the editor's, or the volumes lack books.
+- **With VABB and Crossref.** For 2021 KBR's list holds 290 entries, VABB's 273, Crossref's 281, together 792 (8.8 % of the volume: 344
+  Dutch, 242 French, 168 English, 6 German); 7 in KBR's and VABB's, none in KBR's and Crossref's. KBR's also holds collected volumes with
+  292 listed chapters, which it does not describe.
 
 ## 5. Order, effort and stop points
 

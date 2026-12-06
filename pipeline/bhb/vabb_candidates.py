@@ -171,6 +171,15 @@ def candidates(pubs: dict, model, threshold: float, known: Known | None = None, 
     return sorted(((pub, float(score)) for pub, score in zip(chosen, scores) if score >= threshold), key=lambda pair: -pair[1])
 
 
+def not_in(rows: list[dict], other: list[dict]) -> tuple[list[dict], int]:
+    """The rows whose DOI is not in ``other``, another source's list of the same year, and how many were left out: an
+    article VABB and Crossref both propose goes to the editor once, from Crossref, which has its volume and issue
+    (IMPLEMENTATION_PLAN §4j)."""
+    dois = {row["doi"].lower() for row in other if row.get("doi")}
+    kept = [row for row in rows if (row.get("doi") or "").lower() not in dois]
+    return kept, len(rows) - len(kept)
+
+
 SOURCE = "VABB-SHW (ECOOM), CC BY 4.0"
 # No language is left out (Mike, 25 Nov 2026). These four are the ones to favour: they decide which source is added
 # next, not a publication's score. The report counts them first. VABB has three-letter codes, our own reading two.
@@ -178,10 +187,12 @@ FAVOURED = {"dut": "Dutch", "nl": "Dutch", "eng": "English", "en": "English", "f
 
 
 def by_language(rows: list[dict]) -> dict[str, int]:
-    """How many candidates there are in each favoured language, and in the others (or without a language) together."""
+    """How many candidates there are in each favoured language, and in the others (or without a language) together. Of
+    a book in several ("dut fre") the first counts."""
     counts = {label: 0 for label in [*dict.fromkeys(FAVOURED.values()), "other"]}
     for row in rows:
-        counts[FAVOURED.get(row.get("language") or row.get("language_suggested", ""), "other")] += 1
+        language = row.get("language") or row.get("language_suggested") or ""
+        counts[FAVOURED.get(language.split(" ")[0], "other")] += 1
     return counts
 
 
@@ -211,6 +222,8 @@ def candidate_row(pub, score: float, known: Known | None = None, group_a: float 
         "volume": pub.volume,
         "issue": pub.issue,
         "pages": pub.pages,
+        "publisher": pub.publisher,
+        "place": pub.place,
         "language": pub.language,
         "disciplines": list(pub.disciplines),
         "doi": pub.doi,
@@ -241,9 +254,11 @@ def ris(row: dict) -> str:
     lines += [("ED", _ris_name(name)) for name in row.get("editors", [])]
     lines += [("TI", row["title"]), ("PY", row.get("year"))]
     lines += [("T2", row.get("container"))] if article or chapter else []
+    lines += [("PB", row.get("publisher")), ("CY", row.get("place"))]
     lines += [("T3", row.get("series")), ("VL", row.get("volume")), ("IS", row.get("issue")), ("SP", start), ("EP", end), ("LA", row.get("language")), ("DO", row.get("doi"))]
     lines += [("SN", number) for number in (row.get("issn") if article else row.get("isbn")) or []]
-    lines += [("UR", row["url"]), ("KW", "source:vabb" if row["source"] == SOURCE else "source:crossref"), ("KW", f"group:{row['group']}"),
+    lines += [("UR", row["url"]), ("KW", f"source:{row['source'].split()[0].strip(',-').removesuffix('-SHW').lower()}"), ("KW", f"group:{row['group']}"),
               ("KW", "status:to-check"), ("KW", f"kind:{row['kind']}" if row.get("kind") else "")]
-    lines += [("N1", f"{row['source']}; model score {row['score']}" + "".join(f"; {reason}" for reason in row.get("reasons", [])))]
+    deposited = f"; deposited {row['deposited']}" if row.get("deposited") else ""
+    lines += [("N1", f"{row['source']}; model score {row['score']}{deposited}" + "".join(f"; {reason}" for reason in row.get("reasons", [])))]
     return "".join(f"{tag}  - {' '.join(str(value).split())}\n" for tag, value in lines if value) + "ER  - \n\n"

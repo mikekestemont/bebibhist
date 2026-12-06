@@ -12,8 +12,9 @@ python3.12 -m venv .venv                     # pinned in .python-version
 .venv/bin/bhb similar        # similar publications (bge-m3 + rare-word TF-IDF); vectors cached in build/vectors/
 .venv/bin/bhb topicmap layout # the map of subjects: UMAP of the English translations, regions (needs the topicmap extra)
 .venv/bin/bhb topicmap names  # names the regions with a local model (Mistral Small 3.2, mlx-lm): data/curated/topic_regions.json
-.venv/bin/bhb candidates vabb  # VABB-SHW candidates for the years still to be collected (--year 2024 needs edition 16), for review in a Zotero inbox (internal: not on the site, not in a release)
+.venv/bin/bhb candidates vabb  # VABB-SHW candidates for the years still to be collected (2022–2024; an article on Crossref's list of the year is left out), for review in a Zotero inbox (internal: not on the site, not in a release)
 .venv/bin/bhb candidates crossref --year 2024  # the same from Crossref, by the journals of earlier volumes (about 160 requests a year, cached)
+.venv/bin/bhb candidates kbr --year 2024  # the same from the KBR harvest on disk; --fetch asks KBR for the years of publication (one a second)
 .venv/bin/pytest
 ```
 

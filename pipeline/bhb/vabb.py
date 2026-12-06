@@ -58,6 +58,9 @@ class Publication:
     url: str = ""
     volume: str = ""  # VABB has neither; Crossref does
     issue: str = ""
+    publisher: str = ""  # KBR's: the publisher, its place, the kind of shelf mark
+    place: str = ""
+    shelf: str = ""
 
     def as_item(self) -> dict:
         """The publication as a Crossref item, for ``bhb.identifiers.score``."""

@@ -1,5 +1,5 @@
 from bhb.vabb import Publication, _person
-from bhb.vabb_candidates import CANDIDATE_YEARS, TEST_YEARS, TRAIN_YEARS, Known, by_language, candidate_row, candidates, measure, ris, train
+from bhb.vabb_candidates import CANDIDATE_YEARS, TEST_YEARS, TRAIN_YEARS, Known, by_language, candidate_row, candidates, measure, not_in, ris, train
 
 
 def test_vabb_names_are_written_as_the_bibliography_writes_them():
@@ -89,6 +89,13 @@ def test_a_candidate_becomes_a_ris_record_zotero_can_import():
     assert "VABB-SHW (ECOOM), CC BY 4.0" in record
 
 
+def test_an_article_crossref_already_proposes_is_left_out_by_its_doi():
+    rows = [{"id": "a", "doi": "10.1/X"}, {"id": "b", "doi": "10.1/y"}, {"id": "c"}]
+    kept, dropped = not_in(rows, [{"doi": "10.1/x"}, {"id": "no doi"}])
+    assert [row["id"] for row in kept] == ["b", "c"] and dropped == 1
+    assert not_in(rows, []) == (rows, 0)
+
+
 def test_no_language_is_left_out_and_four_are_counted_first():
     pubs = {code: Publication(id=code, title="Gent", type="article", year=2024, language=code) for code in ("dut", "eng", "fre", "ger", "ita", "pol", "")}
     found = candidates(pubs, _Model(), 0.8, years={2024})
@@ -96,3 +103,4 @@ def test_no_language_is_left_out_and_four_are_counted_first():
     rows = [candidate_row(pub, score) for pub, score in found]
     assert list(by_language(rows).items()) == [("Dutch", 1), ("English", 1), ("French", 1), ("German", 1), ("other", 3)]
     assert by_language([{"language": "nl"}, {"language": "fr"}, {}])["Dutch"] == 1
+    assert by_language([{"language": "fre dut"}, {"language": "lat"}, {"language_suggested": None}]) == {"Dutch": 0, "English": 0, "French": 1, "German": 0, "other": 2}

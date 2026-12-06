@@ -55,6 +55,10 @@ class Book:
     # The year in the legal-deposit shelf mark ("BB A 2009 1.353"): the year of deposit, the year of publication or
     # shortly after. The record itself has no date in Dublin Core.
     shelf_year: int | None = None
+    # For the candidates (``bhb.kbr_candidates``): the subjects, the language and the kind of shelf mark ("BB A").
+    subjects: list[str] = field(default_factory=list)
+    language: str = ""
+    shelf: str = ""
 
 
 def _isbn(value: str) -> str | None:
@@ -78,7 +82,9 @@ def parse_record(record: str) -> Book | None:
         if (found := _isbn(value)) and found not in isbn:
             isbn.append(found)
     shelf = _SHELF_YEAR.search(record)
-    return Book(number, title, fields.get("creator", []), fields.get("publisher", []), isbn, int(shelf.group(1)) if shelf else None)
+    kind = re.search(r"<callnumber>([^<\d]*)", record)
+    return Book(number, title, fields.get("creator", []), fields.get("publisher", []), isbn, int(shelf.group(1)) if shelf else None,
+                [subject for subject in fields.get("subject", []) if subject], (fields.get("language") or [""])[0], kind.group(1).strip() if kind else "")
 
 
 def books(folder: Path):
