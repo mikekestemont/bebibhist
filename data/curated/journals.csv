@@ -625,7 +625,6 @@ t:ons-zelems-erfgoed,Ons Zelems Erfgoed,,1,50
 t:heemkundige-en-historische-kring-gent,Heemkundige en Historische Kring Gent,,1,50
 t:tijdschrift-voor-interieurgeschiedenis-en-design,Tijdschrift voor Interieurgeschiedenis en Design,,1,50
 issn:1384-5829,Nederlandse Letterkunde,1384-5829|2352-118X,3,49
-issn:0035-0834,Revue belge de sécurité sociale,0035-0834,2,49
 t:annales-de-la-societe-royale-d-archeologie-de-bruxelles,Annales de la Société Royale d’Archéologie de Bruxelles,,8,49
 t:chronique-archeol-du-pays-de-liege,Chronique archéol. du pays de Liège,,5,49
 t:annalen-van-de-oudheidkundigen-kring-van-het-land-van-waas,Annalen van de Oudheidkundigen kring van het land van Waas,,2,49
@@ -646,6 +645,7 @@ t:de-mecheleir-driemaandelijks-tijdschrift-van-de-vzw-mechelen,De Mecheleir : Dr
 issn:0395-2649,"Annales, Économies, Sociétés, Civilisations",0395-2649|1953-8146,13,47
 issn:0921-142X,De zeventiende eeuw: cultuur in de Nederlanden in interdisciplinair perspectief: tijdschrift van de Werkgroep Zeventiende Eeuw (Deventer),0921-142X,7,47
 t:le-pays-lorrain,Le Pays Lorrain,,3,47
+t:revue-belge-de-securite-sociale,Revue belge de sécurité sociale,,1,47
 t:veldeke,Veldeke,,3,47
 t:cahiers-marxistes-bruxelles,Cahiers marxistes (Bruxelles),,1,47
 t:sportimonium-leuven,Sportimonium (Leuven),,2,47
@@ -1897,6 +1897,7 @@ issn:1268-5399,Cahiers Jaurès,1268-5399,1,2
 issn:0030-6053,Oryx,0030-6053|1365-3008,1,2
 issn:0769-0479,Revue française d’économie,0769-0479,2,2
 issn:1962-3968,Parlement(s). Revue d’histoire politique,1962-3968,1,2
+issn:0035-0834,Revue belge de la sécurité sociale,0035-0834,1,2
 issn:0222-674X,Administration & Education,0222-674X,1,2
 issn:0144-5596,Social policy and Administration,0144-5596|1467-9515,1,2
 issn:2084-8099,Quêtes littéraires,2084-8099|2657-487X,1,2
@@ -2082,7 +2083,6 @@ issn:2042-6402,Journal on European History of Law,2042-6402|3049-9089,1,1
 issn:2210-4070,Metaphor and the Social World,2210-4070|2210-4097,1,1
 issn:0424-2084,Studies in Church History,0424-2084|2059-0644,1,1
 issn:1635-3544,Cahiers de la Recherche sur l’Education et les Savoirs,1635-3544|2265-7762,1,1
-issn:0225-5189,Canadian Journal of Development Studies / Revue canadienne d’études du développement,0225-5189,1,1
 issn:0301-4207,Resources Policy,0301-4207,1,1
 issn:1565-3323,"Hagar : Studies in Culture, Polity and Identities",1565-3323|3135-2685,1,1
 issn:1276-2458,Africultures,1276-2458,1,1
@@ -2135,7 +2135,6 @@ issn:2051-0926,JSRP Paper,2051-0926,1,1
 issn:0020-5850,International Affairs / Royal Institute of International Affairs,0020-5850|1468-2346,1,1
 issn:0715-3570,Interventions économiques,0715-3570|1710-7377,1,1
 issn:0921-2973,Landscape Ecology,0921-2973|1572-9761,1,1
-issn:2050-9197,Mobility in History,2050-9197|2296-0503,1,1
 issn:1478-4491,Human Resources for Health,1478-4491,1,1
 issn:1476-3419,French politics,1476-3419|1476-3427,1,1
 issn:1051-1377,Journal of Housing Economics,1051-1377,1,1
@@ -2574,4 +2573,6 @@ issn:0026-7694,Modern Drama (University of Toronto Press),0026-7694|1712-5286,1,
 issn:0181-1525,Les cahiers du Musée National d’Art Moderne (Paris),0181-1525,1,1
 issn:0935-560X,History and Memory,0935-560X,1,1
 issn:1931-0234,L’Esprit Créateur,1931-0234,1,1
+issn:0225-5189,Canadian Journal of Development Studies / Revue canadienne d’études du développement,0225-5189,1,1
+issn:2050-9197,Mobility in History,2050-9197|2296-0503,1,1
 t:arbeid-in-veelvoud,Arbeid in Veelvoud,,1,1

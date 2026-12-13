@@ -713,8 +713,8 @@ ann du cercle archeol d enghien,t:annales-du-cercle-archeologique-d-enghien,abbr
 gedenkschriften oudheidk kr van het land van dendermonde,t:gedenkschriften-oudheidkundige-kring-van-het-land-van-dender,abbreviation,48
 handelingen der maatschappij voor geschiedenis en oudheidkunde te gent,issn:0774-286X,issn,47
 de gulden passer tijdschrift voor boekwetenschap,issn:0777-5067,issn,47
-revue belge de securite sociale,issn:0035-0834,issn,47
 revue belge de numismatique et de sigillographie,issn:0774-5885,issn,47
+revue belge de securite sociale,t:revue-belge-de-securite-sociale,full,47
 jaarboek van de heemkundige kring de oost oudburg,t:jaarboek-van-de-heemkundige-kring-de-oost-oudburg,full,47
 militaria belgica,t:militaria-belgica,full,47
 de horen,t:de-horen,full,47
@@ -4844,7 +4844,6 @@ journal on european history of law,issn:2042-6402,issn,1
 metaphor and the social world,issn:2210-4070,issn,1
 studies in church history,issn:0424-2084,issn,1
 cahiers de la recherche sur l education et les savoirs,issn:1635-3544,issn,1
-canadian journal of development studies revue canadienne d etudes du developpement,issn:0225-5189,issn,1
 resources policy,issn:0301-4207,issn,1
 hagar studies in culture polity and identities,issn:1565-3323,issn,1
 africultures,issn:1276-2458,issn,1
@@ -4910,7 +4909,6 @@ jsrp paper,issn:2051-0926,issn,1
 international affairs royal institute of international affairs,issn:0020-5850,issn,1
 interventions economiques,issn:0715-3570,issn,1
 landscape ecology,issn:0921-2973,issn,1
-mobility in history,issn:2050-9197,issn,1
 human resources for health,issn:1478-4491,issn,1
 french politics,issn:1476-3419,issn,1
 journal of housing economics,issn:1051-1377,issn,1
@@ -6392,6 +6390,8 @@ revue du cercle d histoire de bruxelles,t:revue-du-cercle-d-histoire-de-bruxelle
 taxandria nieuws driemaandelijks ledenblad van de koninklijke geschied en oudheidkundige kring der antwerpse kempen,t:taxandria-nieuws-driemaandelijks-ledenblad-van-de-koninklijk,abbreviation,1
 quaerendo a journal devoted to manuscripts and books,issn:0014-9527,abbreviation,1
 the architectural review,issn:1326-4826,abbreviation,1
+canadian journal of development studies revue canadienne d etudes du developpement,issn:0225-5189,previous,1
+mobility in history,issn:2050-9197,previous,1
 revue belge d archeologie et d histoire de l art belgisch tijdschrift voor oudheidkunde en kunstgeschiedenis bruxelles,t:revue-belge-d-archeologie-et-d-histoire-de-l-art-belgisch-ti,previous,1
 revue belge d archeologie et d histoire de l art belgisch tijdschrift voor oudheidkunde en kunstgeschiedenis bruxelles brusscl,t:revue-belge-d-archeologie-et-d-histoire-de-l-art-belgisch-ti,previous,1
 revista de literatura,issn:0718-2295,previous,1
