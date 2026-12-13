@@ -74,6 +74,29 @@ export function nameWords(text) {
   return out;
 }
 
+/**
+ * The initials of an author query ("A. Tollebeek", "Peeters J.-P."), folded. A single letter before an apostrophe is
+ * a particle ("d'Haenens"), and so is "d", "l" or "t" without its full stop.
+ */
+export function nameInitials(text) {
+  const folded = String(text || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  return [...folded.matchAll(/(?<![\p{L}\p{N}'’])\p{L}(?![\p{L}\p{N}'’])\.?/gu)]
+    .map((match) => match[0])
+    .filter((found) => found.endsWith(".") || !PARTICLES.has(found))
+    .map((found) => found[0]);
+}
+
+/** A family name and one initial as one index word (tag "pi"), so that "A. Tollebeek" leaves out Jo Tollebeek. */
+export function initialWord(family, initial) {
+  return keyWord("pi", `${family}|${initial}`);
+}
+
+/** The "pi" words of a person: every word of the family name with every initial of the given names. */
+export function initialWords(family, given) {
+  const initials = new Set(String(given || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().match(/(?<![\p{L}])\p{L}/gu) || []);
+  return nameWords(family).flatMap(({ word }) => [...initials].map((initial) => initialWord(word, initial)));
+}
+
 /** A name or place folded for comparing: no accents, lower case, letters and digits only ("Van der Eycken" → "vandereycken"). */
 export function foldKey(text) {
   return String(text || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");

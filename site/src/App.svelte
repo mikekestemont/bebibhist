@@ -498,7 +498,7 @@
       if (!current()) return;
     }
     const filters = activeFilters();
-    const sort = sortOf(params.get("sort"));
+    const sort = sortOf(shownSort(params));
     const askedText = [query, ...params.getAll("more")].map((part) => part.trim()).filter(Boolean).join(" ");
     const inside = params.get("in");
     const field = searchField(fieldChoice);
@@ -745,9 +745,18 @@
     go("/search", next);
   }
 
+  /** The order shown: an author's entries match alike, so relevance says nothing there and the newest come first. */
+  function defaultSort(asked: URLSearchParams): string {
+    return asked.get("field") === "author" && (asked.get("q") || asked.getAll("more").length) ? "pubyear-desc" : "relevance";
+  }
+
+  function shownSort(asked: URLSearchParams): string {
+    return asked.get("sort") || defaultSort(asked);
+  }
+
   function setSort(value: string) {
     const next = new URLSearchParams(params);
-    if (!value || value === "relevance") next.delete("sort");
+    if (!value || value === defaultSort(next)) next.delete("sort");
     else next.set("sort", value);
     next.delete("page");
     go("/search", next);
@@ -1675,7 +1684,7 @@
         </label>
         <label class="sort">
           {text.sort}
-          <select value={params.get("sort") || "relevance"} onchange={(event) => setSort(event.currentTarget.value)}>
+          <select value={shownSort(params)} onchange={(event) => setSort(event.currentTarget.value)}>
             {#each Object.entries(text.sorts) as [key, label]}
               <option value={key}>{label}</option>
             {/each}

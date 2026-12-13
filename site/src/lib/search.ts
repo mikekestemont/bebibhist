@@ -1,7 +1,7 @@
 import { RECORDS_PER_FILE, type FilterCounts, type Filters } from "./facets.ts";
 import type { Ranking } from "./ranking.ts";
 import { createSearcher, gunzip, type Found, type PagefindModule, type Searcher, type SearchOptions } from "./searcher.ts";
-import { nameWords, personName, personWord } from "./words.js";
+import { initialWord, nameInitials, nameWords, personName, personWord } from "./words.js";
 export { nameWords };
 export type { Filters };
 /** The words the index holds for a record, per tag, space-separated (``storedWords`` in scripts/build-index.mjs):
@@ -450,10 +450,19 @@ export function searchQuery(query: string, field: SearchField = "all", translati
   // An author searched by the name as the author row writes it: that person, as one word (``personWord``).
   const name = field === "author" ? personName(query) : null;
   if (name) return personWord(name[0], name[1]);
-  if (field === "author") return nameWords(query).map(({ word, prefix: open }) => indexWord("au", word, open || prefix)).join(" ");
+  if (field === "author") return authorWords(query, prefix);
   const tag = fieldTag(field, translations);
   // A function word ("de", "la") stays whole: as a prefix it would match thousands of words, for nothing.
   return queryWords(query).map(({ word, prefix: open }) => indexWord(tag, word, open || (prefix && !FUNCTION_WORDS.has(word)))).join(" ");
+}
+
+/** An author query as words: the names, and each initial as a word joined to the family name ("A. Tollebeek"). */
+function authorWords(query: string, prefix: boolean): string {
+  const names = nameWords(query);
+  const words = names.map(({ word, prefix: open }) => indexWord("au", word, open || prefix));
+  // With one name only: with two, the initial could belong to either.
+  if (names.length === 1 && !names[0].prefix) words.push(...nameInitials(query).map((initial) => initialWord(names[0].word, initial)));
+  return words.join(" ");
 }
 
 /** The index tag a search of ``field`` asks for (scripts/build-index.mjs). */

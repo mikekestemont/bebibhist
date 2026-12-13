@@ -112,3 +112,9 @@ def test_vsmart_codes_map_onto_the_same_periods():
     assert periods_from_codes(["III.B.1.a.", "III.B.3."]) == ["medieval", "burgundian"]
     assert periods_from_codes(["III.C.1."]) == ["early-modern"]
     assert assign_period(["III. Histoire"], ["III.A.1."]) == ["ancient"]
+
+
+def test_an_entry_without_author_starts_at_its_number():
+    from bhb.ingest.pdf_volume import _ENTRY
+
+    assert _ENTRY.match("63790 (-). Index 50 ans d’articles de la Revue belge de sécurité sociale.")

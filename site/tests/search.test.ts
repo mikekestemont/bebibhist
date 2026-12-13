@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { gzipSync } from "node:zlib";
 
 import { AUTHOR_SHARE, anyOf, authorQuery, authorsFirst, citationHtml, contentWords, editDistance, foundThroughTranslation, indexWords, presentCitation, recordOf, relaxedQuery, searchQuery, yearFilter } from "../src/lib/search.ts";
-import { nameWords } from "../src/lib/words.js";
+import { initialWord, initialWords, nameInitials, nameWords } from "../src/lib/words.js";
 
 test("a year range matches any of its years, not all of them at once", () => {
   assert.deepEqual(yearFilter(1990, 1992), { any: ["1990", "1991", "1992"] });
@@ -150,7 +150,7 @@ test("a printed entry without any year shows the year of the data, in brackets a
 
 test("one-letter words are left out, as the index leaves them out", () => {
   assert.equal(searchQuery("l'abbaye de Villers"), "aw_abbaye_ aw_de_ aw_villers_");
-  assert.equal(searchQuery("Jacquemin J.-P.", "author"), "au_jacquemin_");
+  assert.equal(searchQuery("Jacquemin J.-P.", "author"), `au_jacquemin_ ${initialWord("jacquemin", "j")} ${initialWord("jacquemin", "p")}`);
   assert.equal(searchQuery("d'Otreppe", "author"), "au_dotreppe_");
 });
 
@@ -205,4 +205,14 @@ test("a record is read by its number, from a file of its own index, once", async
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test("an initial in an author search is joined to the family name", () => {
+  assert.deepEqual(nameInitials("A. Tollebeek"), ["a"]);
+  assert.deepEqual(nameInitials("Peeters J.-P."), ["j", "p"]);
+  assert.deepEqual(nameInitials("d'Haenens"), []);
+  assert.deepEqual(nameInitials("t Serstevens"), []);
+  assert.equal(searchQuery("A. Tollebeek", "author"), `au_tollebeek_ ${initialWord("tollebeek", "a")}`);
+  assert.ok(initialWords("Tollebeek", "Anny").includes(initialWord("tollebeek", "a")));
+  assert.ok(!initialWords("Tollebeek", "Jo").includes(initialWord("tollebeek", "a")));
 });

@@ -343,3 +343,6 @@ One line per decision: date — decision — rationale. Newest at the bottom.
 - 2026-12-06: VABB-SHW edition 16 (Zenodo 10.5281/zenodo.24680339, 30 Nov 2026) is read like edition 15; its CSVs only, not its SQLite copy or R script. The new `mergecolumn` of `vabb_publications_standardnumbers.csv` (the number without hyphens) is not read: columns are read by name.
 - 2026-12-06: `bhb candidates vabb` makes 2022–2024 together (its default), so the lists of 2022 and 2023 were remade from edition 16 too (626 → 662, 499 → 656); those of 25 Nov are kept in `build/candidates/superseded-2026-11-25`.
 - 2026-12-06: A VABB candidate whose DOI is on Crossref's list of the same year is left out of VABB's (57 of 2024, all articles), as §4j planned: it goes to the editor once, from Crossref, which has volume and issue.
+- 2026-12-13 — An author search lists the newest first unless another order is chosen: all its hits match alike, so relevance looked random (Jo Tollebeek).
+- 2026-12-13 — An initial in an author search must be an initial of that family name's bearer (index words "pi"): "A. Tollebeek" returned every Tollebeek.
+- 2026-12-13 — "(-)" starts an entry in the printed volumes of 2009–2012, as "(s.n.)" does: such entries had run into the one before.

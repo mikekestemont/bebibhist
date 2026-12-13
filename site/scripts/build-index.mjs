@@ -5,7 +5,7 @@ import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/p
 import readline from "node:readline";
 import { createIndex, close } from "pagefind";
 
-import { keyWord, nameWords, personWord } from "../src/lib/words.js";
+import { initialWords, keyWord, nameWords, personWord } from "../src/lib/words.js";
 import { writeIndexFiles } from "./index-files.mjs";
 
 const CROSS_REF =
@@ -451,6 +451,7 @@ function keyWords(record) {
   // Every person of the entry and the editors of its volume, each as one word, for a search by name.
   for (const person of [...(record.persons || []), ...(record.host?.editors || [])]) {
     if (person.family && person.given) words.push(personWord(person.family, person.given));
+    if (person.family && person.given) words.push(...initialWords(person.family, `${person.given} ${person.given_full || ""}`));
   }
   return words.map((word) => ` ${word}`).join("");
 }

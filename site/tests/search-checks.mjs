@@ -24,6 +24,7 @@ const checks = [
   { name: "optional function words (guibert de gembloux)", hash: "#/search?q=guibert%20de%20gembloux", count: [10, 30], contains: /Guibert of Gembloux/ },
   { name: "author search (Rider)", hash: "#/search?q=rider&field=author", count: [10, 30], contains: /Galbert of Bruges/ },
   { name: "author search (Tollebeek)", hash: "#/search?q=tollebeek&field=author", count: [100, 200] },
+  { name: "an initial narrows an author search (A. Tollebeek)", hash: "#/search?q=A.%20Tollebeek&field=author", count: [2, 5], lacks: /Tollebeek \(Jo\)/ },
   // The order is a file of its own (scripts/index-files.mjs); by relevance another entry comes first.
   { name: "a list sorted by year of publication, oldest first (Tollebeek)", hash: "#/search?q=tollebeek&field=author&sort=pubyear-asc", count: [100, 200], first: /mensonges/ },
   // Two ticked types find either (6 of 24 Nov 2026: 5 chapters and a book); asked for together they found none.
@@ -81,7 +82,8 @@ const checks = [
   { name: "the same chapter in two volumes is one record", hash: "#/record/bhb%3A2003-43255", selector: ".also-listed", contains: /Jacquemin/ },
 ];
 
-const browser = await chromium.launch();
+// BHB_BROWSER=chrome uses the installed Chrome where Playwright's own browser is not downloaded.
+const browser = await chromium.launch(process.env.BHB_BROWSER ? { channel: process.env.BHB_BROWSER } : {});
 let failed = 0;
 for (const check of checks) {
   const page = await browser.newPage();

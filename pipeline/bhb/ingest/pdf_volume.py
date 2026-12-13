@@ -27,10 +27,10 @@ from bhb.textutil import fold
 _PARTICLE = (
     r"(?:van der|van den|van de|vanden|de la|de|van|der|den|ten|ter|du|des|von|af|d'|l')"
 )
-# An entry: its number, then its author, a title, or "(s.n.)" for nobody (2013: "91727 (s.n.). Bibliographie
+# An entry: its number, then its author, a title, "(-)" (2009–2012) or "(s.n.)" for nobody (2013: "91727 (s.n.). Bibliographie
 # régionale …", 79 entries that ran into the entry before).
 _ENTRY = re.compile(
-    rf"^(\d{{5,6}})(bis|ter|quater)?\s+((?:{_PARTICLE}\s+)?(?:[A-ZÀ-Ý«“\"\[]|\d|\((?:s\.\s?n\.)?\)).*)$"
+    rf"^(\d{{5,6}})(bis|ter|quater)?\s+((?:{_PARTICLE}\s+)?(?:[A-ZÀ-Ý«“\"\[]|\d|\((?:s\.\s?n\.|-)?\)).*)$"
 )
 _HEADER = re.compile(
     r"^(?:Bibliographie de l['’]Histoire de Belgique|Bibliografie van de Geschiedenis van België)\s*$",
