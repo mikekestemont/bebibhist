@@ -145,12 +145,26 @@ def _fields(record):
         yield record.publisher, "name"
 
 
+_NOBODY = re.compile(r"^\(-\)\.?\s*")
+
+
 def repair_records(records, vocabulary: Vocabulary | None = None) -> dict[str, int]:
     """Repair the parsed fields of every record; the printed text is not touched."""
     vocabulary = vocabulary or Vocabulary.from_texts(record.printed for record in records if record.printed)
     counts: Counter[str] = Counter({"repair rules": len(vocabulary.phrases)})
     for record in records:
         changed = False
+        # The "(-)" of 2009–2012 says that nobody is named: it is no author and no part of the title, nor are other
+        # marks read as a person ("*", "&").
+        named = [person for person in record.persons if any(char.isalpha() for char in f"{person.family}{person.given or ''}")]
+        if len(named) != len(record.persons):
+            record.persons = named
+            changed = True
+            counts["persons without a name dropped"] += 1
+        if record.title and (title := _NOBODY.sub("", record.title)) != record.title:
+            record.title = title or None
+            changed = True
+            counts["record.title without (-)"] += 1
         for owner, name in _fields(record):
             value = getattr(owner, name)
             if not value:

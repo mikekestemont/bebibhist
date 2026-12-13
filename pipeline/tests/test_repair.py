@@ -1,4 +1,4 @@
-from bhb.model import Host, Record
+from bhb.model import Host, Person, Record
 from bhb.repair import Vocabulary, repair_records
 
 TEXTS = [
@@ -31,3 +31,11 @@ def test_the_printed_text_stays_and_a_subtitle_loses_its_leading_dash():
     assert record.host.title == "Hansekaufleute in Brügge"
     assert "fields-repaired" in record.provenance.flags
     assert counts["records repaired"] == 1
+
+
+def test_a_mark_for_nobody_is_no_author_and_no_part_of_the_title():
+    record = Record(id="bhb:2009-63790", source="print-pdf", bgb_year=2009, printed="(-). Index.", title="(-). Index",
+                    persons=[Person(family="-"), Person(family="Peeters", given="J.")])
+    repair_records([record], Vocabulary.from_texts(TEXTS))
+    assert record.title == "Index" and [person.family for person in record.persons] == ["Peeters"]
+    assert record.printed == "(-). Index."
