@@ -1,8 +1,8 @@
 id,title,issn,spellings,articles
 t:biekorf,Biekorf,,2,1833
 t:eigen-schoon-en-de-brabander,Eigen Schoon en de Brabander,,9,1344
+issn:1783-9033,Ghendtsche Tydinghen,1783-9033,16,1306
 t:driemaandelijks-tijdschrift,Driemaandelijks tijdschrift,,16,1290
-issn:1783-9033,Ghendtsche Tydinghen,1783-9033,15,1213
 t:vlaamse-stam,Vlaamse Stam,,8,993
 issn:0035-0818,Revue belge de Philologie et d’Histoire. Belgisch Tijdschrift voor Filologie en Geschiedenis,0035-0818|2295-9068,96,930
 issn:0774-532X,Wetenschappelijke tijdingen op het gebied van de geschiedenis van de Vlaamse Beweging (Gent),0774-532X,24,908
@@ -17,6 +17,7 @@ t:au-pays-des-riezes-et-des-sarts,Au Pays des Rièzes et des Sarts,,13,690
 t:de-leiegouw,De Leiegouw,,3,685
 t:cercle-historique-de-fleron-bulletin-trimestriel,Cercle historique de Fléron: bulletin trimestriel,,11,671
 issn:0035-0869,Belgisch tijdschrift voor nieuwste geschiedenis - Revue belge d’histoire contemporaine (Gent),0035-0869|2295-3744,21,661
+issn:1379-9460,Van mensen en dingen,1379-9460,11,661
 t:bulletin-de-la-societe-royale-le-vieux-liege,Bulletin de la Société Royale Le Vieux-Liège,,15,661
 t:het-brugs-ommeland,Het Brugs Ommeland,,6,645
 t:het-oude-land-van-edingen-en-omliggende,Het oude Land van Edingen en omliggende,,8,625
@@ -26,14 +27,13 @@ issn:0486-4700,Res Publica,0486-4700|1356-4765,11,573
 issn:0770-4984,M & L : Monumenten en Landschappen,0770-4984|0770-674X,7,561
 t:la-vie-wallonne,La Vie Wallonne,,4,553
 t:het-land-van-beveren,Het Land van Beveren,,4,550
-issn:0774-286X,Handelingen der Maatschappij voor Geschiedenis- en Oudheidkunde te Gent,0774-286X,65,542
+issn:0774-286X,Handelingen der Maatschappij voor Geschiedenis- en Oudheidkunde te Gent,0774-286X,66,543
 t:wavriensia,Wavriensia,,5,537
 t:het-land-van-nevele,Het Land van Nevele,,4,535
 issn:0042-8523,Volkskunde,0042-8523|0775-3128,7,533
 t:het-land-van-ham,Het Land van Ham,,3,525
 t:histoire-et-archeologie-spadoises,Histoire et Archéologie spadoises,,13,516
 issn:0040-7518,Spiegel Historiael,0040-7518|2352-1163,4,500
-issn:1379-9460,Van mensen en dingen,1379-9460,7,493
 t:glain-et-salm,Glain et Salm,,6,485
 t:le-guetteur-wallon,Le Guetteur wallon,,5,483
 t:heidebloemke,Heidebloemke,,7,473
@@ -86,7 +86,7 @@ t:iepers-kwartier,Iepers Kwartier,,6,296
 issn:1373-6914,Annales de la Société archéologique de Namur,1373-6914,10,295
 t:franciscana,Franciscana,,2,294
 t:de-maasgouw,De Maasgouw,,5,294
-issn:0774-8396,Bulletin de la Commission Royale de Toponymie & Dialectologie,0774-8396|2295-2802,45,285
+issn:0774-8396,Bulletin de la Commission Royale de Toponymie & Dialectologie,0774-8396|2295-2802,47,291
 t:huldenbergs-heemblad,Huldenbergs Heemblad,,3,284
 t:geschied-en-heemkundige-kring-van-londerzeel,Geschied- en Heemkundige Kring van Londerzeel,,3,278
 issn:0774-5885,Revue belge de numismatique et de sigillographie,0774-5885,27,276
@@ -174,7 +174,7 @@ t:jaarboek-heemkundige-kring-dronghine-drongen,Jaarboek Heemkundige Kring Drongh
 t:oters-jaarboek-kulturele-kring-neeroeteren,Oters jaarboek / Kulturele Kring Neeroeteren,,2,181
 t:sinaiek-tijdschrift-van-heemkring-den-dissel-sinaai,Sinaïek. Tijdschrift van Heemkring “Den Dissel” Sinaai,,1,180
 t:kiosk,Kiosk,,2,180
-issn:0001-4133,Académie royale de Belgique: bulletin de la Classe des lettres et des sciences morales et politiques. Série 6 (Bruxelles),0001-4133,82,177
+issn:0001-4133,Académie royale de Belgique: bulletin de la Classe des lettres et des sciences morales et politiques. Série 6 (Bruxelles),0001-4133,83,178
 t:ucclensia,Ucclensia,,3,177
 t:heemkundig-tijdschrift,Heemkundig Tijdschrift Gemeente Assenede,,5,177
 t:ons-wingene,Ons Wingene,,2,177
@@ -191,8 +191,8 @@ t:septentrion-arts-lettres-et-culture-de-flandre-et-de-pays-ba,"Septentrion. Art
 t:dronghine,Dronghine,,4,169
 t:art-fact,Art & Fact,,3,168
 t:te-lomelle-op-die-campine,Te Lomelle op die Campine,,3,168
+issn:0038-7479,Spiegel der Letteren : Tijdschrift voor Nederlandse literatuurgeschiedenis en voor literatuurwetenschap,0038-7479|1783-1776,9,166
 t:archaeologia-mediaevalis,Archaeologia Mediaevalis : Chronique = Kroniek = Chronik,,5,166
-issn:0038-7479,Spiegel der Letteren : Tijdschrift voor Nederlandse literatuurgeschiedenis en voor literatuurwetenschap,0038-7479|1783-1776,8,165
 t:carnet-de-la-fourragere,Carnet Fourragère,,4,165
 t:heemkundige-kring-het-ambacht-maldegem,Heemkundige Kring het Ambacht Maldegem,,2,165
 t:antwerpen,Antwerpen,,12,164
@@ -281,10 +281,8 @@ t:annuaire-d-histoire-liegeoise,Annuaire d’histoire liégeoise,,8,129
 t:lierde,Lierde,,1,129
 t:de-schakel,De Schakel,,2,128
 t:driemaandelijks-heemkundig-tijdschrift,Driemaandelijks heemkundig tijdschrift,,2,128
-t:in-de-steigers,In de Steigers,,3,128
 issn:0003-2468,Analecta Bollandiana,0003-2468|2507-0290,13,127
 t:bulletin-trimestriel-du-chercha-centre-historique-d-etude-et,Bulletin trimestriel du CHERCHA: Centre Historique d’Étude et de Recherche de Chastre,,1,126
-t:tijdschrift-voor-volkscultuur-in-vlaanderen,Tijdschrift voor volkscultuur in Vlaanderen,,1,126
 t:boelvaar-poef,Boelvaar poef,,1,126
 t:driemaandelijks-tijdschrift-voor-familiekunde-geschiedenis-h,"Driemaandelijks tijdschrift voor familiekunde, geschiedenis, heemkunde en volkskunde van Gistel en de parochies van het vroegere Ambacht-Gistel",,1,126
 t:tongerse-annalen,Tongerse Annalen,,1,126
@@ -305,6 +303,7 @@ t:taxandria-nieuws-driemaandelijks-ledenblad-van-de-koninklijk,Taxandria Nieuws 
 t:spaenhiers,Spaenhiers,,4,120
 t:cercle-d-histoire-et-d-archeologie-des-deux-vernes,Cercle d'Histoire et d'Archéologie des deux Vernes,,1,120
 t:heemkundige-kring-maarkedal,Heemkundige Kring Maarkedal,,1,120
+t:in-de-steigers,In de Steigers,,2,120
 t:ex-officina,Ex Officina : Nieuws uit de Universiteitsbibliotheek,,3,119
 t:memoires-de-la-societe-d-histoire-de-comines-et-de-la-region,Mémoires de la Société d'Histoire de Comines et de la région,,1,119
 issn:0167-5257,Naamkunde,0167-5257,3,118
@@ -322,9 +321,9 @@ t:le-pays-gaumais,Le Pays Gaumais,,4,113
 t:hogt-haachts-oudheid-en-geschiedkundig-tijdschrift-hogt,HOGT: Haachts oudheid- en geschiedkundig tijdschrift HOGT,,2,113
 t:tijdschrift-van-de-koninklijke-heem-en-geschiedkundige-kring,Tijdschrift van de Koninklijke Heem- en Geschiedkundige Kring “De Plate” (vzw) - Oostende,,1,113
 t:les-amis-de-la-citadelle-de-namur-namur,Les Amis de la Citadelle de Namur,,5,112
+issn:1377-1256,Les Cahiers de la Mémoire contemporaine,1377-1256|2684-3080,6,111
 t:memoires-de-la-societe-royale-d-histoire-et-d-archeologie-de,Mémoires de la Société royale d’histoire et d’archéologie de Tournai (Tournai),,7,111
 t:de-achelse-kapetulie,De Achelse Kapetulie,,1,111
-issn:1377-1256,Les Cahiers de la Mémoire contemporaine,1377-1256|2684-3080,5,110
 t:ernigahem,Ernigahem,,2,110
 t:oud-ruysselede,Oud Ruysselede (Ruiselede),,4,110
 t:memoires-et-publications-de-la-societe-des-sciences-des-arts,"Mémoires et publications de la Société des Sciences, des Arts et des Lettres du Hainaut",,15,109
@@ -384,7 +383,6 @@ t:credit-communal-de-belgique,Crédit communal de Belgique,,18,93
 t:les-cahiers-de-la-fonderie,Les Cahiers de la Fonderie,,2,93
 t:castellum,Castellum,,3,93
 t:tijdschrift-van-de-oostendse-heem-en-geschiedkundige-kring-d,Tijdschrift van de Oostendse Heem- en Geschiedkundige Kring De Plate,,3,93
-t:ghendtsche-tydinghen-tweemaandelijks-tijdschrift-van-de-heem,Ghendtsche Tydinghen. Tweemaandelijks Tijdschrift van de Heemkundige en Historische Kring vzw,,1,93
 t:revue-medicale-de-liege,Revue médicale de Liège,,4,92
 t:les-dialectes-de-wallonie,Les Dialectes de Wallonie,,3,92
 t:annales-du-cercle-royal-d-histoire-et-d-archeologie-d-ath-et,Annales du Cercle royal d’histoire et d’archéologie d’Ath et de la région et musées athois (Ath),,18,92
@@ -441,6 +439,7 @@ t:geschiedenis-der-geneeskunde,Geschiedenis der geneeskunde,,4,78
 t:bulletin-d-information-du-centre-liegeois-d-histoire-et-d-ar,Bulletin d’information du Centre liégeois d’histoire et d’archéologie militaires (CLHAM) (Liège),,13,78
 t:cahiers-de-la-documentation-bladen-voor-documentatie,Cahiers de la Documentation = Bladen voor Documentatie,,1,78
 t:driemaandelijks-tijdschrift-van-de-geschied-en-heemkundige-k,Driemaandelijks tijdschrift van de Geschied- en Heemkundige Kring “De Goede Stede Hamont” vzw Hamont-Achel,,1,78
+issn:0030-672X,Oud-Holland,0030-672X|1875-0176,9,77
 t:etudes-ardennaises,Études Ardennaises,,3,77
 t:annales-de-l-est,Annales de l’Est,,3,77
 t:haute-ardenne,Haute Ardenne,,2,77
@@ -461,7 +460,6 @@ t:jaarboek-heemkundige-kring-de-vlierbes-beerse-vlimmeren,Jaarboek / Heemkundige
 t:herbeumont-bertrix-paliseul-bouillon-vresse-bievre-gedinne,Herbeumont - Bertrix - Paliseul - Bouillon-Vresse - Bièvre - Gedinne,,1,75
 t:tijdschrift-heemkundige-kring-beringen-paal,Tijdschrift Heemkundige Kring Beringen-Paal,,1,75
 t:erfwacht-driemaandelijks-tijdschrift-vzw-heemkundige-kring-b,Erfwacht : Driemaandelijks tijdschrift vzw Heemkundige Kring Beverlo,,1,75
-issn:0030-672X,Oud-Holland,0030-672X|1875-0176,8,74
 issn:2032-5371,Journal of the Alamire Foundation,2032-5371|2507-0320,1,74
 t:le-livre-l-estampe,Le livre & l'estampe,,4,74
 t:t-meiboompje-driemaandelijks-tijdschrift-uitgegeven-door-de-,‘t Meiboompje. Driemaandelijks tijdschrift,,1,74
@@ -580,6 +578,7 @@ t:desperta-ferro,Desperta Ferro : Historia moderna,,4,56
 t:nieuwsbrief-heemkring-vilvoorde-heemkring-hertog-hendrik-1-v,Nieuwsbrief Heemkring Vilvoorde (Heemkring Hertog Hendrik 1 Vilvoorde),,1,56
 t:heemkundige-kring-wissekerke-driemaandelijks-tijdschrift-van,Heemkundige Kring Wissekerke. Driemaandelijks tijdschrift van Heemkundige Kring Wissekerke VZW,,1,56
 issn:1388-6649,Jaarboek voor Middeleeuwse Geschiedenis (Hilversum),1388-6649,2,55
+issn:0921-142X,De zeventiende eeuw: cultuur in de Nederlanden in interdisciplinair perspectief: tijdschrift van de Werkgroep Zeventiende Eeuw (Deventer),0921-142X|2212-7402,8,55
 issn:0591-0633,Cahiers marxistes,0591-0633,1,55
 issn:0771-2723,Annales d’histoire de l’art et d’archéologie (Bruxelles),0771-2723,5,55
 t:oranjeboom,Oranjeboom,,2,55
@@ -643,7 +642,6 @@ t:nieuwsbrief,Nieuwsbrief,,9,48
 t:vaertlinck-contact-tijdschrift-van-de-genealogische-en-heemk,Vaertlinck contact. Tijdschrift van de genealogische en heemkundige kring Vaertlinck vzw – Willebroek,,1,48
 t:de-mecheleir-driemaandelijks-tijdschrift-van-de-vzw-mechelen,De Mecheleir : Driemaandelijks tijdschrift van de vzw ‘Mechelen 2000+’,,1,48
 issn:0395-2649,"Annales, Économies, Sociétés, Civilisations",0395-2649|1953-8146,13,47
-issn:0921-142X,De zeventiende eeuw: cultuur in de Nederlanden in interdisciplinair perspectief: tijdschrift van de Werkgroep Zeventiende Eeuw (Deventer),0921-142X,7,47
 t:le-pays-lorrain,Le Pays Lorrain,,3,47
 t:revue-belge-de-securite-sociale,Revue belge de sécurité sociale,,1,47
 t:veldeke,Veldeke,,3,47
@@ -703,6 +701,7 @@ t:driemaandelijks-tijdschrift-oudheidkundige-en-culturele-krin,Driemaandelijks T
 t:arts-and-society-in-flanders-and-the-netherlands,Arts and Society in Flanders and the Netherlands,,1,43
 t:gierle-lille-poederlee-wechelderzande,Gierle - Lille - Poederlee - Wechelderzande,,1,43
 t:ihoes,IHOES,,3,43
+issn:1371-7774,Tijdschrift voor industriële cultuur,1371-7774,2,42
 issn:2033-4753,Lias,2033-4753,3,42
 t:de-ijzerbode,De IJzerbode,,3,42
 t:de-eeklose-dobbelgebakkene,De Eeklose Dobbelgebakkene,,1,42
@@ -818,7 +817,6 @@ t:wallonie,Wallonie,,3,33
 t:liniaal-culturele-verenigingen-nieuwerkerken-nieuwerkerken-a,Liniaal: culturele verenigingen Nieuwerkerken (Nieuwerkerken-Aalst),,3,33
 t:jaarboek-van-het-leuvens-historisch-genootschap,Jaarboek van het Leuvens Historisch Genootschap,,2,33
 t:erfgoed-van-industrie-en-techniek-vlaams-nederlands-tijdschr,Erfgoed van Industrie en Techniek. Vlaams-Nederlands tijdschrift voor industriecultuur,,1,33
-t:appeltjes-van-het-meetjesland-jaarboek-van-het-historisch-ge,Appeltjes van het Meetjesland. Jaarboek van het Historisch Genootschap van het Meetjesland,,1,33
 t:land-in-zicht-koninklijke-vereniging-voor-natuur-en-stedensc,Land in zicht / Koninklijke Vereniging voor Natuur- en Stedenschoon,,1,33
 t:jaarboek-van-de-geschied-en-oudheidkundige-kring-van-stad-en,Jaarboek van de Geschied- en Oudheidkundige Kring van Stad en Land van Breda “De Oranjeboom”,,1,33
 t:annales-du-cercle-royal-d-histoire-et-d-archeologie-du-canto,Annales du Cercle royal d’histoire et d’archéologie du canton de Soignies,,3,33
@@ -837,6 +835,7 @@ t:bulletin-trimestriel-de-l-association-de-la-noblesse-du-roya,Bulletin trimestr
 t:bulletin-d-information-bimestriel,Bulletin d’information bimestriel,,3,32
 t:interbellum-vereniging-voor-de-studie-van-de-vernieuwende-cr,Interbellum / Vereniging voor de Studie van de Vernieuwende Creativiteit tussen de Twee Wereldoorlogen,,1,32
 t:analyse-de-l-ihoes,Analyse de l’IHOES,,1,32
+issn:0984-2292,Guerres mondiales et conflits contemporains,0984-2292|2101-0137,5,31
 t:population-et-famille,Population et Famille,,3,31
 t:les-cahiers-economiques-de-bruxelles,Les Cahiers économiques de Bruxelles,,10,31
 t:congres-de-comines-23-31-viii-1980-actes,"Congrès de Comines, 23–31 .VIII, 1980, Actes",,3,31
@@ -933,7 +932,6 @@ t:driemaandelijkse-nieuwsbrief-van-t-archief-gent-on-files-vzw,Driemaandelijkse 
 t:heemkundige-kring-de-vlierbes-beerse-vlimmeren-jaarboek,Heemkundige Kring De Vlierbes (Beerse-Vlimmeren) : Jaarboek,,1,26
 t:jaarboek-heemkring-scheldeveld-vereniging-voor-lokale-geschi,Jaarboek Heemkring Scheldeveld : Vereniging voor lokale geschiedenis van de streek tussen Leie en Schelde aangesloten bij Heemkunde Vlaanderen,,2,26
 t:vooys-tijdschrift-voor-letteren,Vooys : Tijdschrift voor Letteren,,2,26
-issn:0984-2292,Guerres mondiales et conflits contemporains,0984-2292|2101-0137,4,25
 issn:0268-4160,Continuity and change,0268-4160|1469-218X,3,25
 issn:0004-9468,Australian Journal of French Studies,0004-9468|2046-2913,1,25
 t:jaarboek-van-de-zottegemse-culturele-kring,Jaarboek van de Zottegemse Culturele Kring,,2,25
@@ -972,8 +970,8 @@ issn:0048-8003,Revue d’histoire moderne et contemporaine (Paris),0048-8003,9,2
 issn:0308-5694,Imago Mundi,0308-5694|1479-7801,3,23
 issn:0755-7809,Espace populations sociétés,0755-7809|2104-3752,5,23
 issn:1081-602X,The History of the Family,1081-602X|1873-5398,6,23
-issn:1375-5692,Jaarboek voor ecologische geschiedenis (Gent),1375-5692,2,23
 issn:1422-0857,"Crime, Histoire & Sociétés = Crime, History & Societies",1422-0857|1663-4837,4,23
+issn:1375-5692,Jaarboek voor ecologische geschiedenis (Gent),1375-5692,2,23
 issn:0143-4632,Journal of Multilingual and Multicultural Development,0143-4632|1747-7557,1,23
 issn:0034-2971,Reflets et perspectives de la vie économique,0034-2971,4,23
 t:caroloregium-valde-concelebratur,Caroloregium valde concelebratur,,1,23
@@ -987,6 +985,7 @@ t:chronique-de-l-annee-cercle-culturel-et-historique-de-rochef,Chronique de l'an
 t:heemkundige-kring-moorslede,Heemkundige Kring Moorslede,,2,23
 t:bulletin-mensuel-de-la-societe-d-archeologie-et-des-amis-du-,Bulletin mensuel de la Société d’Archéologie et des Amis du Musée de Binche,,1,23
 issn:0020-8590,International Review of Social History,0020-8590|1469-512X,5,22
+issn:1388-3186,Tijdschrift voor Genderstudies,1388-3186|2352-2437,4,22
 issn:1876-9071,Internationale Neerlandistiek,1876-9071|2214-5729,3,22
 issn:2211-0879,Journal of Dutch Literature,2211-0879|2211-0887,1,22
 issn:1947-5020,First World War Studies,1947-5020|1947-5039,1,22
@@ -1007,9 +1006,8 @@ t:bulletin-semestriel,Bulletin semestriel,,1,22
 t:thematijdschrift,ThemaTijdschrift,,1,22
 t:cambresis,Cambrésis,,2,22
 issn:0027-2671,Le Mouvement Social,0027-2671|1961-8646,3,21
-issn:1388-3186,Tijdschrift voor Genderstudies,1388-3186|2352-2437,3,21
+issn:0003-4436,Annales historiques de la Révolution française,0003-4436|1952-403X,6,21
 issn:0009-7497,Cîteaux. Commentarii cistercienses,0009-7497,2,21
-issn:1371-7774,Tijdschrift voor industriële cultuur,1371-7774,1,21
 issn:0014-2115,Études Germaniques,0014-2115,3,21
 issn:0166-0470,Bulletin van de Konijnklijke Nederlandse Oudheidkundige Bond,0166-0470,8,21
 issn:0335-2013,Relations Internationales,0335-2013,1,21
@@ -1028,7 +1026,6 @@ t:bulletin-historique-et-artistique-du-calaisis,Bulletin historique et artistiqu
 t:familieschoon-driemaandelijks-tijdschrift-de-v-geslachten-va,Familieschoon. Driemaandelijks tijdschrift De V Geslachten van Hoegaarden (1741),,1,21
 t:romaneske,Romaneske,,1,21
 t:tijdschrift-over-cultureel-erfgoed-driemaandelijks-tijdschri,Tijdschrift over cultureel erfgoed : Driemaandelijks tijdschrift,,2,21
-issn:0003-4436,Annales historiques de la Révolution française,0003-4436|1952-403X,5,20
 issn:0022-0094,Journal of Contemporary History,0022-0094|1461-7250,4,20
 issn:0265-6914,European History Quarterly,0265-6914|1461-7110,6,20
 issn:0034-4338,Renaissance Quarterly,0034-4338|1935-0236,2,20
@@ -1116,6 +1113,7 @@ t:jaarboek-beerse-vlimmeren-heemkundige-kring-de-vlierbes,Jaarboek Beerse-Vlimme
 t:tijdschrift-van-de-vereniging-vrienden-van-het-veurns-archie,Tijdschrift van de Vereniging Vrienden van het Veurns archief,,1,17
 t:scot-tijdschrift-vereniging-voor-heemkunde-schoten-vzw,Scot : Tijdschrift Vereniging voor Heemkunde Schoten VZW,,1,17
 t:de-spijcker-jaarboek-koninklijke-heemkundige-kring-essen,De Spijcker. Jaarboek. Koninklijke Heemkundige Kring Essen,,1,17
+issn:0373-6237,Bibliothèque de l’École des chartes,0373-6237,6,16
 issn:0066-6297,Archiv für Diplomatik,0066-6297|2194-5020,7,16
 issn:0391-5115,Journal of European Economic History,0391-5115,5,16
 issn:0751-2708,Médiévales,0751-2708|1777-5892,1,16
@@ -1147,7 +1145,6 @@ t:de-lage-landen-context-bij-cultuur-in-vlaanderen-en-nederlan,de lage landen �
 t:tesi-samanunga-viermaandelijks-tijdschrift-van-de-heemkundig,Tesi Samanunga. Viermaandelijks tijdschrift van de Heemkundige Kring Landrada van Munsterbilzen,,1,16
 t:heemkundige-kring-de-vlierbes-jaarboek-beerse-vlimmeren,Heemkundige Kring De Vlierbes : Jaarboek Beerse Vlimmeren,,1,16
 issn:0013-8266,The English Historical Review,0013-8266|1477-4534,6,15
-issn:0373-6237,Bibliothèque de l’École des chartes,0373-6237,5,15
 issn:0032-4663,Population,0032-4663|1957-7966,4,15
 issn:0004-3079,The Art Bulletin,0004-3079|1559-6478,4,15
 issn:0952-3367,The International Journal of the History of Sport,0952-3367|1743-9035,3,15
@@ -1180,6 +1177,7 @@ issn:0770-4518,Recherches économiques de Louvain,0770-4518|1782-1495,8,14
 issn:0777-883X,Tijdschrift voor sociologie (Brussel),0777-883X,2,14
 issn:0772-7488,Archaeologia Belgica,0772-7488,1,14
 issn:0191-6599,History of European Ideas,0191-6599|1873-541X,2,14
+issn:0018-2141,Hispania,0018-2141|1988-8368,2,14
 issn:1385-3783,Journal of Early Modern History,1385-3783|1570-0658,3,14
 issn:0195-6663,Appetite,0195-6663,3,14
 issn:0039-2944,Studi Francesi,0039-2944|2421-5856,1,14
@@ -1201,6 +1199,7 @@ issn:2351-9916,Journal of Migration History,2351-9916|2351-9924,1,13
 issn:1478-7318,Dix-neuf : Journal of the Society of Dix-Neuviémistes,1478-7318,2,13
 issn:2588-8277,"De Moderne Tijd : De Lage Landen, 1780-1940",2588-8277|2667-162X,3,13
 t:burlington-magazine,Burlington Magazine,,2,13
+issn:1373-9719,"B. I. Recherches Économiques Sociales, Louvain, 24ᵉ ann",1373-9719,10,12
 issn:0022-0469,The Journal of Ecclesiastical History,0022-0469|1469-7637,5,12
 issn:0363-1990,Journal of Family History,0363-1990|1552-5473,4,12
 issn:0025-7273,Medical History,0025-7273|2048-8343,3,12
@@ -1209,25 +1208,23 @@ issn:0008-0055,Cahiers d’études africaines,0008-0055|1777-5353,1,12
 issn:0008-7041,The Cartographic Journal,0008-7041|1743-2774,2,12
 issn:0769-4563,Etudes littéraires africaines,0769-4563,1,12
 issn:0001-6810,Acta Politica,0001-6810|1354-0688|1460-3683|1741-1416,4,12
+issn:0244-7827,Politique africaine,0244-7827,1,12
 issn:0024-2160,The Library,0024-2160|1744-8581,3,12
 issn:0024-1415,Les Lettres romanes,0024-1415|2295-8991,2,12
-issn:0244-7827,Politique africaine,0244-7827,1,12
 issn:0001-4176,Bulletin des Séances de l’Académie royale des Sciences d’Outre-Mer = Mededelingen der Zittingen van de Koninklijke Academie voor Overzeese Wetenschappen,0001-4176,1,12
 t:la-wallonie-le-pays-et-les-hommes,"La Wallonie, le Pays et les hommes",,1,12
 issn:0022-2801,The Journal of Modern History,0022-2801|1537-5358,5,11
-issn:1373-9719,"B. I. Recherches Économiques Sociales, Louvain, 24ᵉ ann",1373-9719,9,11
 issn:0018-2613,Historische Zeitschrift,0018-2613|2196-680X,7,11
 issn:0016-4119,Gallia : Archéologie de la France antique,0016-4119|2109-9588,5,11
 issn:0022-1953,The Journal of Interdisciplinary History,0022-1953|1530-9169,3,11
-issn:0018-2141,Hispania,0018-2141|1988-8368,1,11
 issn:1354-5078,Nations and nationalism,1354-5078|1469-8129,4,11
 issn:0012-4273,Dix-Septieme Siecle,0012-4273,5,11
 issn:1957-5246,"Histoire, monde et cultures religieuses",1957-5246|2264-4938,3,11
 issn:0954-6650,Journal of the History of Collections,0954-6650|1477-8564,2,11
 issn:0267-7768,Construction History,0267-7768,2,11
 issn:1360-2365,The Journal of Architecture,1360-2365|1466-4410,2,11
-issn:0740-9710,Food and Foodways,0740-9710|1542-3484,4,11
 issn:0002-0206,African Studies Review,0002-0206|1555-2462,1,11
+issn:0740-9710,Food and Foodways,0740-9710|1542-3484,4,11
 issn:2031-0293,Brussels Studies,2031-0293,1,11
 issn:2543-1587,Early Modern Low Countries,2543-1587,1,11
 issn:1462-9712,The Court Historian,1462-9712|2056-3450,1,11
@@ -1237,6 +1234,7 @@ issn:0950-3471,Historical Research,0950-3471|1468-2281,6,10
 issn:0083-5897,Viator,0083-5897|2031-0234,4,10
 issn:0361-5413,History in Africa,0361-5413|1558-2744,1,10
 issn:0008-8080,The Catholic Historical Review,0008-8080|1534-0708,3,10
+issn:0035-1423,Augustiniana (Leuven),0035-1423|2105-2573,5,10
 issn:0294-1759,Vingtième siècle,0294-1759,4,10
 issn:1265-1354,Revue d’histoire du XIXe siècle,1265-1354|1777-5329,2,10
 issn:0960-7773,Contemporary European History,0960-7773|1469-2171,1,10
@@ -1280,7 +1278,6 @@ issn:0300-9505,Rev. d'H. de l'Église de France,0300-9505,2,8
 issn:0077-8958,Metropolitan Museum Journal (New York),0077-8958|2169-3072,3,8
 issn:0022-0507,The Journal of Economic History,0022-0507|1471-6372,4,8
 issn:0843-8714,International Journal of Maritime History,0843-8714|2052-7756,4,8
-issn:0035-1423,Augustiniana (Leuven),0035-1423|2105-2573,3,8
 issn:0035-2349,Revue d’Histoire de la Pharmacie,0035-2349,2,8
 issn:0956-7933,Rural History,0956-7933|1474-0656,4,8
 issn:0172-6404,Historical Social Research,0172-6404,4,8
@@ -1303,13 +1300,13 @@ issn:0168-9959,Tijdschrift voor Theologie,0168-9959,1,8
 issn:0214-4018,Cuadernos de Historia Moderna,0214-4018|1988-2475,2,8
 issn:0013-8398,English Studies in Africa,0013-8398|1943-8117,1,8
 issn:0730-479X,The Tocqueville Review,0730-479X|1918-6649,2,8
-issn:2212-7402,De zeventiende eeuw,2212-7402,1,8
 issn:0181-0448,La revue d'Alsace et de Lorraine,0181-0448|2260-2941,2,8
 issn:2796-146X,Les Cahiers du Cevipol,2796-146X,1,8
 issn:0035-2160,Revue des questions scientifiques,0035-2160,3,8
 issn:0035-3841,Revue philosophique de Louvain (Louvain-la-Neuve),0035-3841,3,7
 issn:0008-8994,Centaurus. An International Journal of the History of Science and its Cultural Aspects,0008-8994|1600-0498,2,7
 issn:0075-2207,Jahrbuch der Berliner Museen,0075-2207,3,7
+issn:0071-9706,Frühmittelalterliche Studien (Berlin),0071-9706|1613-0812,3,7
 issn:0037-7686,Social Compass,0037-7686|1461-7404,1,7
 issn:1363-3554,History Workshop Journal,1363-3554|1477-4569,2,7
 issn:1123-9883,Mélanges de l’École française de Rome. Moyen Âge,1123-9883|1724-2150,1,7
@@ -1325,6 +1322,8 @@ issn:0031-0387,Pallas,0031-0387|2272-7639,2,7
 issn:2275-6639,ABE Journal,2275-6639,3,7
 issn:0308-7298,History of Photography,0308-7298|2150-7295,3,7
 issn:0001-9720,Africa,0001-9720|1750-0184,2,7
+issn:1370-0731,Revue internationale de politique comparée,1370-0731,1,7
+issn:1631-0438,Outre-Mers,1631-0438,2,7
 issn:1611-8944,Journal of Modern European History = Zeitschrift für moderne europäische Geschichte = Revue d’histoire européenne contemporaine,1611-8944|2631-9764,2,7
 issn:0295-5024,Roman 20-50 : Revue d’étude du roman du XXe et XXie siècles (Lille),0295-5024,1,7
 issn:0008-0365,Cahiers naturalistes,0008-0365,1,7
@@ -1337,10 +1336,10 @@ issn:0006-128X,The Papers of the Bibliographical Society of America,0006-128X|23
 issn:1774-4296,Anabases,1774-4296|2256-9421,2,7
 issn:0275-7206,History and Anthropology,0275-7206|1477-2612,1,7
 issn:1082-9636,Journal of medieval and renaissance studies,1082-9636|1527-8263,4,7
-issn:1370-0731,Revue internationale de politique comparée,1370-0731,1,7
 issn:1461-670X,Journalism Studies,1461-670X|1469-9699,2,7
 issn:0076-5872,Mediaeval Studies,0076-5872|2507-0436,2,6
 issn:0362-1529,Traditio,0362-1529|2166-5508,3,6
+issn:0001-4141,Bull. de la Cl. des Sc. de l’Ac. r. de B,0001-4141,4,6
 issn:0003-9233,Archiv für Kulturgeschichte,0003-9233|2194-3958,4,6
 issn:0025-3359,The Mariner’s Mirror,0025-3359|2049-680X,2,6
 issn:0004-3249,The Art Journal,0004-3249|2325-5307,3,6
@@ -1349,28 +1348,33 @@ issn:0378-7931,Déviance et Société (Paris),0378-7931,3,6
 issn:0770-2310,Revue interdisciplinaire d’études juridiques,0770-2310,2,6
 issn:0772-4381,De Uil van Minerva,0772-4381,2,6
 issn:0034-1932,Recusant History,0034-1932,2,6
+issn:0399-0826,"Annales de Bretagne et des pays de l'ouest (Anjou, Maine, Touraine)",0399-0826|2108-6443,3,6
+issn:0021-1753,Isis,0021-1753|1545-6994,4,6
 issn:0927-3336,Tijdschrift voor Waterstaatsgeschiedenis,0927-3336,1,6
 issn:0039-2936,Studi Emigrazione,0039-2936,2,6
 issn:0952-4649,Journal of Design History,0952-4649|1741-7279,1,6
 issn:0021-8103,Journal des Savants,0021-8103,2,6
 issn:0079-4236,Post-Medieval Archaeology,0079-4236|1745-8137,2,6
+issn:0049-8661,Zeitschrift für romanische Philologie,0049-8661|1865-9063,2,6
 issn:0395-9317,Cahiers de la Méditerranée,0395-9317|1773-0201,2,6
 issn:0968-3445,War in History,0968-3445|1477-0385,1,6
 issn:0040-165X,Technology and Culture,0040-165X|1097-3729,3,6
+issn:0995-7367,Migrations Société,0995-7367,3,6
 issn:1757-2460,Journal for Research into Freemasonry and Fraternalism,1757-2460|1757-2479,1,6
 issn:0305-7488,Journal of Historical Geography,0305-7488,1,6
+issn:1846-8551,Ikon,1846-8551|2507-041X,3,6
 issn:0014-214X,Études littéraires,0014-214X|1708-9069,2,6
 issn:0391-8467,Studi Medievali,0391-8467,1,6
 issn:1792-2593,Almagest,1792-2593|2507-0371,3,6
+issn:2115-6360,Cahiers de recherches médiévales et humanistes,2115-6360|2273-0893,2,6
 issn:0287-1637,Hikaku toshi shi kenkyu,0287-1637,2,6
-issn:0361-7882,The International Journal of African Historical Studies,0361-7882,2,6
-issn:1631-0438,Outre-Mers,1631-0438,1,6
 issn:0308-6534,The Journal of Imperial and Commonwealth History,0308-6534|1743-9329,2,6
+issn:0361-7882,The International Journal of African Historical Studies,0361-7882,2,6
+issn:0755-7884,Nord',0755-7884,2,6
 issn:0141-6790,Art History,0141-6790|1467-8365,2,6
 issn:1326-4826,Architectural Theory Review,1326-4826|1755-0475,2,6
 issn:0214-6452,Anales de historia del arte,0214-6452|1988-2491,1,6
 issn:2177-7306,Signum,2177-7306,1,6
-issn:0049-8661,Zeitschrift für romanische Philologie,0049-8661|1865-9063,2,6
 issn:0249-7638,Bulletin de la Société préhistorique française,0249-7638|1760-7361,1,6
 issn:0777-3579,Revue trimestrielle des droits de l’Homme,0777-3579,2,6
 issn:1149-6630,Tsafon. Revue d’études juives du Nord,1149-6630|2609-6420,1,6
@@ -1380,13 +1384,9 @@ issn:0358-5522,Scandinavian Economic History Review,0358-5522|1750-2837,4,5
 issn:0035-8029,Romania,0035-8029,1,5
 issn:0003-4398,Annales du Midi,0003-4398,4,5
 issn:0342-2852,Zeitschrift für Unternehmensgeschichte,0342-2852|2367-2293,4,5
-issn:0001-4141,Bull. de la Cl. des Sc. de l’Ac. r. de B,0001-4141,3,5
 issn:0165-2516,International Journal of the Sociology of Language,0165-2516|1613-3668,2,5
 issn:0047-8105,Moreana,0047-8105|2398-4961,1,5
-issn:0071-9706,Frühmittelalterliche Studien,0071-9706|1613-0812,2,5
-issn:0399-0826,"Annales de Bretagne et des pays de l'ouest (Anjou, Maine, Touraine)",0399-0826|2108-6443,2,5
 issn:0153-9337,Archéologie médiévale,0153-9337|2608-4228,2,5
-issn:0021-1753,Isis,0021-1753|1545-6994,3,5
 issn:1123-9891,Mélanges de l’Ecole française de Rome. (Rome),1123-9891|1724-2142,4,5
 issn:0959-2296,Diplomacy & Statecraft,0959-2296|1557-301X,3,5
 issn:0221-6280,Histoire de l’éducation,0221-6280|2102-5452,2,5
@@ -1410,14 +1410,14 @@ issn:0778-0443,Tijdschrift voor Onderwijsrecht en Onderwijsbeleid,0778-0443,1,5
 issn:0165-182X,Tijdschrift voor Criminologie,0165-182X,1,5
 issn:1659-4223,Revista de Estudios Históricos de la Masonería Latinoamericana y Caribeña,1659-4223,1,5
 issn:1478-0038,Cultural and Social History,1478-0038|1478-0046,2,5
+issn:2162-9544,Digital Philology,2162-9544|2162-9552,3,5
 issn:1369-118X,"Information, Communication and Society",1369-118X|1468-4462,2,5
 issn:2084-4115,Krakowskie Studia z Historii Państwa i Prawa,2084-4115,1,5
 issn:1468-7968,Ethnicities,1468-7968|1741-2706,1,5
 issn:2295-0311,Cahiers Mémoire et Politique,2295-0311,1,5
-issn:0995-7367,Migrations Société,0995-7367,2,5
 issn:1368-8790,Postcolonial Studies,1368-8790|1466-1888,1,5
 issn:0035-2365,Revue d'histoire diplomatique,0035-2365,3,5
-issn:1846-8551,Ikon,1846-8551|2507-041X,2,5
+issn:1357-6275,Mortality : Promoting the Interdisciplinary Study of Death and Dying,1357-6275|1469-9885,2,5
 issn:1532-5768,Journal of Colonialism & Colonial History,1532-5768,2,5
 issn:1484-2254,Memini,1484-2254|1929-221X,1,5
 issn:1916-8470,Alternative francophone,1916-8470,1,5
@@ -1429,10 +1429,7 @@ issn:1752-6272,Journal of War & Culture Studies,1752-6272|1752-6280,1,5
 issn:0242-7702,Les Nouvelles de l'archéologie,0242-7702|2425-1941,2,5
 issn:0778-9750,The Journal of Medieval Latin,0778-9750|2034-645X,1,5
 issn:1556-2948,Journal of Immigrant & Refugee Studies,1556-2948|1556-2956,1,5
-issn:0755-7884,Nord',0755-7884,1,5
-issn:1357-6275,Mortality : Promoting the Interdisciplinary Study of Death and Dying,1357-6275|1469-9885,2,5
 issn:1021-545X,Fundamina,1021-545X,1,5
-issn:1752-8631,African and Black Diaspora,1752-8631|1752-864X,2,5
 issn:0567-8269,Acta Universitatis Carolinae. Philologica,0567-8269|2464-6830,1,5
 issn:0034-8325,Revista de historia,0034-8325|2663-371X,2,5
 issn:0303-965X,Revue Internationale des Sciences Administratives,0303-965X|2411-2909,1,5
@@ -1457,7 +1454,7 @@ issn:0016-1071,French Historical Studies,0016-1071|1527-5493,1,4
 issn:0003-3790,Annals of Sc,0003-3790|1464-505X,4,4
 issn:1201-0421,Bulletin d'histoire politique,1201-0421|1929-7653,2,4
 issn:0025-2603,Manuscripta,0025-2603|2031-0226,3,4
-issn:1527-2036,Journal of Women’s History,1527-2036,1,4
+issn:1042-7961,Journal of Women’s History,1042-7961|1527-2036,1,4
 issn:0964-4016,Environmental Politics,0964-4016|1743-8934,1,4
 issn:0009-6407,Church History,0009-6407|1755-2613,3,4
 issn:0920-9875,NEHA-bulletin (Amsterdam),0920-9875,2,4
@@ -1469,6 +1466,7 @@ issn:0040-7437,Tijdschrift voor Bestuurswetenschappen en Publiek Recht,0040-7437
 issn:0032-4728,Population Studies,0032-4728|1477-4747,1,4
 issn:0169-3379,Incontri,0169-3379|2214-7705,2,4
 issn:0048-8046,Revue européenne des sciences sociales (Cahiers Vilfredo Pareto),0048-8046|1663-4446,2,4
+issn:1379-2547,Quaestio,1379-2547|2295-9033,2,4
 issn:1296-2074,Journal of Cultural Heritage,1296-2074|1778-3674,2,4
 issn:0079-9068,Quellen und Forschungen aus italienischen Archiven und Bibliotheken,0079-9068|1865-8865,2,4
 issn:0484-8942,Revue numismatique,0484-8942,1,4
@@ -1479,6 +1477,7 @@ issn:0953-5233,Gender and History,0953-5233|1468-0424,2,4
 issn:1936-9816,Museum History Journal,1936-9816|1936-9824,1,4
 issn:1939-6724,The Journal for the History of Childhood and Youth,1939-6724|1941-3599,3,4
 issn:0036-9543,Screen,0036-9543|1460-2474,1,4
+issn:0048-8593,Romantisme : Revue du dix-neuvième siècle,0048-8593,2,4
 issn:1377-7645,Association des néerlandistes de Belgique francophone,1377-7645,2,4
 issn:1877-7236,Water History,1877-7236|1877-7244,1,4
 issn:0039-3258,Studia monastica,0039-3258,1,4
@@ -1486,18 +1485,19 @@ issn:2045-4813,Transfers,2045-4813|2045-4821,3,4
 issn:1086-315X,Eighteenth-Century Studies,1086-315X,1,4
 issn:0002-1482,Agricultural History,0002-1482|1533-8290,1,4
 issn:1022-8195,Language Matters,1022-8195|1753-5395,2,4
-issn:2162-9552,Digital Philology,2162-9552,2,4
 issn:1461-9571,European Journal of Archaeology,1461-9571|1741-2722,2,4
 issn:1355-6509,Studies in Intercultural Communication,1355-6509|1757-0409,2,4
 issn:0266-6286,Word & Image,0266-6286|1943-2178,2,4
 issn:0940-3566,Comparativ : Zeitschrift für Globalgeschichte und vergleichende Gesellschaftsforschung,0940-3566,2,4
 issn:1947-6566,Journal of Medieval Religious Cultures,1947-6566|2153-9650,2,4
 issn:0737-4453,Source : Notes in the History of Art,0737-4453|2328-207X,4,4
+issn:0213-2079,Studia historica. Historia moderna,0213-2079|2386-3889,1,4
 issn:0258-2473,South African Historical Journal,0258-2473|1726-1686,1,4
 issn:0335-5985,Archives de Sciences Sociales des Religions,0335-5985|1777-5825,3,4
 issn:0022-4227,Journal of Religious History,0022-4227|1467-9809,2,4
 issn:2328-1308,Hipogrifo : Revista de Literatura y Cultura del Siglo de Oro,2328-1308,1,4
 issn:1369-6815,Journal of African Cultural Studies,1369-6815|1469-9346,1,4
+issn:1755-182X,Journal of Tourism History,1755-182X|1755-1838,1,4
 issn:0748-1187,Death Studies,0748-1187|1091-7683,1,4
 issn:0965-4313,European Planning Studies,0965-4313|1469-5944,1,4
 issn:0014-0481,Espaces et sociétés,0014-0481,1,4
@@ -1507,17 +1507,15 @@ issn:0016-9161,Gesnerus,0016-9161|2297-7953,1,4
 issn:1774-4466,Seizième Siècle,1774-4466,1,4
 issn:1951-6169,E-Spania,1951-6169,1,4
 issn:0001-5830,Magyar Tudományos Akadémia,0001-5830|1588-2608,3,4
+issn:1752-8631,African and Black Diaspora,1752-8631|1752-864X,1,4
 issn:1142-852X,Hommes & Migrations,1142-852X|2262-3353,2,4
-issn:0213-2079,Studia historica. Historia moderna,0213-2079|2386-3889,1,4
 issn:2196-6648,Journal of Early Modern Christianity,2196-6648|2196-6656,2,4
 issn:0025-5025,Master drawings,0025-5025,1,4
 issn:2183-2463,Politics and Governance,2183-2463,1,4
 issn:1746-0654,Early Popular Visual Culture,1746-0654|1746-0662,1,4
 issn:2557-3659,Aedificare. Revue internationale d’histoire de la construction,2557-3659,1,4
-issn:1755-182X,Journal of Tourism History,1755-182X|1755-1838,1,4
 issn:1352-7258,International Journal of Heritage Studies,1352-7258|1470-3610,1,4
 issn:0023-3609,Konsthistorisk tidskrift (Stockholm),0023-3609|1651-2294,3,4
-issn:2115-6360,Cahiers de recherches médiévales et humanistes,2115-6360|2273-0893,1,4
 issn:0037-9212,Revue française d’Histoire du Livre,0037-9212,1,4
 issn:2515-1088,European Journal of Politics and Gender,2515-1088|2515-1096,1,4
 issn:1291-6412,Mouvements,1291-6412,1,4
@@ -1532,6 +1530,7 @@ issn:0083-9981,Wiener Jahrbuch für Kunstgeschichte,0083-9981|2307-2962,3,3
 issn:0006-2278,Tijdschrift voor filosofie en theologie,0006-2278|1783-1377,2,3
 issn:0300-9513,Rev. française d’H. d’Outremer,0300-9513,3,3
 issn:0003-4134,Annales de Normandie,0003-4134,2,3
+issn:2193-2336,Militärgeschichtliche Mitteilungen,2193-2336|2196-6850,3,3
 issn:0078-2122,Nottingham mediaeval studies,0078-2122|2507-0444,3,3
 issn:0047-4800,Littérature,0047-4800,2,3
 issn:0008-3968,Canadian Journal of African Studies,0008-3968|1923-3051,2,3
@@ -1545,6 +1544,7 @@ issn:0038-0334,Sociologische Gids,0038-0334|1574-3314,2,3
 issn:1474-9041,European Educational Resaerch Journal,1474-9041,3,3
 issn:1424-845X,Zeitschrift für pädagogische Historiographie,1424-845X,1,3
 issn:0018-2680,History of education quarterly,0018-2680|1748-5959,2,3
+issn:0720-3659,Geschichte in Köln,0720-3659|2198-0667,2,3
 issn:0378-4916,Collectanea Cisterciensia,0378-4916,1,3
 issn:0145-2258,African Economic History,0145-2258,1,3
 issn:1539-3402,French Colonial History,1539-3402|1543-7787,1,3
@@ -1564,12 +1564,14 @@ issn:1468-2745,Cold War History,1468-2745|1743-7962,1,3
 issn:1627-4873,LXXIV,1627-4873|1960-601X,2,3
 issn:1740-6315,Home Cultures,1740-6315|1751-7427,3,3
 issn:0035-1113,Tijdschrift voor sociaal recht,0035-1113,2,3
+issn:0925-4757,Yearbook of the International Reynard Society,0925-4757|1569-9951,3,3
 issn:0048-7988,Revue d’histoire de l’église de France,0048-7988|2109-9502,1,3
 issn:1388-199X,Journal of the History of International Law,1388-199X|1571-8050,2,3
 issn:0300-3930,Local Government Studies,0300-3930|1743-9388,2,3
 issn:0269-8897,Science in Context,0269-8897|1474-0664,2,3
 issn:0034-5822,Restoration and 18th-century theatre research,0034-5822,1,3
 issn:1661-4941,Articulo. Journal of Urban Research,1661-4941,2,3
+issn:0026-3672,Microchimica acta,0026-3672|1436-5073,2,3
 issn:1479-0718,International Journal of Multilingualism,1479-0718|1747-7530,1,3
 issn:0007-5140,Bulletin of the History of Medicine,0007-5140|1086-3176,2,3
 issn:0036-7834,Schweizerische Zeitschrift für Geschichte,0036-7834,1,3
@@ -1585,14 +1587,17 @@ issn:1048-6801,Contemporary Theatre Review,1048-6801|1477-2264,1,3
 issn:0268-1145,Literary and linguistic computing 30,0268-1145|2055-7671|2055-768X,2,3
 issn:1057-2414,International Journal of Nautical Archaeology,1057-2414|1095-9270,2,3
 issn:0029-3970,Notes and Queries,0029-3970|1471-6941,1,3
+issn:0769-3362,Droit et Société,0769-3362,1,3
+issn:2034-7650,Participations,2034-7650,1,3
 issn:1374-3864,Fédéralisme - Régionalisme,1374-3864,1,3
 issn:1466-4208,Current Issues in Language Planning,1466-4208|1747-7506,1,3
 issn:0001-9909,African Affairs,0001-9909|1468-2621,1,3
 issn:0305-6244,Review of African Political Economy,0305-6244|1740-1720,1,3
+issn:0253-3952,Social Dynamics. A Journal of African Studies,0253-3952|1940-7874,1,3
+issn:1374-7886,Systematics and Geography of Plants,1374-7886,1,3
 issn:0956-5698,Records Management Journal,0956-5698,2,3
-issn:2213-0624,"International Journal for History, Culture and Modernity",2213-0624|2214-9910,1,3
+issn:2213-0624,"International Journal for History, Culture and Modernity",2213-0624|2214-9910|2666-6529,1,3
 issn:1380-6319,Agora : Tijdschrift voor sociaal-ruimtelijke vraagstukken,1380-6319,2,3
-issn:0048-8593,Romantisme : Revue du dix-neuvième siècle,0048-8593,1,3
 issn:1075-2196,Archaeological Prospection,1075-2196|1099-0763,1,3
 issn:1461-4103,Environmental archaeology,1461-4103|1749-6314,1,3
 issn:0276-2854,Erasmus Studies,0276-2854|1874-9275,2,3
@@ -1628,7 +1633,6 @@ issn:2373-5171,History of Retailing and Consumption,2373-5171|2373-518X,2,3
 issn:0029-4888,Nouvelles de l’Estampe,0029-4888|2680-4999,1,3
 issn:2444-0043,Historia y Memoria de la Educación,2444-0043,1,3
 issn:2493-8637,Revue du droit des religions,2493-8637|2534-7462,1,3
-issn:0769-3362,Droit et Société,0769-3362,1,3
 issn:2262-7030,Question(s) de management,2262-7030,1,3
 issn:0341-2059,Communications : The European Journal of Communication Research,0341-2059|1613-4087,1,3
 issn:0031-5982,Perspectives in Biology and Medicine,0031-5982|1529-8795,2,3
@@ -1642,12 +1646,12 @@ issn:2530-6472,Investigaciones históricas : Época moderna y contemporánea,253
 issn:2374-5118,European Politics and Society,2374-5118|2374-5126,1,3
 issn:2431-4501,Revue des politiques sociales et familiales,2431-4501,1,3
 issn:1351-1610,Innovation : The European Journal of Social Science Research,1351-1610|1469-8412,1,3
-issn:2034-7650,Participations,2034-7650,1,3
 issn:0261-9768,European Journal of Teacher Education,0261-9768|1469-5928,1,3
 issn:0315-2340,Documentation et Bibliothèques,0315-2340|2291-8949,1,3
 issn:2421-5503,Interfaces. A Journal of medieval European literatures,2421-5503,1,3
 issn:0182-2411,L’Histoire,0182-2411|2108-6753,1,3
 issn:0210-9174,Revista de filología española,0210-9174|1988-8538,1,3
+issn:1761-4961,Pecia : Le livre et l’écrit,1761-4961|2295-970X,2,3
 issn:0250-6459,Zeitschrift für neuere Rechtsgeschichte,0250-6459,2,3
 issn:0718-2295,Revista Chilena de literatura,0718-2295,2,3
 issn:0035-2950,Revue française de Science Politique,0035-2950,2,2
@@ -1664,7 +1668,6 @@ issn:0018-2702,History of Political Economy,0018-2702|1527-1919,1,2
 issn:0070-6760,Dix-huitième siècle,0070-6760,2,2
 issn:0018-246X,Historical Journal,0018-246X|1469-5103,2,2
 issn:0022-0620,The Journal of Educational Aministration and History,0022-0620|1478-7431,2,2
-issn:2193-2336,Militärgeschichtliche Mitteilungen,2193-2336|2196-6850,2,2
 issn:0260-6755,"Parliaments, Estates and Representation",0260-6755|1947-248X,1,2
 issn:0165-1153,Itinerario: bulletin of the Leiden centre for the history of European expansion (Leiden),0165-1153|2041-2827,2,2
 issn:0034-6586,Review of Income and Wealth,0034-6586|1475-4991,2,2
@@ -1673,6 +1676,7 @@ issn:0021-969X,Journal of Church and State,0021-969X|2040-4867,2,2
 issn:1254-728X,Histoire et Sociétés rurales (Caen),1254-728X,2,2
 issn:2253-8291,Historia. Instituciones Documentos,2253-8291,2,2
 issn:0734-1512,History and technology: an international journal,0734-1512|1477-2620,1,2
+issn:1370-7493,Recherches de théologie et philosophie médiévales - Forschungen zur Theologie Und Philosophie des Mittelalters (Leuven),1370-7493,2,2
 issn:0987-3368,Louvain-la-Neuvc,0987-3368,2,2
 issn:0309-0728,Industrial Archaeology Review,0309-0728|1745-8196,2,2
 issn:0753-5015,Gazette du livre médiéval,0753-5015,1,2
@@ -1682,7 +1686,6 @@ issn:0032-2970,The Polish review,0032-2970,1,2
 issn:0341-8375,Archiv für Reformationsgeschichte. Beiheft: Literaturbericht,0341-8375,1,2
 issn:1383-7079,Tijdschrift van de Vereniging voor Nederlandse Muziekgeschiedenis,1383-7079,2,2
 issn:1183-112X,"The Northern Mariner / Le Marin du Nord (Kingston, Ontario, Canada)",1183-112X|2561-5467,2,2
-issn:0720-3659,Geschichte in Köln,0720-3659|2198-0667,1,2
 issn:0035-0974,Revue d’Allemagne et des pays de langue allemande,0035-0974,1,2
 issn:1253-7837,Revue germanique internationale,1253-7837|1775-3988,1,2
 issn:1764-2507,Le temps des Médias. Revue d’Histoire (Paris),1764-2507,2,2
@@ -1710,12 +1713,14 @@ issn:0268-4527,Intelligence & National Security,0268-4527|1743-9019,2,2
 issn:0007-9766,Cahiers de Géographie du Québec,0007-9766|1708-8968,1,2
 issn:0769-0959,1895 : Revue de l’association française de recherche sur l’histoire du cinéma,0769-0959|1960-6176,2,2
 issn:0037-8887,Archivum historicum societatis Iesu (Rome),0037-8887,2,2
-issn:1379-2547,Quaestio,1379-2547|2295-9033,1,2
 issn:0003-9101,Archiv für Geschichte der Philosophie,0003-9101|1613-0650,1,2
 issn:0007-4640,Bulletin hispanique,0007-4640|1775-3821,1,2
+issn:0002-6980,Ambix,0002-6980|1745-8234,2,2
+issn:0140-2390,Journal of strategic studies,0140-2390|1743-937X,1,2
 issn:1467-2227,Enterprise & Society,1467-2227|1467-2235,2,2
 issn:1684-4904,Lexikos,1684-4904,1,2
 issn:2031-0110,Communio: Internationaal Katholiek Tijdschrift,2031-0110,2,2
+issn:1764-1977,Afrique & histoire. Revue internationale,1764-1977,1,2
 issn:1177-2484,"Journal of Men, Masculinities and Spirituality",1177-2484,1,2
 issn:0014-2204,Les Etudes Sociales,0014-2204,2,2
 issn:0167-8507,Journal of cross-cultural and interlanguage communication,0167-8507|1613-3684,2,2
@@ -1786,6 +1791,7 @@ issn:0966-369X,"Gender, Place and Culture",0966-369X|1360-0524,1,2
 issn:2276-2019,Anthropologie et développement,2276-2019|2553-1719,2,2
 issn:2444-1961,"CLINA : An interdisciplinary journal of translation, interpreting and intercultural communication",2444-1961,2,2
 issn:1876-2700,Translation and Interpreting Studies,1876-2700|1932-2798,1,2
+issn:0761-3032,Anthropozoologica,0761-3032|2107-0881,1,2
 issn:0016-7746,Netherlands Journal of Geosciences,0016-7746|1573-9708,1,2
 issn:0002-9483,American Journal of Physical Anthropology,0002-9483|1096-8644,2,2
 issn:2445-2378,Mediterranea. International Journal on the Transfer of Knowledge,2445-2378,1,2
@@ -1799,8 +1805,10 @@ issn:0017-257X,Government and Opposition,0017-257X|1477-7053,2,2
 issn:2156-9428,Nouvelles études francophones,2156-9428,1,2
 issn:1494-4936,Encounters in Theory and History of Education,1494-4936|2560-8371,2,2
 issn:0197-9183,International Migration Review,0197-9183|1747-7379,1,2
+issn:0588-8018,Communications,0588-8018,1,2
 issn:0018-2257,Histoire Sociale - Social History,0018-2257|1918-6576,2,2
 issn:2109-2761,Revue de la BNU (Strasbourg),2109-2761|2679-6104,1,2
+issn:2240-7456,Revue italienne d’études françaises,2240-7456,2,2
 issn:0569-9878,Anales cervantinos,0569-9878|1988-8325,1,2
 issn:0049-8653,Zeitschrift für Literaturwissenschaft und Linguistik,0049-8653|2365-953X,1,2
 issn:1462-2459,Reformation & Renaissance Review,1462-2459|1743-1727,1,2
@@ -1816,7 +1824,6 @@ issn:0034-7981,Revista de dialectología y tradiciones populares,0034-7981|1988-
 issn:0365-6691,Archivos de la Sociedad Española de Oftalmologia,0365-6691,1,2
 issn:0180-930X,Les Annales de la recherche urbaine,0180-930X,1,2
 issn:0013-0559,Économie rurale,0013-0559|2105-2581,2,2
-issn:0026-3672,Microchimica acta,0026-3672|1436-5073,1,2
 issn:0924-7963,Journal of Marine Systems,0924-7963,1,2
 issn:0034-1282,Recherches sociographiques,0034-1282|1705-6225,1,2
 issn:1750-4902,Holocaust Studies,1750-4902|2048-4887,1,2
@@ -1881,7 +1888,6 @@ issn:0994-3722,Spirale : Revue de recherches en éducation,0994-3722,1,2
 issn:0034-3404,Regional Studies,0034-3404|1360-0591,1,2
 issn:2565-6570,Studies : An Irish Quarterly Review,2565-6570,1,2
 issn:0180-8214,Commentaire,0180-8214,1,2
-issn:0588-8018,Communications,0588-8018,1,2
 issn:0828-9999,Revue Québécoise de droit international,0828-9999|2561-6994,1,2
 issn:0003-9837,Archives Juives,0003-9837,1,2
 issn:1959-6782,Sécurité globale,1959-6782,1,2
@@ -1891,7 +1897,6 @@ issn:1751-2786,Journalism Practice,1751-2786|1751-2794,1,2
 issn:2295-3671,Clara,2295-3671,1,2
 issn:2266-4734,Revue des Deux Mondes,2266-4734,2,2
 issn:1661-4577,Histoire et civilisation du livre,1661-4577|2673-3692,1,2
-issn:1761-4961,Pecia : Le livre et l’écrit,1761-4961|2295-970X,1,2
 issn:2071-1050,Sustainability,2071-1050,1,2
 issn:1268-5399,Cahiers Jaurès,1268-5399,1,2
 issn:0030-6053,Oryx,0030-6053|1365-3008,1,2
@@ -1903,7 +1908,6 @@ issn:0144-5596,Social policy and Administration,0144-5596|1467-9515,1,2
 issn:2084-8099,Quêtes littéraires,2084-8099|2657-487X,1,2
 issn:1534-1836,French Forum,1534-1836,1,2
 issn:1622-468X,Revue d’Histoire des Sciences humaines,1622-468X|1963-1022,2,2
-issn:0761-3032,Anthropozoologica,0761-3032|2107-0881,1,2
 issn:1762-4630,Lumières,1762-4630,1,2
 issn:0014-2158,Études Normandes,0014-2158,1,2
 issn:1049-0965,PS : Political Science & Politics,1049-0965|1537-5935,2,2
@@ -1914,10 +1918,11 @@ issn:1874-8937,Social Sciences and Missions,1874-8937|1874-8945,2,2
 issn:0143-6597,Third World Quarterly,0143-6597|1360-2241,1,2
 issn:1748-2798,Journal of Children and Media,1748-2798|1748-2801,1,2
 issn:1084-8770,The European Legacy : Toward New Paradigms,1084-8770|1470-1316,2,2
+issn:0570-1953,L’année canonique,0570-1953,1,2
 issn:0391-7320,Archivum Fratrum Praedicatorum - Nova Series,0391-7320,2,2
 issn:0240-7418,Chroniques d’histoire maçonnique,0240-7418,1,2
+issn:0035-1466,Revue de Littérature comparée,0035-1466,2,2
 issn:2471-156X,Fontes artis musicae,2471-156X,1,2
-issn:0140-2390,Journal of strategic studies,0140-2390|1743-937X,1,2
 issn:0021-8529,Édition critique par Jean Puraye,0021-8529,1,1
 issn:0016-1128,French Studies,0016-1128|1468-2931,1,1
 issn:0037-9514,Bulletin de la Soc. Préhistorique Française,0037-9514,1,1
@@ -1965,7 +1970,6 @@ issn:1945-9718,Franciscan Studies (St.-Bonaventure N.Y.),1945-9718,1,1
 issn:0335-5322,Actes de la Rech. en Sc. sociales (Paris),0335-5322,1,1
 issn:0223-3843,Le médiéviste et l’ordinateur,0223-3843,1,1
 issn:0003-0139,Journal of the American Musicological Soc,0003-0139,1,1
-issn:1370-7493,Rech. de théologie et P. médiévales,1370-7493,1,1
 issn:0362-2436,Spine,0362-2436,1,1
 issn:0940-9602,Anatomischer Anzeiger,0940-9602,1,1
 issn:0305-764X,Cambridge Journal of Education,0305-764X|1469-3577,1,1
@@ -2020,6 +2024,7 @@ issn:1209-3696,Lumen. Revue d’histoire des sciences (Toronto),1209-3696|1927-8
 issn:0018-4306,"L’homme et la société. Revue internationale de recherches et de synthèses en sciences sociales (Paris, L’Harmattan)",0018-4306,1,1
 issn:1262-2966,"Sociétés et représentations, La vie judiciaire, CREDHESS (Paris)",1262-2966,1,1
 issn:1379-5732,"Brugge, Vanden Broele, Burger bestuur & beleid",1379-5732,1,1
+issn:1420-2018,Le fait missionnaire. Social Sciences and Missions (Lausanne),1420-2018|2211-8527,1,1
 issn:1373-0975,"Ethiek & Maatschappij: een interdisciplinair tijdschrift voor waardenonderzoek, ethische theorie en toegepaste ethiek",1373-0975,1,1
 issn:0228-1635,Journal of Ukrainian studies,0228-1635,1,1
 issn:0037-7732,Social Forces,0037-7732|1534-7605,1,1
@@ -2039,22 +2044,21 @@ issn:2105-0929,Clio@Themis: Revue électronique d’histoire du droit,2105-0929,
 issn:1562-5346,Informationen zur Stadtgeschichtforschung in Österreich (Wien),1562-5346,1,1
 issn:1630-4586,Journal de la Renaissance,1630-4586|2295-9157,1,1
 issn:0960-8788,British Journal for the History of Philosophy,0960-8788|1469-3526,1,1
-issn:0925-4757,Yearbook of the International Reynard Society,0925-4757|1569-9951,1,1
 issn:0068-1288,Journal of the British Archaeological Association,0068-1288|1747-6704,1,1
 issn:0883-6353,Geoarchaeological - An international Journal,0883-6353|1520-6548,1,1
-issn:0002-6980,Ambix,0002-6980|1745-8234,1,1
 issn:1582-4551,Studia politica: Romanian political science review,1582-4551,1,1
 issn:0147-9032,"Fernand Braudel Center for the Study of Economies, Historical Systems, and Civilizations",0147-9032,1,1
 issn:0010-4140,Comparative political studies,0010-4140|1552-3829,1,1
 issn:1077-6990,Journalism and mass communication quarterly,1077-6990|2161-430X,1,1
 issn:0022-5010,Journal of the history of biology,0022-5010|1573-0387,1,1
+issn:0082-6049,Travaux de linguistique. Revue internationale de linguistique française,0082-6049,1,1
 issn:0419-8824,Dzieje Najnowsze,0419-8824,1,1
 issn:0044-2925,Zeitschrift für Kirchengeschichte,0044-2925,1,1
 issn:1089-747X,Journal of seventeenth-century music,1089-747X,1,1
 issn:0040-5477,Theatre Design and Technology,0040-5477|1052-6765,1,1
 issn:1573-6202,Kwartaalschrift Economie. Tijdschrift voor algemeen- en bedrijfseconomische vraagstukken,1573-6202,1,1
-issn:0306-3127,Social Studies of Science,0306-3127,1,1
-issn:0963-9470,Language and Literature. Journal of the Poetics and Linguistics Association,0963-9470,1,1
+issn:0306-3127,Social Studies of Science,0306-3127|1460-3659,1,1
+issn:0963-9470,Language and Literature. Journal of the Poetics and Linguistics Association,0963-9470|1461-7293,1,1
 issn:1013-4573,Stilet. Tydskrif van die Afrikaanse Letterkundevereniging,1013-4573,1,1
 issn:0926-9851,Journal of Applied Geophysics,0926-9851,1,1
 issn:1583-9397,Quaderni della casa Romena di Venezia,1583-9397,1,1
@@ -2062,7 +2066,6 @@ issn:1783-1555,The Journal of Eastern Christian Studies,1783-1555,1,1
 issn:1946-2522,Journal of Jewish Identities,1946-2522,1,1
 issn:1520-3972,Journal of Cold War Studies,1520-3972|1531-3298,1,1
 issn:1758-1508,European Journal of Cross-Cultural Competence and Management,1758-1508|1758-1516,1,1
-issn:2162-9544,Digital Philology. A Journal of Medieval Cultures,2162-9544,1,1
 issn:0210-2900,Mayéutica,0210-2900,1,1
 issn:2295-1466,Studies on National Movements,2295-1466,1,1
 issn:2240-9971,History of Economic Thought and Policy,2240-9971|2280-188X,1,1
@@ -2072,7 +2075,11 @@ issn:0010-4132,Comparative Literature Studies,0010-4132,1,1
 issn:0003-5157,Annuarium Historiae Conciliorum : Internationale Zeitschrift für Konziliengeschichtsforschung,0003-5157|2589-0433,1,1
 issn:0169-555X,Geomorphology (Amsterdam),0169-555X,1,1
 issn:1783-1180,Terra Incognita,1783-1180,1,1
+issn:2323-5586,Iconographisk Post. Nordisk tidskrift för bildtolkning,2323-5586,1,1
 issn:1092-7697,International Journal of Historical Archaeology,1092-7697|1573-7748,1,1
+issn:1579-7414,Quintana : Revista de estudios do Departamento de Historia da Arte,1579-7414|2340-0005,1,1
+issn:0254-9948,Monumenta Serica. Journal of Oriental Studies,0254-9948|2057-1690,1,1
+issn:1826-7505,Storia delle Donne,1826-7505|1826-7513,1,1
 issn:0034-6551,Review of English Studies,0034-6551|1471-6968,1,1
 issn:1031-461X,Australian Historical Studies,1031-461X|1940-5049,1,1
 issn:1479-0726,New Writing,1479-0726|1943-3107,1,1
@@ -2080,17 +2087,22 @@ issn:0029-540X,Nowotwory,0029-540X|2300-2115,1,1
 issn:0035-8533,Round Table,0035-8533|1474-029X,1,1
 issn:0779-1933,Tetradio,0779-1933,1,1
 issn:2042-6402,Journal on European History of Law,2042-6402|3049-9089,1,1
+issn:0719-6318,Revista de la Academia,0719-6318,1,1
 issn:2210-4070,Metaphor and the Social World,2210-4070|2210-4097,1,1
 issn:0424-2084,Studies in Church History,0424-2084|2059-0644,1,1
 issn:1635-3544,Cahiers de la Recherche sur l’Education et les Savoirs,1635-3544|2265-7762,1,1
+issn:0033-1538,Prospects,0033-1538|1573-9090,1,1
 issn:0301-4207,Resources Policy,0301-4207,1,1
+issn:1594-3755,Ventunesimo Secolo. Rivista di Studi e Transizioni,1594-3755,1,1
 issn:1565-3323,"Hagar : Studies in Culture, Polity and Identities",1565-3323|3135-2685,1,1
 issn:1276-2458,Africultures,1276-2458,1,1
 issn:0021-9347,Journal of Black Studies,0021-9347|1552-4566,1,1
 issn:1680-1865,Comma : International Journal on Archives (Liverpool University Press),1680-1865|2049-3355,1,1
 issn:0040-7356,Tiers monde : Revue Tiers monde,0040-7356|1293-8882|1963-1359,1,1
+issn:1278-3986,Autrepart,1278-3986,1,1
 issn:1740-3553,Journal of Anglican Studies,1740-3553|1745-5278,1,1
 issn:0167-6369,Environmental Monitoring and Assessment,0167-6369|1573-2959,1,1
+issn:0716-0240,Estudios internacionales : Revista del Instituto de Estudios Internacionales de la Universidad de Chile,0716-0240|0719-3769,1,1
 issn:1867-0520,Steel Construction,1867-0520|1867-0539,1,1
 issn:0907-5682,Childhood – A Global Journal of Child Research,0907-5682|1461-7013,1,1
 issn:0771-5862,Psychoanalytische Perspectieven,0771-5862,1,1
@@ -2106,7 +2118,7 @@ issn:0336-1500,Communication & langages,0336-1500,1,1
 issn:0041-4751,Tydskrif vir Geesteswetenskappe,0041-4751|2224-7912,1,1
 issn:2309-9070,Tydskrif vir Letterkunde,2309-9070,1,1
 issn:1467-2006,The British Art Journal,1467-2006,1,1
-issn:1365-8816,International Journal of Geographical Information Science,1365-8816,1,1
+issn:1362-3087,International Journal of Geographical Information Science,1362-3087|1365-8816,1,1
 issn:2054-4049,Geo : Geography and Environment (Royal Geographical Society),2054-4049,1,1
 issn:0942-4040,Dialectologia et Geolinguistica,0942-4040|1867-0903,1,1
 issn:1367-0069,International Journal of Bilingualism,1367-0069|1756-6878,1,1
@@ -2124,17 +2136,22 @@ issn:2261-3331,Cahiers électroniques d’Histoire Textuelle du LAMOP,2261-3331,
 issn:2068-0686,Caiete ARA,2068-0686,1,1
 issn:2386-8694,Revista Estudios Institucionales,2386-8694,1,1
 issn:0214-669X,Glossae : European Journal of Legal History,0214-669X,1,1
+issn:0098-2474,Explorations in Renaissance Culture,0098-2474|2352-6963,1,1
 issn:1750-1172,Orphanet Journal of Rare Diseases,1750-1172,1,1
 issn:0098-7484,JAMA : the Journal of the American Medical Association,0098-7484,1,1
+issn:1635-0871,Studiolo : Revue d’histoire de l’art de l’Académie de France à Rome,1635-0871,1,1
 issn:1389-1359,Yearbook of International Humanitarian Law,1389-1359|1574-096X,1,1
 issn:1593-0793,Giornale di Storia Costituzionale,1593-0793,1,1
 issn:1619-4993,Zeitschrift des Max Planck-Instituts für Europäische Rechtsgeschichte,1619-4993|2195-9617,1,1
 issn:0012-155X,Development and Change,0012-155X|1467-7660,1,1
 issn:2165-5405,Journal of Africana Religions,2165-5405,1,1
+issn:0254-1106,Revista crítica de ciencias sociais,0254-1106|2182-7435,1,1
 issn:2051-0926,JSRP Paper,2051-0926,1,1
 issn:0020-5850,International Affairs / Royal Institute of International Affairs,0020-5850|1468-2346,1,1
+issn:0066-4812,Antipode. A Radical Journal of Geography,0066-4812,1,1
 issn:0715-3570,Interventions économiques,0715-3570|1710-7377,1,1
 issn:0921-2973,Landscape Ecology,0921-2973|1572-9761,1,1
+issn:1872-5457,African Diaspora,1872-5457|1872-5465,1,1
 issn:1478-4491,Human Resources for Health,1478-4491,1,1
 issn:1476-3419,French politics,1476-3419|1476-3427,1,1
 issn:1051-1377,Journal of Housing Economics,1051-1377,1,1
@@ -2156,7 +2173,7 @@ issn:2340-8510,Ausart aldizkaria : arte ikerkuntzarako aldizkaria = Journal for 
 issn:0124-7905,Revista Entornos,0124-7905|2590-8081,1,1
 issn:0920-380X,Jaarboek voor Munt- en Penningkunde,0920-380X,1,1
 issn:0764-3470,M@ppemonde,0764-3470,1,1
-issn:1612-295X,Intercultural Pragmatics,1612-295X,1,1
+issn:1612-295X,Intercultural Pragmatics,1612-295X|1613-365X,1,1
 issn:2013-6196,Bellaterra : Journal of teaching and learning language and literature,2013-6196,1,1
 issn:2014-640X,Scriptum digital : revista de corpus diacrònics i edició digital en llengües iberoromàniques,2014-640X,1,1
 issn:1131-7027,Isidorianum,1131-7027|2660-7743,1,1
@@ -2167,15 +2184,19 @@ issn:1475-9756,Textile – Cloth and Culture,1475-9756|1751-8350,1,1
 issn:2046-5726,Medieval Mystical Theology,2046-5726|2046-5734,1,1
 issn:1042-0533,American Journal of Human Biology,1042-0533|1520-6300,1,1
 issn:2545-1685,Legatio : The Journal for Renaissance and Early Modern Diplomatic studies,2545-1685|2545-1693,1,1
+issn:0046-2772,European Journal of Social Psychology,0046-2772|1099-0992,1,1
 issn:2014-5748,Rubrica contemporánea,2014-5748,1,1
 issn:0002-0397,Africa Spectrum,0002-0397|1868-6869,1,1
+issn:2239-625X,Anuac,2239-625X,1,1
 issn:0305-0068,Comparative Education,0305-0068|1360-0486,1,1
 issn:1953-6119,Marché et organisations,1953-6119,1,1
 issn:2352-6343,Historical Life Course Studies,2352-6343,1,1
+issn:1478-2790,Journal of Contemporary European Studies,1478-2790|1478-2804,1,1
 issn:1380-7110,THeMA : Tijdschrift voor hoger onderwijs & management,1380-7110,1,1
 issn:0141-6200,British Journal of Religious Education,0141-6200|1740-7931,1,1
 issn:0035-2209,Revue des sciences philosophiques et théologiques,0035-2209,1,1
 issn:0989-6023,Ligeia (Paris),0989-6023,1,1
+issn:1981-0695,Revista ACB : Biblioteconomia em Santa Catarina,1981-0695,1,1
 issn:2049-7180,Writing Visual Culture,2049-7180,1,1
 issn:1754-7075,Design and Culture : The Journal of the Design Studies Forum,1754-7075|1754-7083,1,1
 issn:1473-0952,Planning theory,1473-0952|1741-3052,1,1
@@ -2486,6 +2507,7 @@ issn:1803-7399,Etudes romanes de Brno,1803-7399|2336-4416,1,1
 issn:2381-5329,Manuscript Studies : A Journal of the Schoenberg Institute for Manuscript Studies,2381-5329,1,1
 issn:2468-2187,Tijdschrift voor Historische Geografie,2468-2187|2468-2195,1,1
 issn:0071-190X,Éla. Études de linguistique appliquée,0071-190X,1,1
+issn:0957-1736,The Language Learning Journal,0957-1736|1753-2167,1,1
 issn:1753-8548,International Journal of Humanities and Arts Computing,1753-8548|1755-1706,1,1
 issn:1708-3087,Ecology and Society : A Journal of Integrative Science for Resilience and Sustainability (Ottawa),1708-3087,1,1
 issn:1374-8505,Geologica Belgica,1374-8505|2034-1954,1,1
@@ -2503,9 +2525,12 @@ issn:1535-3117,Spiritus,1535-3117,1,1
 issn:1944-8740,The Getty Research Journal,1944-8740|2329-1249,1,1
 issn:0271-3519,Arab Studies Quarterly,0271-3519|2043-6920,1,1
 issn:0021-8286,Journal for the History of Astronomy,0021-8286|1753-8556,1,1
+issn:1051-144X,Journal of Visual Literacy,1051-144X|2379-6529,1,1
 issn:1138-9621,Edad Media-Revista de Historia,1138-9621,1,1
 issn:1574-0773,Journal of Conflict Archaeology,1574-0773|1574-0781,1,1
+issn:1169-2537,Sèvres. Revue de la Société des Amis du musée national de Céramique,1169-2537,1,1
 issn:0075-4250,Journal of Glass Studies,0075-4250,1,1
+issn:1084-1490,Calíope : Journal of the Society for Renaissance and Baroque Hispanic Poetry,1084-1490|2377-9551,1,1
 issn:0035-8002,Romance Philology,0035-8002|2295-9017,1,1
 issn:0024-094X,Leonardo (The MIT Press),0024-094X|1530-9282,1,1
 issn:0031-4528,Pennsylvania History : A Journal of Mid-Atlantic Studies,0031-4528|2153-2109,1,1
@@ -2516,18 +2541,20 @@ issn:1180-0518,International Insolvency Review,1180-0518,1,1
 issn:0954-0962,Public Money & Management,0954-0962|1467-9302,1,1
 issn:0032-3292,Politics & Society,0032-3292|1552-7514,1,1
 issn:0031-2290,Parliamentary Affairs,0031-2290,1,1
-issn:1745-7289,"Journal of Elections, Public Opinion and Parties",1745-7289,1,1
+issn:1745-7289,"Journal of Elections, Public Opinion and Parties",1745-7289|1745-7297,1,1
 issn:1945-4724,SAIS Review of International Affairs,1945-4724,1,1
 issn:1581-5374,Lex Localis : Journal of Local Self-Government,1581-5374,1,1
-issn:1366-8803,"Community, Work & Family",1366-8803,1,1
+issn:1366-8803,"Community, Work & Family",1366-8803|1469-3615,1,1
 issn:1940-6940,International Journal of Sport Policy and Politics,1940-6940|1940-6959,1,1
 issn:0838-4479,Recherches féministes,0838-4479|1705-9240,1,1
 issn:0014-2123,Études internationales,0014-2123|1703-7891,1,1
 issn:0305-9006,Progress in Planning,0305-9006,1,1
 issn:1364-2529,Rethinking History : The Journal of Theory and Practice,1364-2529|1470-1154,1,1
 issn:1369-8249,Civil Wars,1369-8249|1743-968X,1,1
+issn:0180-7307,Revue d’Économie Régionale & Urbaine,0180-7307,1,1
 issn:1295-9278,Sociologies pratiques,1295-9278,1,1
 issn:1756-7505,The Historic Environment : Policy & Practice,1756-7505|1756-7513,1,1
+issn:2168-3565,Agroecology and Sustainable Food Systems,2168-3565|2168-3573,1,1
 issn:1354-9839,Local Environment : The International Journal of Justice and Sustainability,1354-9839|1469-6711,1,1
 issn:2157-1732,Narrative Inquiry in Bioethics,2157-1732|2157-1740,1,1
 issn:1291-1941,Raisons politiques,1291-1941,1,1
@@ -2538,9 +2565,10 @@ issn:0147-1767,International Journal of Intercultural Relations,0147-1767,1,1
 issn:0987-3260,Plein droit,0987-3260,1,1
 issn:2327-1574,QED : A Journal in GLBTQ Worldmaking,2327-1574|2327-1590,1,1
 issn:0261-0183,Critical Social Policy,0261-0183|1461-703X,1,1
-issn:0047-2328,Journal of Comparative Familiy Studies (University of Toronto Press),0047-2328,1,1
-issn:0169-2216,Tijdschrift voor arbeidsvraagstukken,0169-2216,1,1
-issn:0021-9886,Journal of Common Market Studies,0021-9886,1,1
+issn:0047-2328,Journal of Comparative Familiy Studies (University of Toronto Press),0047-2328|1929-9850,1,1
+issn:2115-4430,Annals of Economics and Statistics,2115-4430,1,1
+issn:0169-2216,Tijdschrift voor arbeidsvraagstukken,0169-2216|2468-9424,1,1
+issn:0021-9886,Journal of Common Market Studies,0021-9886|1468-5965,1,1
 issn:1724-5389,La Rivista delle Politiche Sociali = Italian Journal of Social Policy,1724-5389,1,1
 issn:2000-8066,European Journal of Psychotraumatology,2000-8066,1,1
 issn:1373-4342,Milieu- en Energierecht,1373-4342,1,1
@@ -2548,13 +2576,15 @@ issn:0035-9149,Notes and Records of the Royal Society of London,0035-9149|1743-0
 issn:1566-4910,Journal of Housing and the Built Environment,1566-4910|1573-7772,1,1
 issn:0148-8376,Journal of Social Service Research,0148-8376|1540-7314,1,1
 issn:2412-611X,Pakistan Journal of Historical Studies,2412-611X,1,1
+issn:0921-898X,Small Business Economics,0921-898X|1573-0913,1,1
 issn:0144-039X,Slavery & Abolition : A Journal of Slave and Post-Slave Studies,0144-039X|1743-9523,1,1
 issn:1361-9462,Contemporary British History,1361-9462|1743-7997,1,1
+issn:0009-6067,Chronique d’Egypte / Association Egyptologique Reine Élisabeth,0009-6067|2034-6441,1,1
 issn:2150-7716,AJOB Empirical Bioethics,2150-7716|2329-4515|2329-4523,1,1
 issn:1879-7784,"Tijdschrift voor Religie, Recht en Beleid",1879-7784,1,1
 issn:1680-4333,European Political Science,1680-4333|1682-0983,1,1
 issn:1478-2103,Policy Futures in Education,1478-2103,1,1
-issn:1361-7672,Journal of Beliefs & Values : Studies in Religion & Education,1361-7672,1,1
+issn:1361-7672,Journal of Beliefs & Values : Studies in Religion & Education,1361-7672|1469-9362,1,1
 issn:2379-3406,Whiteness and Education,2379-3406|2379-3414,1,1
 issn:0004-5527,Bulletin de l’Association Guillaume Budé,0004-5527,1,1
 issn:1558-2159,Journal of School Choice : International Research and Reform,1558-2159|1558-2167,1,1
@@ -2564,11 +2594,13 @@ issn:1138-3305,Tripodos,1138-3305|2340-5007,1,1
 issn:0162-4962,Biography – An Interdisciplinary Quarterly,0162-4962|1529-1456,1,1
 issn:0256-0046,Critical Arts : South-North Cultural and Media Studies,0256-0046|1992-6049,1,1
 issn:1751-8369,Polar Research,1751-8369,1,1
+issn:0018-6368,La Houille Blanche,0018-6368|1958-5551,1,1
 issn:2258-8051,La Cause du Désir,2258-8051,1,1
 issn:1133-3634,Signa : revista de la Asociación Española de Semiótica,1133-3634,1,1
 issn:2145-4426,Trilogía : Ciencia Tecnología Sociedad,2145-4426|2145-7778,1,1
 issn:1492-7810,History of Intellectual Culture,1492-7810,1,1
 issn:0003-8695,Architecture d’Aujourd’ Hui,0003-8695,1,1
+issn:0137-4699,Penser l’eau dans les lettres belges francophones (1830-2017),0137-4699|2450-4580,1,1
 issn:0026-7694,Modern Drama (University of Toronto Press),0026-7694|1712-5286,1,1
 issn:0181-1525,Les cahiers du Musée National d’Art Moderne (Paris),0181-1525,1,1
 issn:0935-560X,History and Memory,0935-560X,1,1
