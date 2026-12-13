@@ -1646,6 +1646,10 @@ def _citations_run(model: str, years: list[int] | None, workers: int, translate:
                 with lock:
                     spent[label] += sum(reply.cost for reply in replies)
                     spent["requests"] += sum(1 for reply in replies if not reply.cached)
+                if any((reply.error or "").startswith("HTTP 401") for reply in replies) and not stop.is_set():
+                    stop.set()
+                    print("OpenRouter refuses the key (HTTP 401: wrong or expired). Stopping; put a working key in "
+                          "OPENROUTER_API_KEY and run again — the cache keeps every answer.", flush=True)
                 if any((reply.error or "").startswith("HTTP 402") for reply in replies) and not stop.is_set():
                     stop.set()
                     print("OpenRouter refuses payment (HTTP 402): either the key's limit is reached or the account's credit is used up "
@@ -1743,6 +1747,12 @@ def _citations_run(model: str, years: list[int] | None, workers: int, translate:
             for _, (found, _) in run([[item] for item in missing], lambda group: ask_titles(group, model, cache), "translate again"):
                 for record_id, title in found.items():
                     translated[record_id] = {code: (translated.get(record_id) or {}).get(code) or title.get(code) for code in ("nl", "fr", "en")}
+        # An entry that has left the pass (it got a DOI, or was linked to the catalogue) keeps its translation, as it
+        # keeps its answer (13 Dec 2026: 600 entries lost theirs).
+        for record_id, row in previous.items():
+            if record_id in records and record_id not in sources:
+                translated[record_id] = {code: row.get(code) for code in ("nl", "fr", "en")}
+                sources[record_id] = (row["source"], row.get("languages") or [])
         if (out / "translations.jsonl").exists():
             shutil.copyfile(out / "translations.jsonl", out / "translations.previous.jsonl")
         with (out / "translations.jsonl").open("w", encoding="utf-8") as handle:
@@ -1760,10 +1770,13 @@ def _citations_run(model: str, years: list[int] | None, workers: int, translate:
     lines = [f"# Citation pass ({date.today()}, {model}, prompt v{PARSE_VERSION})", "",
              f"Parsed: {len(to_parse & set(answers)):,} of {len(to_parse):,} entries, {len(ask):,} of them asked in {len(batches):,} batches, ${spent['parse']:.2f}.",
              f"Translated: {len(translated):,} titles, ${spent['translate'] + spent['translate again']:.2f}.",
-             f"New requests: {spent['requests']:,}." + (" Stopped: OpenRouter refused payment (key limit or account credit)." if stop.is_set() else ""),
+             f"New requests: {spent['requests']:,}." + (" Stopped: OpenRouter refused the key or payment." if stop.is_set() else ""),
              "", "Review list (review.csv):", *[f"- {reason}: {n:,}" for reason, n in review.most_common()]]
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
+    if stop.is_set():
+        # What was answered is kept; the chain must not go on to publish a half-made pass.
+        raise SystemExit("citations run: stopped, OpenRouter refused the requests (see above)")
 
 
 def _citations_ocr(model: str, size: int, seed: int, workers: int) -> None:

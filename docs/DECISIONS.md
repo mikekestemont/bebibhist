@@ -346,3 +346,4 @@ One line per decision: date — decision — rationale. Newest at the bottom.
 - 2026-12-13 — An author search lists the newest first unless another order is chosen: all its hits match alike, so relevance looked random (Jo Tollebeek).
 - 2026-12-13 — An initial in an author search must be an initial of that family name's bearer (index words "pi"): "A. Tollebeek" returned every Tollebeek.
 - 2026-12-13 — "(-)" starts an entry in the printed volumes of 2009–2012, as "(s.n.)" does: such entries had run into the one before.
+- 2026-12-13 — `bhb citations run` stops, with an error, on a refused or expired OpenRouter key (HTTP 401) as on 402, and keeps the translation of an entry that has left the pass: an expired key passed as unanswered, and 600 entries had lost their translations.
