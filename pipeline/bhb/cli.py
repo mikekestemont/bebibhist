@@ -123,7 +123,8 @@ def main(argv: list[str] | None = None) -> None:
     match.add_argument("--backlog", action="store_true", help="with --new: also the entries on the site that were never asked (8,667 on 24 Nov 2026, mostly entries the citation pass made articles or chapters)")
     match.add_argument("--patient", type=int, default=0, metavar="N", help="when Crossref throttles, wait half an hour and go on, up to N times")
     match.add_argument("--offline", action="store_true", help="use only the answers already in the cache")
-    identifiers_sub.add_parser("apply", help="write the accepted DOI, ISBN and ISSN matches into build/records.jsonl")
+    applying = identifiers_sub.add_parser("apply", help="write the accepted DOI, ISBN and ISSN matches into build/records.jsonl")
+    applying.add_argument("--rescore", action="store_true", help="judge matches again for entries whose fields changed since matching (after the citation pass)")
     identifiers_sub.add_parser("ocr", help="list words and names that differ from the matched source: build/identifiers/ocr-proposals.csv")
     openlib = identifiers_sub.add_parser("openlibrary", help="ISBNs for books from 1970 on from Open Library; write build/identifiers/openlibrary.csv")
     openlib.add_argument("--limit", type=int, default=None, help="only N books, spread over the years, for a trial")
@@ -272,7 +273,7 @@ def main(argv: list[str] | None = None) -> None:
 
         path = build_dir() / "records.jsonl"
         records = read_jsonl(path)
-        counts = apply_identifiers(records, build_dir() / "identifiers", build_dir() / "cache" / "crossref")
+        counts = apply_identifiers(records, build_dir() / "identifiers", build_dir() / "cache" / "crossref", rescore=args.rescore)
         from bhb.identifiers import open_access
 
         counts.update(open_access(records, build_dir() / "cache" / "openalex"))

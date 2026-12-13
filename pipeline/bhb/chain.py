@@ -45,7 +45,7 @@ STEPS: tuple[Step, ...] = (
     Step("match-crossref", ("identifiers", "match", "--source", "all", "--new", "--patient", "16"), "new entries only; one question a second, hours after a delivery"),
     Step("match-vabb", ("identifiers", "vabb")),
     Step("match-kbr", ("identifiers", "kbr"), "on the citation pass's fields: on the parser's, 440 links were lost (23 Nov 2026)"),
-    Step("identifiers-again", ("identifiers", "apply")),
+    Step("identifiers-again", ("identifiers", "apply", "--rescore"), "DOIs for entries whose fields the citation pass changed"),
     Step("journals-last", ("journals", "apply"), "Ibid., journal ids, duplicates"),
     Step("language-again", ("language", "apply")),
     Step("topicmap-layout", ("topicmap", "layout"), "about 5 minutes", map_only=True),

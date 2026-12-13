@@ -140,6 +140,39 @@ def test_apply_writes_crossref_first_and_recovers_a_missing_journal(tmp_path, mo
     assert sibling.doi is None
 
 
+def test_apply_rescores_a_match_whose_fields_changed_since_matching(tmp_path, monkeypatch):
+    """The stored answer is found only under the old title; on the present fields the DOI still fits."""
+    import csv
+    import json
+
+    import bhb.identifiers as identifiers
+
+    item = _item()
+    monkeypatch.setattr(identifiers, "_cached", lambda params, cache: None)
+    (tmp_path / "old-query.json").write_text(json.dumps({"message": {"items": [item]}}), encoding="utf-8")
+    record, other = _record(), _record()
+    other.id, other.title = "bhb:vs-3", "Een heel andere studie over de haven van Antwerpen"
+    with (tmp_path / "vsmart.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, ["id", "accepted", "doi"])
+        writer.writeheader()
+        writer.writerow({"id": record.id, "accepted": "0", "doi": item["DOI"]})
+        writer.writerow({"id": other.id, "accepted": "1", "doi": item["DOI"]})
+    identifiers.apply_identifiers([record, other], tmp_path, tmp_path)
+    assert record.doi is None and other.doi is None
+    identifiers.apply_identifiers([record, other], tmp_path, tmp_path, rescore=True)
+    assert record.doi == item["DOI"].lower()
+    assert other.doi is None  # another text: an old acceptance is not enough
+
+
+def test_the_free_label_goes_when_the_doi_goes(tmp_path):
+    import bhb.identifiers as identifiers
+
+    record = _record()
+    record.doi, record.free_to_read = None, True
+    identifiers.open_access([record], tmp_path)
+    assert record.free_to_read is None
+
+
 def test_a_printed_article_is_looked_for_in_its_journal_first():
     record = _record()
     record.source, record.journal_id = "print-straive", "issn:0772-4764"

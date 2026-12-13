@@ -445,7 +445,44 @@ def load_identifiers_by_hand(path: Path | None = None) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def apply_identifiers(records, folder: Path, cache: Path) -> dict[str, int]:
+def _cached_items(dois: set[str], cache: Path) -> dict[str, dict]:
+    """Crossref's items for these DOIs, from any stored answer, whatever query brought them."""
+    items: dict[str, dict] = {}
+    for path in cache.glob("*.json") if dois else []:
+        for item in json.loads(path.read_text(encoding="utf-8")).get("message", {}).get("items") or []:
+            if item.get("DOI") in dois:
+                items.setdefault(item["DOI"], item)
+    return items
+
+
+def _matched_items(rows: list[tuple], cache: Path, rescore: bool) -> list[tuple]:
+    """The Crossref item of each (record, row) pair whose DOI may be written. A match's answer is stored under the
+    query the entry's fields made at matching time. With ``rescore``, an entry whose fields have changed since (the
+    citation pass) is judged again on its present fields, the rejected candidates too."""
+    found, later = [], []
+    for record, row in rows:
+        if row["accepted"] != "1" and not (rescore and row["doi"]):
+            continue
+        items = candidates(record, cache, offline=True)["message"]["items"] if query_params(record) else []
+        item = next((i for i in items if i.get("DOI") == row["doi"]), None)
+        if row["accepted"] == "1" and item is not None:
+            found.append((record, item, False))
+        elif rescore and row["doi"]:
+            later.append((record, row["doi"], items, item))
+    stored = _cached_items({doi for _, doi, _, item in later if item is None}, cache)
+    for record, doi, items, item in later:
+        if item is None:
+            item = stored.get(doi)
+            items = [*items, item] if item else items
+        if item is None:
+            continue
+        match = best_match(record, {"message": {"items": items}})
+        if match.accepted and match.doi == doi:
+            found.append((record, item, True))
+    return found
+
+
+def apply_identifiers(records, folder: Path, cache: Path, rescore: bool = False) -> dict[str, int]:
     """Write the accepted matches into the records: the DOI from Crossref (it wins when VABB gives another), ISSNs
     and ISBNs from both, and for an article whose journal record was not exported, the journal name its own match or
     another article of the same missing journal gives. Every value records its source in ``identifiers_from``; the
@@ -471,26 +508,24 @@ def apply_identifiers(records, folder: Path, cache: Path) -> dict[str, int]:
                 target.append(value)
                 record.identifiers_from.setdefault(kind, source)
 
+    rows = []
     for name in MATCH_FILES:
         path = folder / name
-        if not path.exists():
+        if path.exists():
+            rows += [(by_id[row["id"]], row) for row in csv.DictReader(path.open(encoding="utf-8")) if row["id"] in by_id]
+    for record, item, judged_again in _matched_items(rows, cache, rescore):
+        if record.doi:
             continue
-        for row in csv.DictReader(path.open(encoding="utf-8")):
-            record = by_id.get(row["id"])
-            if row["accepted"] != "1" or record is None or record.doi:
-                continue
-            item = next((i for i in candidates(record, cache, offline=True)["message"]["items"] if i.get("DOI") == row["doi"]), None)
-            if item is None:
-                continue
-            record.doi = item["DOI"].lower()
-            record.identifiers_from["doi"] = "crossref"
-            add(record, "issn", [_normal_issn(value) for value in item.get("ISSN") or []], "crossref")
-            add(record, "isbn", item.get("ISBN") or [], "crossref")
-            if record.host and (record.host.title or "").startswith(MISSING_HOST) and item.get("container-title"):
-                host_names[record.host.id or record.id][" ".join(item["container-title"])] += 1
-            if _journal_over_catalogue(record, item):
-                counts["journal of the doi over the catalogue's volume"] += 1
-            counts["doi from crossref"] += 1
+        counts["doi judged again on the present fields"] += judged_again
+        record.doi = item["DOI"].lower()
+        record.identifiers_from["doi"] = "crossref"
+        add(record, "issn", [_normal_issn(value) for value in item.get("ISSN") or []], "crossref")
+        add(record, "isbn", item.get("ISBN") or [], "crossref")
+        if record.host and (record.host.title or "").startswith(MISSING_HOST) and item.get("container-title"):
+            host_names[record.host.id or record.id][" ".join(item["container-title"])] += 1
+        if _journal_over_catalogue(record, item):
+            counts["journal of the doi over the catalogue's volume"] += 1
+        counts["doi from crossref"] += 1
     # DOIs set by hand (data/curated/identifiers_by_hand.csv), checked against the DOI's own record: they win over a
     # match, and survive a new match of the source.
     for row in load_identifiers_by_hand():
@@ -707,7 +742,7 @@ def open_access(records, cache: Path, batch: int = 50) -> dict[str, int]:
 
     counts: Counter[str] = Counter()
     with_doi = [record for record in records if record.doi]
-    for record in with_doi:
+    for record in records:  # an entry that lost its DOI loses the label too
         record.free_to_read = None
         record.identifiers_from.pop("free", None)
     status: dict[str, str] = {}
