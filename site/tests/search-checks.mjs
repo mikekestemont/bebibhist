@@ -27,6 +27,8 @@ const checks = [
   { name: "an initial narrows an author search (A. Tollebeek)", hash: "#/search?q=A.%20Tollebeek&field=author", count: [2, 5], lacks: /Tollebeek \(Jo\)/ },
   // The order is a file of its own (scripts/index-files.mjs); by relevance another entry comes first.
   { name: "a list sorted by year of publication, oldest first (Tollebeek)", hash: "#/search?q=tollebeek&field=author&sort=pubyear-asc", count: [100, 200], first: /mensonges/ },
+  // Years without words, as the first page asks them (the editor, 17 Dec 2026): 3,931 of 1998 on 17 Dec.
+  { name: "a year without words (1998)", hash: "#/search?q=&from=1998&to=1998", count: [3000, 5000] },
   // Two ticked types find either (6 of 24 Nov 2026: 5 chapters and a book); asked for together they found none.
   { name: "two types, either of them (chapter or book)", hash: "#/search?q=Kestemont+%28Mike%29&field=author&type=chapter&type=book", count: [5, 15] },
   // A name in all text lists what the name wrote or edited first (plan §4f, point 8): Bisschop's chapter in a volume

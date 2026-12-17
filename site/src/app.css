@@ -103,7 +103,7 @@ a { color: #9a3d16; }
   align-items: stretch;
   width: 100%;
   max-width: 45rem;
-  margin: 3.25rem auto 4rem;
+  margin: 3.25rem auto 0.9rem;
   padding: 0.3rem;
   background: #fff;
   border: 1px solid #b7c9bc;
@@ -120,6 +120,12 @@ a { color: #9a3d16; }
 .home .home-search button { display: flex; align-items: center; gap: 0.5rem; border-radius: 8px; padding: 0.55rem 1.25rem; font-size: 16px; }
 .home .home-search button:hover { background: #3a5040; }
 .home .home-search button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* The years of publication under the bar: part of its form, quieter than the bar itself. */
+.home-years { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1rem; margin: 0 auto 3.4rem; font-size: 15px; color: #5c6166; }
+.home-years label { display: flex; align-items: center; gap: 0.4rem; }
+.home-years input { width: 5.6rem; padding: 0.35rem 0.5rem; font-size: 15px; text-align: center; background: #fff; border: 1px solid #b7c9bc; border-radius: 8px; }
+.home-years input:hover { border-color: #486249; }
+.home-years input:focus-visible { outline: 2px solid #486249; outline-offset: 1px; }
 .home-ways > p { margin: 0 0 0.8rem; font-size: 15px; color: #5c6166; }
 .home-ways ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
 .home-ways a {
@@ -793,7 +799,11 @@ a.container-link { text-decoration: underline; text-underline-offset: 0.12em; }
   .home h1 { font-size: 2.3rem; }
   .home-lead { font-size: 1.1rem; }
   /* The words on the first row with the button, the field to search in below them. */
-  .home form.home-search { flex-wrap: wrap; margin: 2rem 0 2.5rem; border-radius: 12px; }
+  .home form.home-search { flex-wrap: wrap; margin: 2rem 0 0.8rem; border-radius: 12px; }
+  /* The label above, both years on one row under it. */
+  .home-years { margin-bottom: 2.5rem; }
+  .home-years > span { flex-basis: 100%; }
+  .home-years input { width: 5rem; }
   .home .home-search input { order: 1; flex: 1 1 0; }
   .home .home-search button { order: 2; padding: 0.7rem 0.95rem; }
   .home .home-search button span { display: none; }

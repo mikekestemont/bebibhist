@@ -62,6 +62,9 @@
   let dragTo = $state<number | null>(null);
   let openId = $state("");
   let withinBox = $state("");
+  // The years of publication asked on the first page, with or without words (the editor, 17 Dec 2026).
+  let homeFrom = $state<number | null>(null);
+  let homeTo = $state<number | null>(null);
   let filtersOpen = $state(false);
   let menuOpen = $state(false);
   let menuButton: HTMLButtonElement;
@@ -747,7 +750,15 @@
 
   /** The order shown: an author's entries match alike, so relevance says nothing there and the newest come first. */
   function defaultSort(asked: URLSearchParams): string {
-    return asked.get("field") === "author" && (asked.get("q") || asked.getAll("more").length) ? "pubyear-desc" : "relevance";
+    const words = asked.get("q") || asked.getAll("more").length;
+    if (asked.get("field") === "author" && words) return "pubyear-desc";
+    // Years without words: relevance says nothing, so one year is listed by author and several by year, oldest first.
+    const from = asked.get("from");
+    const to = asked.get("to");
+    if (!words && (from || to) && !asked.get("journal") && !asked.get("subject") && !asked.get("topic") && !asked.get("in") && !asked.getAll("place").length) {
+      return from && from === to ? "author-asc" : "pubyear-asc";
+    }
+    return "relevance";
   }
 
   function shownSort(asked: URLSearchParams): string {
@@ -1158,7 +1169,21 @@
     if (fieldChoice && fieldChoice !== "all") next.set("field", fieldChoice);
     else next.delete("field");
     next.delete("page");
+    if ((event.currentTarget as HTMLFormElement).id === "home-search") homeYears(next);
     go("/search", next);
+  }
+
+  /** The first page's years of publication, as the list's year filter; one year alone is a lower or upper bound. */
+  function homeYears(next: URLSearchParams) {
+    const now = new Date().getFullYear();
+    const year = (value: number | null) => (value && Number.isInteger(value) && value >= 1000 && value <= now ? value : 0);
+    const from = year(homeFrom);
+    const to = year(homeTo);
+    const [start, end] = from && to && from > to ? [to, from] : [from, to];
+    next.delete("from");
+    next.delete("to");
+    if (start) next.set("from", String(start));
+    if (end) next.set("to", String(end));
   }
 
   function toggle(group: string, value: string) {
@@ -1935,7 +1960,7 @@
     <h1>{text.name}</h1>
     <!-- Empty until the count is read, so the line does not change under the reader's eyes. -->
     <p class="home-lead">{#if searchable}{@const [before, after] = text.homeCount.split("{n}")}{before}<strong>{searchable.toLocaleString(lang)}</strong>{after}{:else if searchable === 0}{text.tagline}{:else}&nbsp;{/if}</p>
-    <form class="search home-search" onsubmit={submit}>
+    <form class="search home-search" id="home-search" onsubmit={submit}>
       {@render fieldSelect()}
       <input bind:value={query} type="search" placeholder={text.placeholder} aria-label={text.search} />
       <button type="submit" aria-label={text.search}>
@@ -1943,6 +1968,12 @@
         <span>{text.search}</span>
       </button>
     </form>
+    <!-- Outside the bar, but part of its form: Enter in a year searches too, with or without words. -->
+    <div class="home-years" role="group" aria-labelledby="home-years-label">
+      <span id="home-years-label">{text.yearFilter}</span>
+      <label>{text.yearFrom} <input form="home-search" type="number" inputmode="numeric" min="1000" max={new Date().getFullYear()} step="1" bind:value={homeFrom} /></label>
+      <label>{text.yearTo} <input form="home-search" type="number" inputmode="numeric" min="1000" max={new Date().getFullYear()} step="1" bind:value={homeTo} /></label>
+    </div>
     <nav class="home-ways" aria-label={text.homeOther}>
       <p>{text.homeOther}</p>
       <ul>
