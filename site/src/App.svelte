@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import en from "./i18n/en.json";
   import fr from "./i18n/fr.json";
   import nl from "./i18n/nl.json";
@@ -62,9 +62,11 @@
   let dragTo = $state<number | null>(null);
   let openId = $state("");
   let withinBox = $state("");
-  // The years of publication asked on the first page, with or without words (the editor, 17 Dec 2026).
+  // The years of publication asked on the first page (the editor, 17 Dec 2026), when "Publication year" is chosen in
+  // its list of fields: the bar then holds the two years instead of words (Mike: two boxes under it cluttered the page).
   let homeFrom = $state<number | null>(null);
   let homeTo = $state<number | null>(null);
+  let homeFromBox = $state<HTMLInputElement>();
   let filtersOpen = $state(false);
   let menuOpen = $state(false);
   let menuButton: HTMLButtonElement;
@@ -350,6 +352,9 @@
     params = new URLSearchParams(search);
     query = params.get("q") || "";
     fieldChoice = params.get("field") || "all";
+    // Like its words, the first page's years start empty on every visit.
+    homeFrom = null;
+    homeTo = null;
     // A record's page keeps the search it came from in the box: its words and its "Search in" (reviewer, 10 Nov
     // 2026: the field went back to All text on every record).
     if (!query && (path.startsWith("/record/") || path.startsWith("/similar/"))) {
@@ -1133,6 +1138,7 @@
 
   function setField(value: string) {
     fieldChoice = value;
+    if (value === "year") tick().then(() => homeFromBox?.focus());
     if (path !== "/search") return;
     const next = new URLSearchParams(params);
     if (value && value !== "all") next.set("field", value);
@@ -1164,26 +1170,28 @@
 
   function submit(event: SubmitEvent) {
     event.preventDefault();
+    if (fieldChoice === "year") return submitYears();
     const next = new URLSearchParams(path === "/search" ? params : undefined);
     next.set("q", query);
     if (fieldChoice && fieldChoice !== "all") next.set("field", fieldChoice);
     else next.delete("field");
     next.delete("page");
-    if ((event.currentTarget as HTMLFormElement).id === "home-search") homeYears(next);
     go("/search", next);
   }
 
-  /** The first page's years of publication, as the list's year filter; one year alone is a lower or upper bound. */
-  function homeYears(next: URLSearchParams) {
+  /** The first page's years of publication, as the list's year filter, without words; one year alone is a lower or
+   * upper bound, two in the wrong order are swapped. Without a year, nothing is searched. */
+  function submitYears() {
     const now = new Date().getFullYear();
     const year = (value: number | null) => (value && Number.isInteger(value) && value >= 1000 && value <= now ? value : 0);
     const from = year(homeFrom);
     const to = year(homeTo);
+    if (!from && !to) return homeFromBox?.focus();
     const [start, end] = from && to && from > to ? [to, from] : [from, to];
-    next.delete("from");
-    next.delete("to");
+    const next = new URLSearchParams({ q: "" });
     if (start) next.set("from", String(start));
     if (end) next.set("to", String(end));
+    go("/search", next);
   }
 
   function toggle(group: string, value: string) {
@@ -1450,13 +1458,15 @@
   {/if}
 {/snippet}
 
-{#snippet fieldSelect()}
+{#snippet fieldSelect(years = false)}
   <select class="field" aria-label={text.fieldSearch} value={fieldChoice} onchange={(event) => setField(event.currentTarget.value)}>
     <option value="all">{text.fields.all}</option>
     <option value="author">{text.fields.author}</option>
     <option value="title">{text.fields.title}</option>
     <option value="host">{text.fields.host}</option>
     <option value="series">{text.fields.series}</option>
+    <!-- The first page only: a list's years are set by the slider among its filters. -->
+    {#if years}<option value="year">{text.yearFilter}</option>{/if}
   </select>
 {/snippet}
 
@@ -1960,20 +1970,21 @@
     <h1>{text.name}</h1>
     <!-- Empty until the count is read, so the line does not change under the reader's eyes. -->
     <p class="home-lead">{#if searchable}{@const [before, after] = text.homeCount.split("{n}")}{before}<strong>{searchable.toLocaleString(lang)}</strong>{after}{:else if searchable === 0}{text.tagline}{:else}&nbsp;{/if}</p>
-    <form class="search home-search" id="home-search" onsubmit={submit}>
-      {@render fieldSelect()}
-      <input bind:value={query} type="search" placeholder={text.placeholder} aria-label={text.search} />
+    <form class="search home-search" onsubmit={submit}>
+      {@render fieldSelect(true)}
+      {#if fieldChoice === "year"}
+        <div class="home-years" role="group" aria-label={text.yearFilter}>
+          <label>{text.yearFrom} <input bind:this={homeFromBox} type="number" inputmode="numeric" min="1000" max={new Date().getFullYear()} step="1" bind:value={homeFrom} /></label>
+          <label>{text.yearTo} <input type="number" inputmode="numeric" min="1000" max={new Date().getFullYear()} step="1" bind:value={homeTo} /></label>
+        </div>
+      {:else}
+        <input bind:value={query} type="search" placeholder={text.placeholder} aria-label={text.search} />
+      {/if}
       <button type="submit" aria-label={text.search}>
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M12.8 12.8 18 18" /></svg>
         <span>{text.search}</span>
       </button>
     </form>
-    <!-- Outside the bar, but part of its form: Enter in a year searches too, with or without words. -->
-    <div class="home-years" role="group" aria-labelledby="home-years-label">
-      <span id="home-years-label">{text.yearFilter}</span>
-      <label>{text.yearFrom} <input form="home-search" type="number" inputmode="numeric" min="1000" max={new Date().getFullYear()} step="1" bind:value={homeFrom} /></label>
-      <label>{text.yearTo} <input form="home-search" type="number" inputmode="numeric" min="1000" max={new Date().getFullYear()} step="1" bind:value={homeTo} /></label>
-    </div>
     <nav class="home-ways" aria-label={text.homeOther}>
       <p>{text.homeOther}</p>
       <ul>

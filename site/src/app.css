@@ -103,7 +103,7 @@ a { color: #9a3d16; }
   align-items: stretch;
   width: 100%;
   max-width: 45rem;
-  margin: 3.25rem auto 0.9rem;
+  margin: 3.25rem auto 4rem;
   padding: 0.3rem;
   background: #fff;
   border: 1px solid #b7c9bc;
@@ -120,12 +120,13 @@ a { color: #9a3d16; }
 .home .home-search button { display: flex; align-items: center; gap: 0.5rem; border-radius: 8px; padding: 0.55rem 1.25rem; font-size: 16px; }
 .home .home-search button:hover { background: #3a5040; }
 .home .home-search button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-/* The years of publication under the bar: part of its form, quieter than the bar itself. */
-.home-years { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1rem; margin: 0 auto 3.4rem; font-size: 15px; color: #5c6166; }
-.home-years label { display: flex; align-items: center; gap: 0.4rem; }
-.home-years input { width: 5.6rem; padding: 0.35rem 0.5rem; font-size: 15px; text-align: center; background: #fff; border: 1px solid #b7c9bc; border-radius: 8px; }
-.home-years input:hover { border-color: #486249; }
-.home-years input:focus-visible { outline: 2px solid #486249; outline-offset: 1px; }
+/* "Publication year" chosen in the list of fields: two years in the bar instead of words, without number spinners. */
+.home .home-search .home-years { display: flex; flex: 1 1 auto; align-items: center; gap: 0.5rem; padding: 0 1rem; font-size: 16px; color: #5c6166; }
+.home .home-search .home-years label { display: flex; align-items: center; gap: 0.45rem; }
+.home .home-search .home-years label + label { margin-left: 0.6rem; }
+.home .home-search .home-years input { flex: none; width: 5.4rem; padding: 0.4rem 0.5rem; text-align: center; background: #f6faf7; border: 1px solid #d7e3da; appearance: textfield; -moz-appearance: textfield; }
+.home .home-search .home-years input::-webkit-inner-spin-button, .home .home-search .home-years input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.home .home-search .home-years input:focus-visible { outline: 2px solid #486249; outline-offset: -1px; }
 .home-ways > p { margin: 0 0 0.8rem; font-size: 15px; color: #5c6166; }
 .home-ways ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
 .home-ways a {
@@ -799,11 +800,10 @@ a.container-link { text-decoration: underline; text-underline-offset: 0.12em; }
   .home h1 { font-size: 2.3rem; }
   .home-lead { font-size: 1.1rem; }
   /* The words on the first row with the button, the field to search in below them. */
-  .home form.home-search { flex-wrap: wrap; margin: 2rem 0 0.8rem; border-radius: 12px; }
-  /* The label above, both years on one row under it. */
-  .home-years { margin-bottom: 2.5rem; }
-  .home-years > span { flex-basis: 100%; }
-  .home-years input { width: 5rem; }
+  .home form.home-search { flex-wrap: wrap; margin: 2rem 0 2.5rem; border-radius: 12px; }
+  .home .home-search .home-years { order: 1; flex: 1 1 0; padding: 0 0.6rem; gap: 0.35rem; }
+  .home .home-search .home-years label + label { margin-left: 0.3rem; }
+  .home .home-search .home-years input { width: 4.6rem; }
   .home .home-search input { order: 1; flex: 1 1 0; }
   .home .home-search button { order: 2; padding: 0.7rem 0.95rem; }
   .home .home-search button span { display: none; }
