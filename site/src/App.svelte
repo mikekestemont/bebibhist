@@ -1975,11 +1975,6 @@
         <a href={mapHref(period)} aria-current={mapPeriod === period ? "true" : undefined}>{label("period", period)}</a>
       {/each}
     </nav>
-    <nav class="map-periods map-origins" aria-label={text.placeOriginLabel}>
-      <a href={mapHref(mapPeriod, mapLayerKind, "")} aria-current={placeOrigin === "" ? "true" : undefined}>{text.placeOriginBoth}</a>
-      <a href={mapHref(mapPeriod, mapLayerKind, "index")} aria-current={placeOrigin === "index" ? "true" : undefined}>{text.placeOriginIndex}</a>
-      <a href={mapHref(mapPeriod, mapLayerKind, "title")} aria-current={placeOrigin === "title" ? "true" : undefined}>{text.placeOriginTitle}</a>
-    </nav>
     {#if mapPeriod}
       <p class="map-layer-line">
         {#if mapLayer}
@@ -2041,6 +2036,12 @@
         <button type="button" aria-label={text.zoomOut} title={text.zoomOut} onclick={() => zoomAt(1 / 1.6)}>−</button>
         <button type="button" aria-label={text.zoomReset} title={text.zoomReset} onclick={() => { view = { x: 0, y: 0, w: MAP_W, h: MAP_H }; }}>⟲</button>
       </div>
+      <nav class="map-periods map-origins" aria-label={text.placeOriginLabel}>
+        <span class="map-origins-label">{text.placeOriginLabel}:</span>
+        <a href={mapHref(mapPeriod, mapLayerKind, "")} aria-current={placeOrigin === "" ? "true" : undefined}>{text.placeOriginBoth}</a>
+        <a href={mapHref(mapPeriod, mapLayerKind, "index")} aria-current={placeOrigin === "index" ? "true" : undefined}>{text.placeOriginIndex}</a>
+        <a href={mapHref(mapPeriod, mapLayerKind, "title")} aria-current={placeOrigin === "title" ? "true" : undefined}>{text.placeOriginTitle}</a>
+      </nav>
       {#if mapBase}<p class="map-credit">{mapBase.credit}</p>{/if}
       {#if mapLayer && mapHistory}
         <p class="map-credit">{text.mapCreditPast}: {@html linkedCredit(mapLayerKind === "dioceses" && mapLayer.dioceses ? mapHistory.credit.dioceses : mapHistory.credit.territories)}</p>

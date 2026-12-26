@@ -945,6 +945,8 @@ a.container-link { text-decoration: underline; text-underline-offset: 0.12em; }
 .map .place:hover, .map .place.active { fill: rgba(196, 98, 45, 0.75); stroke: #8b3d14; }
 .map-periods { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
 .map-periods a, .map-layer-line a { padding: 0.2rem 0.6rem; border: 1px solid #c9cbce; border-radius: 3px; color: #303133; text-decoration: none; font-size: 15px; }
+.map-origins { align-items: center; margin: 0.6rem 0 0.25rem; }
+.map-origins-label { color: #4a4d52; font-size: 15px; margin-right: 0.2rem; }
 .map-periods a[aria-current="true"], .map-layer-line a[aria-current="true"] { background: #486249; border-color: #486249; color: #fff; }
 .map-layer-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0 0 0.7rem; font-size: 14px; }
 .map-layer-only { font-weight: 600; }
