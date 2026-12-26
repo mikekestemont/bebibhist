@@ -74,7 +74,7 @@ function download(file: { filename: string; mime: string; body: string }): void 
 function bundle(hits: Hit[], kind: ExportKind, source: string, sourceLabel: string, total: number): string {
   const capped = total > hits.length ? `${hits.length} / ${total}` : "";
   if (kind === "txt") {
-    const citations = hits.map((hit) => presentCitation(hit.meta.citation || hit.meta.title || "")).join("\n\n");
+    const citations = hits.map((hit) => hit.meta.composed || presentCitation(hit.meta.citation || hit.meta.title || "")).join("\n\n");
     return `${capped ? `${capped}\n\n` : ""}${citations}\n\n${sourceLabel}: ${source}\n${DATA_RIGHTS}\n`;
   }
   if (kind === "mods") {
@@ -89,7 +89,7 @@ function bundle(hits: Hit[], kind: ExportKind, source: string, sourceLabel: stri
 
 const writers: Record<ExportKind, (hit: Hit, source: string, sourceLabel: string) => string> = {
   txt: (hit, source, sourceLabel) =>
-    `${presentCitation(cleaned(hit).meta.citation || hit.meta.title || "")}\n\n${sourceLabel}: ${source}\n${DATA_RIGHTS}\n`,
+    `${hit.meta.composed || presentCitation(cleaned(hit).meta.citation || hit.meta.title || "")}\n\n${sourceLabel}: ${source}\n${DATA_RIGHTS}\n`,
   bibtex: (hit, source) => bibtex(cleaned(hit), source),
   ris: (hit, source) => ris(cleaned(hit), source),
   mods: (hit, source) => mods(cleaned(hit), source),

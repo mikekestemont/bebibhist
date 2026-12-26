@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
 
-import { AUTHOR_SHARE, anyOf, authorQuery, authorsFirst, citationHtml, contentWords, editDistance, foundThroughTranslation, indexWords, presentCitation, recordOf, relaxedQuery, searchQuery, yearFilter } from "../src/lib/search.ts";
+import { AUTHOR_SHARE, anyOf, composedHtml, authorQuery, authorsFirst, citationHtml, contentWords, editDistance, foundThroughTranslation, indexWords, presentCitation, recordOf, relaxedQuery, searchQuery, yearFilter } from "../src/lib/search.ts";
 import { initialWord, initialWords, nameInitials, nameWords } from "../src/lib/words.js";
 
 test("a year range matches any of its years, not all of them at once", () => {
@@ -215,4 +215,43 @@ test("an initial in an author search is joined to the family name", () => {
   assert.equal(searchQuery("A. Tollebeek", "author"), `au_tollebeek_ ${initialWord("tollebeek", "a")}`);
   assert.ok(initialWords("Tollebeek", "Anny").includes(initialWord("tollebeek", "a")));
   assert.ok(!initialWords("Tollebeek", "Jo").includes(initialWord("tollebeek", "a")));
+});
+
+test("a publisher search asks for the publisher's words (Luc François: Athenaeum the publisher)", () => {
+  assert.equal(searchQuery("Athenaeum", "publisher"), "pu_athenaeum_");
+  assert.equal(searchQuery("Polak en Van Gennep", "publisher", true, true), "pu_polak pu_en_ pu_van_ pu_gennep");
+  assert.deepEqual(indexWords({ og: "athenaeum polak", pu: "athenaeum polak van gennep" }, "pu"), ["athenaeum", "polak", "van", "gennep"]);
+});
+
+test("a series search asks for the series' words", () => {
+  assert.equal(searchQuery("Standen en Landen", "series"), "se_standen_ se_en_ se_landen_");
+});
+
+
+test("a composed line has a book's title, or an article's journal, in italics", () => {
+  assert.equal(
+    composedHtml("Sertyn (M.). Socialisme. Hand. van het XXX, 1975, pp. 263–269.", { title: "Socialisme", host: "Hand. van het XXX", kind: "article" }),
+    "Sertyn (M.). Socialisme. <em>Hand. van het XXX</em>, 1975, pp. 263–269.",
+  );
+  // A journal named in the title too is italic after the title only.
+  assert.equal(
+    composedHtml("A (B). Biekorf in 1900. Biekorf, 1, 1900.", { title: "Biekorf in 1900", host: "Biekorf", kind: "article" }),
+    "A (B). Biekorf in 1900. <em>Biekorf</em>, 1, 1900.",
+  );
+  assert.equal(composedHtml("Robert (R.). L’Athénée & Mons. Mons, 1951.", { title: "L’Athénée & Mons", kind: "book" }), "Robert (R.). <em>L’Athénée &amp; Mons</em>. Mons, 1951.");
+  assert.equal(composedHtml("A (B). T. 12, 2010.", { title: "T", host: "[host record not exported]", kind: "article" }), "A (B). T. 12, 2010.");
+});
+
+
+test("a composed line marks a year the printed line does not have as such", () => {
+  const notes = { notPrinted: "not printed", short: "two digits", fromHost: "from the volume" };
+  const line = "Rogghé (P.). Silexdrager. Eeklo, 1953.";
+  assert.equal(
+    composedHtml(line, { title: "Silexdrager", kind: "article", citation: "Rogghé (P.). Silexdrager.", pubyear: "1953" }, notes),
+    'Rogghé (P.). Silexdrager. Eeklo, <span class="derived" title="not printed">1953</span>.',
+  );
+  assert.match(composedHtml(line, { kind: "article", citation: "Rogghé (P.). Silexdrager. Eeklo, 53.", pubyear: "1953" }, notes), /title="two digits">1953/);
+  assert.match(composedHtml(line, { kind: "chapter", citation: "Rogghé (P.). Silexdrager, pp. 1-3.", pubyear: "1953", yearMachine: "1" }, notes), /title="from the volume">1953/);
+  // A year printed as it is shown is not marked.
+  assert.equal(composedHtml(line, { kind: "article", citation: "Rogghé (P.). Silexdrager. Eeklo, 1953.", pubyear: "1953" }, notes), line);
 });

@@ -93,6 +93,11 @@ def main(argv: list[str] | None = None) -> None:
     facets_sub.add_parser("suggest", help="measure on held-out years; write build/facet_report.md and a review file")
     facets_sub.add_parser("apply", help="add suggested periods and subject areas to build/records.jsonl, marked as suggested")
 
+    display = sub.add_parser("display", help="the citation line composed from the fields, beside the printed one")
+    display_sub = display.add_subparsers(dest="display_command", required=True)
+    display_sub.add_parser("apply", help="write each entry's composed line and its coverage into build/records.jsonl")
+    display_sub.add_parser("report", help="how often the composed line is shown, with examples: build/display_report.md")
+
     places = sub.add_parser("places", help="places of the printed place indexes (1993–2007)")
     places_sub = places.add_subparsers(dest="places_command", required=True)
     places_sub.add_parser("apply", help="write the indexed places into build/records.jsonl")
@@ -249,6 +254,20 @@ def main(argv: list[str] | None = None) -> None:
         from bhb.heading_review import accept
 
         accept(build_dir() / "headings")
+        return
+    if args.command == "display":
+        from bhb.display import apply_display, report
+
+        path = build_dir() / "records.jsonl"
+        records = read_jsonl(path)
+        if args.display_command == "apply":
+            counts = apply_display(records)
+            write_jsonl(path, records)
+            print(f"display: {counts} → {path}")
+        else:
+            out = build_dir() / "display_report.md"
+            out.write_text(report(records), encoding="utf-8")
+            print(f"display report → {out}")
         return
     if args.command == "places" and args.places_command == "apply":
         from bhb.places import apply_places

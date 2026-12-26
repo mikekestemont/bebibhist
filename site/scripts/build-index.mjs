@@ -6,6 +6,7 @@ import readline from "node:readline";
 import { createIndex, close } from "pagefind";
 
 import { initialWords, keyWord, nameWords, personWord } from "../src/lib/words.js";
+import { placeOrigins } from "../src/lib/places.ts";
 import { writeIndexFiles } from "./index-files.mjs";
 
 const CROSS_REF =
@@ -25,7 +26,15 @@ const subjectsPath = new URL("../public/subjects.json", import.meta.url).pathnam
 // Entries per code of the Bibliography's classification, those of its sub-codes included, for the subject tree.
 const subjectCounts = new Map();
 // Entries per place, for the map and the place names on the site.
+/** From this share of the printed line's words (``composed_coverage``), the composed line is shown: the same value as
+ * ``SHOW_FROM`` in pipeline/bhb/display.py. */
+const SHOW_COMPOSED = 0.95;
+let composedSeen = 0;
+
 const placeCounts = new Map();
+// Place → the entries that have it from their title only (``place_suggested``), in all and per period.
+const placeFromTitle = new Map();
+const placePeriodsFromTitle = new Map();
 // Entries per place and period, for the map's choice of period: place → period → count.
 const placePeriods = new Map();
 const wordsPath = new URL("../public/words", import.meta.url).pathname;
@@ -93,10 +102,15 @@ for await (const line of lines) {
   // the map counted those entries twice, the search once (reviewer, 9 Nov 2026). Each place once.
   dedupePlaces(record);
   const citation = record.printed || compose(record);
+  // The line composed from the fields (``bhb display apply``), shown in place of the printed one when it renders it
+  // closely enough (``SHOW_COMPOSED``); its words are searched too: the journal of an "Ibid." line, a year written out.
+  const composed = shownComposed(record);
+  if (record.composed !== undefined) composedSeen += 1;
   const when = chronology(record);
   const container = containerOf(record, containers);
   const content = expand([
     citation,
+    composed,
     record.title,
     record.subtitle,
     record.title_translated,
@@ -134,7 +148,7 @@ for await (const line of lines) {
     // files (``storedWords``) to tell a hit found only through a longer word or a translation.
     content: [
       [record.id, ...(record.former_ids || []), ...again.flatMap((item) => [item.id, ...item.former])].join(" "),
-      `${[tagged("ti", lists.ot), tagged("au", lists.au), tagged("in", lists.in), tagged("se", lists.se)].filter(Boolean).join(" ")}${container ? ` hk_${container.hash}` : ""}${regionWords(record)}${keyWords(record)}`,
+      `${[tagged("ti", lists.ot), tagged("au", lists.au), tagged("in", lists.in), tagged("se", lists.se), tagged("pu", lists.pu)].filter(Boolean).join(" ")}${container ? ` hk_${container.hash}` : ""}${regionWords(record)}${keyWords(record)}${originWords(record)}`,
       [tagged("og", lists.og), tagged("ot", lists.ot), tagged("ti", lists.tt), tagged("aw", lists.aw)].filter(Boolean).join(" "),
     ].join("\n"),
     language,
@@ -149,6 +163,7 @@ for await (const line of lines) {
       alsoListed: again.map((item) => [item.year, item.number, presentCitation(item.printed).replace(/[|\t]/g, " ").slice(0, 600)].join("\t")).join("|"),
       title: (record.title || citation).slice(0, 180),
       citation: presentCitation(citation),
+      composed,
       year: record.bgb_year ? String(record.bgb_year) : "",
       number: record.print_number || "",
       section: (record.section_path || []).slice(-1)[0] || "",
@@ -249,6 +264,7 @@ if (wasm.size < 1000) {
 }
 await writeKnownWords(`${outputPath}/index`, knownPath);
 await writeFile(subjectsPath, JSON.stringify(subjectsDocument(scheme, subjectCounts)));
+if (!composedSeen) console.warn("No composed citation lines in the records: run `bhb display apply` first; the printed lines are shown.");
 await writePlaces(placesPath, placeCounts, placePeriods);
 await writeWords(wordsPath, words);
 console.log(`indexed ${indexed} entries, skipped ${skipped} non-entries → ${outputPath}`);
@@ -341,6 +357,9 @@ function indexLists(record, own, translatedText, translatedTitle) {
     au: wordList(`${authors} ${joined}`),
     in: wordList(record.host?.title),
     se: wordList(record.series?.title),
+    // The publisher, of the entry or of the book it is in (Luc François, 24 Dec 2026: "Athenaeum" the publisher, not
+    // an athenaeum's history); a name only, not its place.
+    pu: wordList(record.publisher?.name || record.host?.publisher?.name),
   };
 }
 
@@ -351,7 +370,7 @@ function indexLists(record, own, translatedText, translatedTitle) {
 function storedWords(lists) {
   const stored = {};
   const tw = without(lists.aw, lists.og);
-  for (const [key, list] of [["og", lists.og], ["tw", tw], ["ot", lists.ot], ["tt", lists.tt], ["au", lists.au], ["in", lists.in], ["se", lists.se]]) {
+  for (const [key, list] of [["og", lists.og], ["tw", tw], ["ot", lists.ot], ["tt", lists.tt], ["au", lists.au], ["in", lists.in], ["se", lists.se], ["pu", lists.pu]]) {
     if (list.length) stored[key] = list.join(" ");
   }
   return stored;
@@ -498,7 +517,13 @@ async function loadJournals(path) {
 }
 
 /** Every place the entries mention, with its names, its level and coordinates from the gazetteer, its count, and
- * its count per period (``p``, only the periods with entries). */
+ * its count per period (``p``, only the periods with entries); of those, ``t`` and ``pt`` count the entries that have
+ * the place from their title, not from a printed place index (left out when there are none). */
+function fromTitle(key) {
+  const t = placeFromTitle.get(key) || 0;
+  return t ? { t, pt: placePeriodsFromTitle.get(key) || {} } : {};
+}
+
 async function writePlaces(path, counts, periods) {
   const rows = parseCsv(await readFile(gazetteerPath, "utf8"));
   const column = Object.fromEntries(rows[0].map((name, index) => [name, index]));
@@ -510,11 +535,11 @@ async function writePlaces(path, counts, periods) {
       places[key] = {
         fr: row[column.label_fr], nl: row[column.label_nl], de: row[column.label_de], en: row[column.label_en],
         level: row[column.level], lon: Number(row[column.lon]) || null, lat: Number(row[column.lat]) || null, n,
-        p: periods.get(key) || {},
+        p: periods.get(key) || {}, ...fromTitle(key),
       };
     } else {
       const name = key.replace(/^name:/, "");
-      places[key] = { fr: name, nl: name, de: name, en: name, level: "printed", lon: null, lat: null, n, p: periods.get(key) || {} };
+      places[key] = { fr: name, nl: name, de: name, en: name, level: "printed", lon: null, lat: null, n, p: periods.get(key) || {}, ...fromTitle(key) };
     }
   }
   await writeFile(path, JSON.stringify(places));
@@ -522,13 +547,27 @@ async function writePlaces(path, counts, periods) {
 
 function countBrowse(values, record) {
   for (const code of codeChain(record)) subjectCounts.set(code, (subjectCounts.get(code) || 0) + 1);
+  const suggested = new Set(record.place_suggested || []);
   for (const place of values.place || []) {
     placeCounts.set(place, (placeCounts.get(place) || 0) + 1);
     const byPeriod = placePeriods.get(place) || {};
     for (const period of values.period || []) byPeriod[period] = (byPeriod[period] || 0) + 1;
     placePeriods.set(place, byPeriod);
+    // Of those, the ones found in the title, not in a printed place index (Luc François, 24 Dec 2026).
+    if (suggested.has(place)) {
+      placeFromTitle.set(place, (placeFromTitle.get(place) || 0) + 1);
+      const fromTitle = placePeriodsFromTitle.get(place) || {};
+      for (const period of values.period || []) fromTitle[period] = (fromTitle[period] || 0) + 1;
+      placePeriodsFromTitle.set(place, fromTitle);
+    }
   }
   return values;
+}
+
+/** Where an entry's places come from, as words that narrow a search (#/search?place=…&from=index): "po_" and the
+ * origin (src/lib/places.ts). */
+function originWords(record) {
+  return placeOrigins(record).map((origin) => ` ${keyWord("po", origin)}`).join("");
 }
 
 function countWords(text) {
@@ -603,6 +642,11 @@ function presentCitation(text) {
     .replace(/\.{2,}(?=\s*$)/g, ".")
     .replace(/(?<!\.)\.\.(?=[\s),;:]|$)/g, ".")
     .trim();
+}
+
+/** The composed line when the site shows it, else "". */
+function shownComposed(record) {
+  return record.composed && record.title && (record.composed_coverage || 0) >= SHOW_COMPOSED ? record.composed : "";
 }
 
 function compose(record) {

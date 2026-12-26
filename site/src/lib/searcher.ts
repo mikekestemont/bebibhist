@@ -8,6 +8,12 @@ import { averageWords, loadable, matchTerms, mayHold, preloads, rankPages, readC
 export interface SearchOptions {
   filters?: Filters;
   sort?: Sort;
+  /** Other queries whose hits are added after the query's own, each once (OR; syntax.ts). */
+  anyOf?: string[];
+  /** Queries whose hits are left out (NOT, or a leading "-"). */
+  exclude?: string[];
+  /** Only these pages, in the query's order: the hits that hold a phrase (App.svelte, ``phraseHits``). */
+  only?: number[];
 }
 
 /** The page numbers of the hits, in order, the index they are numbers of, and the number by which their counts can be
@@ -47,6 +53,25 @@ const KEPT = 32;
 const RANKINGS = 8;
 
 const NO_PAGES = new Uint32Array(0);
+
+/**
+ * The pages of ``ranked``, then those of each list of ``others`` not yet in it (OR), without the pages of any list
+ * of ``dropped`` (NOT) and, with ``only``, only the pages it names; each in the order it came.
+ */
+export function combinePages(ranked: Uint32Array, others: Uint32Array[], dropped: Uint32Array[], only?: number[]): Uint32Array {
+  const seen = new Set<number>(ranked);
+  const parts: Uint32Array[] = [ranked];
+  for (const pages of others) parts.push(pages.filter((page) => !seen.has(page) && Boolean(seen.add(page))));
+  const left = new Set<number>(dropped.flatMap((pages) => Array.from(pages)));
+  const kept = only ? new Set(only) : null;
+  const all = new Uint32Array(parts.reduce((sum, part) => sum + part.length, 0));
+  let at = 0;
+  for (const part of parts) {
+    all.set(part, at);
+    at += part.length;
+  }
+  return left.size || kept ? all.filter((page) => !left.has(page) && (!kept || kept.has(page))) : all;
+}
 
 export function createSearcher(pagefind: PagefindModule, basePath: string, { slow = SLOW } = {}): Searcher {
   let weights: Ranking = {};
@@ -182,6 +207,15 @@ export function createSearcher(pagefind: PagefindModule, basePath: string, { slo
     return filterPages(pages, filters, await loadFilters(names), (await loadMeta()).wordCounts.length);
   }
 
+  /** The ranked pages of a query with its alternatives added and its left-out words taken away (null: every record). */
+  async function combined(query: string | null, options: SearchOptions): Promise<Uint32Array | null> {
+    const ranked = query === null ? null : await rank(query);
+    if (!options.anyOf?.length && !options.exclude?.length && !options.only) return ranked;
+    const others = await Promise.all((options.anyOf || []).map(rank));
+    const dropped = await Promise.all((options.exclude || []).map(rank));
+    return combinePages(ranked || (options.anyOf?.length ? NO_PAGES : await everyPage()), others, dropped, options.only);
+  }
+
   return {
     async init(ranking) {
       weights = ranking;
@@ -197,7 +231,7 @@ export function createSearcher(pagefind: PagefindModule, basePath: string, { slo
       const narrows = Object.keys(filters).length > 0 || Boolean(key);
       if (narrows) loadFilters(Object.keys(filters)).catch(() => {});
       if (key) loadRank(key).catch(() => {});
-      const ranked = query === null ? null : await rank(query);
+      const ranked = await combined(query, options);
       const search = (last += 1);
       kept.set(search, { ranked, filters });
       kept.delete(search - KEPT);

@@ -37,7 +37,9 @@ const checks = [
   // A name as an author link writes it is that person: not an entry whose Paul and whose Bertrand are two people.
   // Sébastien's feedback, 9 Nov 2026: an entry that prints no year shows the year of the data, marked as supplied;
   // and the year chart is as wide as the slider's track.
-  { name: "a supplied year where none is printed (Rogghé, Eeklo)", hash: "#/search?q=rogghe%20silexdrager", count: [1, 5], contains: /Silexdrager[^]*\[1953\]/ },
+  { name: "a supplied year where none is printed (Rogghé, Eeklo)", hash: "#/search?q=rogghe%20silexdrager", count: [1, 5], contains: /Silexdrager[^]*1953/ },
+  // In the line composed from the fields, that year is marked as supplied.
+  { name: "the supplied year is marked (Rogghé, Eeklo)", hash: "#/search?q=rogghe%20silexdrager", selector: ".result .citation .derived", contains: /1953/ },
   { name: "the year chart as wide as its slider", hash: "#/search?q=gent", selector: ".years .hist", sameWidth: ".years .handles .track" },
   // A hand correction (data/curated/corrections.csv): the 2004 volume names him Johan.
   { name: "a corrected author (Deploige (Jeroen), Interiorización)", hash: "#/search?q=Deploige%20(Jeroen)&field=author&per=100", count: [25, 70], contains: /Interiorisaci/ },
@@ -82,6 +84,20 @@ const checks = [
   { name: "a second search replaces the first (Les partis, then World Wars)", hash: "#/search?subject=III.D.2.a.2.b.1.", then: "#/search?topic=r1.15", count: [7000, 8500], lacks: /N-VA|Lahaut/ },
   { name: "a missing journal is not shown as a title", hash: "#/record/bhb%3Avs-1191434", selector: ".fields", lacks: /not in the export\]|niet in de export\]|absent de l’export\]/ },
   { name: "the same chapter in two volumes is one record", hash: "#/record/bhb%3A2003-43255", selector: ".also-listed", contains: /Jacquemin/ },
+  // Luc François's tests (24 Dec 2026): a phrase, OR, NOT, the publisher, the places apart by origin, and a line
+  // composed from the fields where the volume printed "Ibid." (on the build of 13 Dec: 1, 4,643, 14, 1,070 and 2,299).
+  { name: "a phrase between quotes (\"suffrage des femmes\")", hash: "#/search?q=%22suffrage%20des%20femmes%22", count: [1, 4], contains: /suffrage des femmes/i },
+  { name: "a phrase in curly quotes, checked in the first hits (“België en Congo”)", hash: "#/search?q=%E2%80%9CBelgi%C3%AB%20en%20Congo%E2%80%9D", count: [350, 700], first: /Belgi[ëe] en Congo/i },
+  { name: "a note says the phrase was checked in the first hits only (“België en Congo”)", hash: "#/search?q=%E2%80%9CBelgi%C3%AB%20en%20Congo%E2%80%9D", selector: ".match-notes", contains: /exact phrase was checked|exacte woordgroep|expression exacte/ },
+  { name: "NOT leaves a word out (Congo NOT Rwanda)", hash: "#/search?q=Congo%20NOT%20Rwanda&per=100", count: [3800, 6000], lacks: /Rwanda/ },
+  { name: "a minus leaves a word out as NOT does (Congo -Rwanda)", hash: "#/search?q=Congo%20-Rwanda", count: [3800, 6000], atLeastAs: "#/search?q=Congo%20NOT%20Rwanda" },
+  { name: "OR finds either (Brugge OF Gent)", hash: "#/search?q=Brugge%20OF%20Gent", count: [14000, 22000], atLeastAs: "#/search?q=Gent" },
+  { name: "the publisher field (Athenaeum)", hash: "#/search?q=athenaeum&field=publisher", count: [8, 30], contains: /Athenaeum/ },
+  { name: "the series field searches the series (Standen en Landen)", hash: "#/search?q=Standen%20en%20Landen&field=series", count: [60, 200] },
+  { name: "places from the printed index only (Gent)", hash: "#/search?place=nis%3A44021&from=index", count: [800, 1400] },
+  { name: "places suggested from titles only (Gent)", hash: "#/search?place=nis%3A44021&from=title", count: [1700, 2900] },
+  { name: "an Ibid. line names its journal (Sertyn 1975)", hash: "#/record/bhb%3A1975-25386", selector: "main .citation", contains: /Hand\. van het/, lacks: /Ibid/ },
+  { name: "the printed line stays under the composed one (Sertyn 1975)", hash: "#/record/bhb%3A1975-25386", selector: ".as-printed", contains: /Ibid\., pp\. 263/ },
 ];
 
 // BHB_BROWSER=chrome uses the installed Chrome where Playwright's own browser is not downloaded.

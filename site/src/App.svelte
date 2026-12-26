@@ -6,8 +6,10 @@
   import { EXPORT_CAP, saveExport, saveExports, type ExportKind } from "./lib/export";
   import { regionWord } from "./lib/topics";
   import { keyWord } from "./lib/words.js";
+  import { originCount } from "./lib/places";
   import Waiting from "./Waiting.svelte";
-  import { HOST_MISSING, FUNCTION_WORD_SET, anyOf, authorQuery, authorsFirst, escapeHtml, fieldTag, foundThroughTranslation, indexWords, beginsLongerWords, queryWords, unknownWords, citationHtml, editorsBeforeHost, findRecord, loadEngine, relatedByMeaning, spellingSuggestions, yearFilter, relaxedQuery, searchBoth, searchQuery, similarOf, type Filters, type Hit, type IndexWords, type SearchField, type SearchResponse } from "./lib/search";
+  import { holdsPhrase, parseQuery, type ParsedQuery, type QueryGroup } from "./lib/syntax";
+  import { composedHtml, presentCitation, HOST_MISSING, FUNCTION_WORD_SET, anyOf, authorQuery, authorsFirst, escapeHtml, fieldTag, foundThroughTranslation, indexWords, beginsLongerWords, queryWords, unknownWords, citationHtml, editorsBeforeHost, findRecord, loadEngine, relatedByMeaning, spellingSuggestions, yearFilter, relaxedQuery, searchBoth, searchQuery, similarOf, type Filters, type Hit, type IndexWords, type SearchField, type SearchResponse } from "./lib/search";
   import { tip } from "./lib/tip";
   import { foldKey, nameWords, personName } from "./lib/words.js";
 
@@ -72,7 +74,7 @@
   let menuButton: HTMLButtonElement;
   let menuPanel: HTMLDivElement;
   // Places of the printed indexes (1993–2007), with names and coordinates from the gazetteer: places.json.
-  type PlaceInfo = { fr: string; nl: string; de: string; en: string; level: string; lon: number | null; lat: number | null; n: number; p?: Record<string, number> };
+  type PlaceInfo = { fr: string; nl: string; de: string; en: string; level: string; lon: number | null; lat: number | null; n: number; p?: Record<string, number>; t?: number; pt?: Record<string, number> };
   type MapPlace = PlaceInfo & { key: string };
   let placeInfo = $state<Record<string, PlaceInfo>>({});
   let placesLoading: Promise<void> | null = null;
@@ -82,11 +84,16 @@
   const MAP_PERIODS = ["ancient", "medieval", "burgundian", "early-modern", "contemporary"];
   let mapPeriod = $derived(path === "/map" && MAP_PERIODS.includes(params.get("period") || "") ? params.get("period")! : "");
   let mapLayerKind = $derived(params.get("layer") === "dioceses" ? "dioceses" : "territories");
+  // Where the places come from (Luc François, 24 Dec 2026): "index", the printed place indexes of 1993–2007; "title",
+  // suggested from the titles; "" both. On the map and in a search of a place (#/search?place=…&from=index).
+  const PLACE_ORIGINS = ["index", "title"];
+  let placeOrigin = $derived(PLACE_ORIGINS.includes(params.get("from") || "") ? params.get("from")! : "");
+
   /** The places with their count in the chosen period (every entry when none is chosen), most frequent first. */
   function placesForMap(keep: (place: PlaceInfo) => boolean): MapPlace[] {
     return Object.entries(placeInfo)
       .filter(([, place]) => keep(place))
-      .map(([key, place]) => ({ ...place, key, n: mapPeriod ? place.p?.[mapPeriod] || 0 : place.n }))
+      .map(([key, place]) => ({ ...place, key, n: originCount(place, placeOrigin, mapPeriod) }))
       .filter((place) => place.n > 0)
       .sort((a, b) => b.n - a.n);
   }
@@ -201,10 +208,11 @@
   }
 
   /** The map page for a period (none: every entry) and a historical layer, as a link. */
-  function mapHref(period: string, layer = mapLayerKind): string {
+  function mapHref(period: string, layer = mapLayerKind, origin = placeOrigin): string {
     const next = new URLSearchParams();
     if (period) next.set("period", period);
     if (period && layer === "dioceses") next.set("layer", layer);
+    if (origin) next.set("from", origin);
     const query = next.toString();
     return `#/map${query ? `?${query}` : ""}`;
   }
@@ -216,7 +224,14 @@
 
   /** A place's publications, in the chosen period when there is one. */
   function placeHref(key: string): string {
-    return `#/search?place=${encodeURIComponent(key)}${mapPeriod ? `&period=${mapPeriod}` : ""}`;
+    return `#/search?place=${encodeURIComponent(key)}${mapPeriod ? `&period=${mapPeriod}` : ""}${placeOrigin ? `&from=${placeOrigin}` : ""}`;
+  }
+
+  function removeOrigin() {
+    const next = new URLSearchParams(params);
+    next.delete("from");
+    next.delete("page");
+    go("/search", next);
   }
 
   function removePlace(key: string) {
@@ -520,6 +535,7 @@
       inside ? `hk_${inside}` : "",
       topic ? regionWord(topic) : "",
       ...params.getAll("place").map((place) => keyWord("pl", place)),
+      placeOrigin ? keyWord("po", placeOrigin) : "",
       journal ? keyWord("jn", journal) : "",
       subject ? keyWord("sc", subject) : "",
     ].filter(Boolean).join(" ");
@@ -528,26 +544,34 @@
     // whole words come first and the longer ones follow, in one list with its counts (Mike, 10 Nov 2026). "Whole
     // words only" (match=whole) leaves the longer words out.
     const wholeOnly = params.get("match") === "whole";
-    const asked = [askedText ? searchQuery(askedText, field, translations, !wholeOnly) : "", within].filter(Boolean).join(" ") || null;
-    const relaxed = askedText ? relaxedQuery(askedText, field, translations, !wholeOnly) : null;
-    const loose = relaxed ? [relaxed, within].filter(Boolean).join(" ") : null;
-    // A word that is not in the index finds nothing: say so at once rather than let Pagefind answer it with every
-    // word sharing its prefix.
-    const unknown = await unknownWords(loose || asked || "");
-    if (!current()) return;
-    const response = unknown.length
-      ? engine.nothing()
-      : await searchBoth(engine, asked, loose, {
-          ...(filters ? { filters } : {}),
-          ...(sort ? { sort } : {}),
-        }, current);
+    // Phrases, OR and NOT (lib/syntax.ts); a query without them runs as before.
+    const parsed = parseQuery(askedText);
+    phraseNote = null;
+    let response: SearchResponse;
+    if (parsed.operators) {
+      response = await operatorSearch(parsed, field, translations, wholeOnly, within, filters, sort, current);
+    } else {
+      const asked = [askedText ? searchQuery(askedText, field, translations, !wholeOnly) : "", within].filter(Boolean).join(" ") || null;
+      const relaxed = askedText ? relaxedQuery(askedText, field, translations, !wholeOnly) : null;
+      const loose = relaxed ? [relaxed, within].filter(Boolean).join(" ") : null;
+      // A word that is not in the index finds nothing: say so at once rather than let Pagefind answer it with every
+      // word sharing its prefix.
+      const unknown = await unknownWords(loose || asked || "");
+      if (!current()) return;
+      response = unknown.length
+        ? engine.nothing()
+        : await searchBoth(engine, asked, loose, {
+            ...(filters ? { filters } : {}),
+            ...(sort ? { sort } : {}),
+          }, current);
+    }
     if (!current()) return;
     // A name searched in all text: the entries the name wrote or edited come first, then those that only mention it
     // (a chapter of a volume the person edited, a title about them), each in its own order (plan §4f, point 8). A
     // second, small search of the people's words tells them apart; the counts stay those of the whole list.
     let results = response.results;
     authorIds = new Set();
-    const named = field === "all" && askedText && !personName(askedText) && !unknown.length && results.length > 1 ? authorQuery(askedText) : null;
+    const named = field === "all" && askedText && !parsed.operators && !personName(askedText) && results.length > 1 ? authorQuery(askedText) : null;
     if (named && !(await unknownWords(named)).length) {
       const byAuthor = await engine.search([named, within].filter(Boolean).join(" "), filters ? { filters } : {});
       if (!current()) return;
@@ -564,7 +588,8 @@
     total = results.length;
     listed = results;
     // Whether the query's words begin longer words of the index, from the small word lists (no search).
-    const words = askedText && !personName(askedText) ? contentQueryWords(askedText, field) : [];
+    const wordsText = parsed.groups.map((group) => group.text).join(" ");
+    const words = wordsText && !personName(wordsText) ? contentQueryWords(wordsText, field) : [];
     const tag = fieldTag(field, translations);
     const longer = words.length > 0 && await beginsLongerWords(words, tag);
     if (!current()) return;
@@ -578,7 +603,7 @@
     // Checked after the results are shown, so it never delays them.
     const spellingFor = askedText;
     spelling = [];
-    if (askedText) spellingSuggestions(askedText, !wholeOnly).then((found) => {
+    if (wordsText) spellingSuggestions(wordsText, !wholeOnly).then((found) => {
       if (current() && spellingFor === [query, ...params.getAll("more")].map((part) => part.trim()).filter(Boolean).join(" ")) spelling = found;
     });
     void searchNotices(askedText, field, hits, current);
@@ -608,6 +633,80 @@
     } catch {
       /* The list stands without them; they are asked for again with the next list. */
     }
+  }
+
+  /** Above this many hits of a phrase's words, only the first ones are read to check the phrase (each record file is
+   * about 14 kB for 32 records, so 200 hits cost up to about 2 MB): the rest follow unchecked, and a note says so. */
+  const PHRASE_LIMIT = 200;
+  // Set when a phrase was checked among the first hits only.
+  let phraseNote = $state<{ checked: number; total: number } | null>(null);
+
+  /**
+   * A search with phrases, OR or NOT (Luc François, 24 Dec 2026), from the index as it is: each alternative is a word
+   * search, the searcher adds their hits up and takes away those of the words left out, and a phrase is then checked
+   * in the hits' own text, in order. Up to ``PHRASE_LIMIT`` hits that check is exact, and the counts are those of the
+   * hits that hold the phrase; above it, the hits that hold it come first.
+   */
+  async function operatorSearch(
+    parsed: ParsedQuery,
+    field: SearchField,
+    translations: boolean,
+    wholeOnly: boolean,
+    within: string,
+    filters: Filters | undefined,
+    sort: ReturnType<typeof sortOf>,
+    current: () => boolean,
+  ): Promise<SearchResponse> {
+    const groups: { query: string; group: QueryGroup }[] = [];
+    for (const group of parsed.groups) {
+      const words = group.text ? searchQuery(group.text, field, translations, !wholeOnly && !group.phrases.length) : "";
+      const query = [words, within].filter(Boolean).join(" ");
+      if (words && (await unknownWords(query)).length) continue;
+      if (query) groups.push({ query, group });
+    }
+    const exclude: string[] = [];
+    for (const word of parsed.exclude) {
+      const query = searchQuery(word, field, translations, false);
+      if (query && !(await unknownWords(query)).length) exclude.push(query);
+    }
+    // Only words to leave out, or words none of which the index has.
+    const asked = parsed.groups.some((group) => group.text);
+    if (asked && !groups.length) return engine.nothing();
+    const options = {
+      ...(filters ? { filters } : {}),
+      ...(sort ? { sort } : {}),
+      ...(groups.length > 1 ? { anyOf: groups.slice(1).map((item) => item.query) } : {}),
+      ...(exclude.length ? { exclude } : {}),
+    };
+    const first = groups[0]?.query || within || null;
+    const response = await engine.search(first, options);
+    if (!parsed.groups.some((group) => group.phrases.length) || !current()) return response;
+    const checked = response.results.slice(0, PHRASE_LIMIT);
+    const loaded = await Promise.all(checked.map((item) => item.data()));
+    if (!current()) return response;
+    const tag = fieldTag(field, translations);
+    const holding = checked.filter((_, index) => parsed.groups.some((group) => groupHolds(loaded[index], group, field, tag)));
+    if (response.results.length <= PHRASE_LIMIT) return engine.search(first, { ...options, only: holding.map((item) => Number(item.id)) });
+    phraseNote = { checked: PHRASE_LIMIT, total: response.results.length };
+    const held = new Set(holding.map((item) => item.id));
+    return { ...response, results: [...holding, ...response.results.filter((item) => !held.has(item.id))] };
+  }
+
+  /** Whether a record holds every phrase of an alternative, in the searched field, and, without phrases, its words. */
+  function groupHolds(hit: Hit, group: QueryGroup, field: SearchField, tag: string): boolean {
+    if (!group.phrases.length) {
+      const words = new Set(indexWords(hit.words, tag));
+      return contentQueryWords(group.text, field).every((word) => words.has(word) || [...words].some((own) => own.startsWith(word)));
+    }
+    const meta = hit.meta;
+    const texts =
+      field === "title" ? [meta.title, meta.subtitle]
+      : field === "author" ? [meta.authors, meta.editors]
+      : field === "host" ? [meta.host, meta.hostSubtitle]
+      : field === "series" ? [meta.seriesTitle]
+      : field === "publisher" ? [meta.publisher]
+      : [meta.citation, meta.title, meta.subtitle, meta.host, meta.hostSubtitle, meta.seriesTitle];
+    return group.phrases.every((phrase) => holdsPhrase(texts, phrase));
   }
 
   // The hits shown that were found only through a longer word (they follow the whole-word hits).
@@ -723,6 +822,12 @@
   }
 
   /** A hit the query found only in its title's machine translation (indexed for search, never shown) says so. */
+  /** The entry's line: composed from its fields when it renders the printed one closely, else as printed. */
+  function lineHtml(meta: Hit["meta"]): string {
+    if (meta.composed) return `<span class="composed" title="${escapeHtml(text.composedNote)}">${composedHtml(meta.composed, meta, { notPrinted: text.yearNotPrinted, short: text.yearFromShort, fromHost: text.yearFromHost })}</span>`;
+    return citationHtml(meta.citation || meta.title, meta, text.yearFromHost, text.volumeFromEntry, text.hostMatched, text.hostMissing, text.hostMissingNote, text.yearFromShort, text.yearNotPrinted);
+  }
+
   function viaTranslation(hit: Hit): boolean {
     if (!translatable() || !withTranslations()) return false;
     // A hit of the second step was found through a longer word: the translation is checked the same way.
@@ -1053,7 +1158,7 @@
   }
 
   function searchField(value: string | null): SearchField {
-    return value === "author" || value === "title" || value === "host" ? value : "all";
+    return value === "author" || value === "title" || value === "host" || value === "series" || value === "publisher" ? value : "all";
   }
 
   function yearDomain(): { min: number; max: number } {
@@ -1287,8 +1392,11 @@
 </script>
 
 {#snippet matchNotes()}
-  {#if notices.place || notices.variants.length || (searchField(fieldChoice) === "author" && query.trim() && !personName(query))}
+  {#if phraseNote || notices.place || notices.variants.length || (searchField(fieldChoice) === "author" && query.trim() && !personName(query))}
     <div class="match-notes">
+      {#if phraseNote}
+        <p>{text.phraseChecked.replace("{checked}", phraseNote.checked.toLocaleString(lang)).replace("{total}", phraseNote.total.toLocaleString(lang))}</p>
+      {/if}
       {#if notices.place}
         <p><a href={placeHref(notices.place.key)}>{text.placeIndexLink.replace("{place}", placeLabel(notices.place.key, notices.place.name)).replace("{n}", notices.place.n.toLocaleString(lang))}</a> <span class="note">{text.placeIndexWhy}</span></p>
       {/if}
@@ -1465,6 +1573,7 @@
     <option value="title">{text.fields.title}</option>
     <option value="host">{text.fields.host}</option>
     <option value="series">{text.fields.series}</option>
+    <option value="publisher">{text.fields.publisher}</option>
     <!-- The first page only: a list's years are set by the slider among its filters. -->
     {#if years}<option value="year">{text.yearFilter}</option>{/if}
   </select>
@@ -1524,7 +1633,7 @@
   <article class="result">
     <button type="button" class="result-toggle" aria-expanded={open} onclick={() => { openId = open ? "" : hit.meta.id; }}>
       {@render typeIcon(hit.meta.kind)}
-      <span class="citation">{@html citationHtml(hit.meta.citation || hit.meta.title, hit.meta, text.yearFromHost, text.volumeFromEntry, text.hostMatched, text.hostMissing, text.hostMissingNote, text.yearFromShort, text.yearNotPrinted)}{#if hit.meta.free}{@render openAccess(hit.meta.free)}{/if}{#if viaTranslation(hit)}<span class="via-translation">{text.viaTranslation}</span>{/if}</span>
+      <span class="citation">{@html lineHtml(hit.meta)}{#if hit.meta.free}{@render openAccess(hit.meta.free)}{/if}{#if viaTranslation(hit)}<span class="via-translation">{text.viaTranslation}</span>{/if}</span>
       <svg class="chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
     </button>
     {#if open}
@@ -1620,7 +1729,7 @@
       <h1>
         {#if record.meta.kind === "book" || record.meta.kind === "journal-issue"}<em>{record.meta.title}</em>{:else}{record.meta.title}{/if}
       </h1>
-      <p class="citation">{@html citationHtml(record.meta.citation || record.meta.title, record.meta, text.yearFromHost, text.volumeFromEntry, text.hostMatched, text.hostMissing, text.hostMissingNote, text.yearFromShort, text.yearNotPrinted)}</p>
+      <p class="citation">{@html lineHtml(record.meta)}</p>
       <div class="record-export">{@render wand(record)}{@render exporter(record)}</div>
       {#if rows(record).length}
         <dl class="fields">
@@ -1633,7 +1742,11 @@
         </dl>
       {/if}
       {@render categoryBlock(record)}
-      <p class="imprint">{text.printed}{record.meta.year ? ` · BGB ${record.meta.year}` : ""}{record.meta.number ? ` · ${record.meta.number}` : ""}</p>
+      <p class="imprint">{text.printed}{record.meta.year ? ` · BGB ${record.meta.year}` : ""}{record.meta.number ? ` · ${record.meta.number}` : ""}{#if record.meta.composed && record.meta.citation}:{/if}</p>
+      {#if record.meta.composed && record.meta.citation}
+        <!-- The line above is composed from the fields; the entry as the volume or the catalogue gives it stays here (Luc François, 24 Dec 2026). -->
+        <p class="as-printed">{presentCitation(record.meta.citation)}</p>
+      {/if}
       {#if record.meta.alsoListed}
         <!-- The same publication in another volume of the Bibliography: one record, both printings (reviewer, 9 Nov 2026). -->
         <div class="also-listed">
@@ -1750,6 +1863,9 @@
           {#each params.getAll("place") as key (key)}
             <li><button type="button" onclick={() => removePlace(key)}>{text.placeChip} <em>{placeInfo[key] || !placesReady ? placeLabel(key, "…") : placeLabel(key)}</em> <span aria-hidden="true">×</span> <span class="sr-only">{text.removeChip}</span></button></li>
           {/each}
+          {#if placeOrigin}
+            <li><button type="button" onclick={removeOrigin}>{text.placeOriginChip} <em>{placeOrigin === "index" ? text.placeOriginIndex : text.placeOriginTitle}</em> <span aria-hidden="true">×</span> <span class="sr-only">{text.removeChip}</span></button></li>
+          {/if}
         </ul>
       {/if}
       {#if params.get("journal")}
@@ -1831,7 +1947,7 @@
     <p><a href="#/search?{sessionStorage.getItem("bhb-search") || ""}">{text.back}</a></p>
     <h1>{text.similar}</h1>
     {#if similarSource}
-      <p class="similar-for">{text.similarFor} <a href={similarSource.url}>{@html citationHtml(similarSource.meta.citation || similarSource.meta.title, similarSource.meta, text.yearFromHost, text.volumeFromEntry, text.hostMatched, text.hostMissing, text.hostMissingNote, text.yearFromShort, text.yearNotPrinted)}</a></p>
+      <p class="similar-for">{text.similarFor} <a href={similarSource.url}>{@html lineHtml(similarSource.meta)}</a></p>
     {/if}
     {#if loading && similarHits.length === 0}
       <Waiting message={text.loading} />
@@ -1858,6 +1974,11 @@
       {#each MAP_PERIODS as period}
         <a href={mapHref(period)} aria-current={mapPeriod === period ? "true" : undefined}>{label("period", period)}</a>
       {/each}
+    </nav>
+    <nav class="map-periods map-origins" aria-label={text.placeOriginLabel}>
+      <a href={mapHref(mapPeriod, mapLayerKind, "")} aria-current={placeOrigin === "" ? "true" : undefined}>{text.placeOriginBoth}</a>
+      <a href={mapHref(mapPeriod, mapLayerKind, "index")} aria-current={placeOrigin === "index" ? "true" : undefined}>{text.placeOriginIndex}</a>
+      <a href={mapHref(mapPeriod, mapLayerKind, "title")} aria-current={placeOrigin === "title" ? "true" : undefined}>{text.placeOriginTitle}</a>
     </nav>
     {#if mapPeriod}
       <p class="map-layer-line">

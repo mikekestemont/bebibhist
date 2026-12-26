@@ -159,6 +159,10 @@ class Record:
     # Another volume of the Bibliography lists the same publication again (``bhb/duplicates.py``): the entry kept in
     # search, whose page shows this listing too. The printed text of both stays.
     duplicate_of: str | None = None
+    # The citation line composed from the fields (``bhb display apply``, ``bhb/display.py``), machine-made, and the
+    # share of the printed line's words it holds: the site shows it from ``display.SHOW_FROM``; ``printed`` stays.
+    composed: str | None = None
+    composed_coverage: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return _clean(asdict(self))

@@ -1111,3 +1111,6 @@ a.container-link { text-decoration: underline; text-underline-offset: 0.12em; }
 .also-listed p { font-size: 15px; margin: 0 0 0.4rem; color: #4a4d52; }
 .also-where { color: #6b6e73; font-variant-numeric: tabular-nums; margin-right: 0.3rem; }
 .also-listed .also-note { color: #6b6e73; font-size: 14px; }
+
+/* The entry as printed, under a line composed from its fields (bhb/display.py). */
+.as-printed { color: #4a4d52; margin: 0.25rem 0 0; font-size: 0.95em; }

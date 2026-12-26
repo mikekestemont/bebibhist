@@ -6,8 +6,8 @@ export { nameWords };
 export type { Filters };
 /** The words the index holds for a record, per tag, space-separated (``storedWords`` in scripts/build-index.mjs):
  * its own text ("og"), the translations' new words ("tw"), its title ("ot"), the translated title's new words
- * ("tt"), its people ("au"), its volume or journal ("in") and its series ("se"). */
-export type IndexWords = { og?: string; tw?: string; ot?: string; tt?: string; au?: string; in?: string; se?: string };
+ * ("tt"), its people ("au"), its volume or journal ("in"), its series ("se") and its publisher ("pu"). */
+export type IndexWords = { og?: string; tw?: string; ot?: string; tt?: string; au?: string; in?: string; se?: string; pu?: string };
 
 export interface Hit {
   url: string;
@@ -21,6 +21,8 @@ export interface Hit {
     listedIds?: string;
     title: string;
     citation: string;
+    /** The line composed from the fields, shown in place of ``citation`` when set (bhb/display.py). */
+    composed?: string;
     year: string;
     number: string;
     section: string;
@@ -175,6 +177,48 @@ function yearIn(text: string, year: string): boolean {
 
 /** The pipeline's placeholder for a host record the State Archives' export lacks (`bhb/merge.py`). */
 export const HOST_MISSING = "[host record not exported]";
+
+/**
+ * The line composed from the fields (``bhb display apply``), with the same italics as a printed one: a book's title,
+ * or the journal or book that an article or chapter is in. Nothing in it needs the printed line's repairs.
+ */
+export function composedHtml(
+  line: string,
+  meta: { title?: string; subtitle?: string; host?: string; kind?: string; citation?: string; pubyear?: string; yearMachine?: string },
+  notes: { notPrinted?: string; short?: string; fromHost?: string } = {},
+): string {
+  let html = markYear(escapeHtml(line), meta, notes);
+  const title = escapeHtml(meta.title?.trim() || "");
+  const titleAt = title ? html.indexOf(title) : -1;
+  if (meta.kind === "book" || meta.kind === "journal-issue") {
+    for (const part of [meta.title, meta.subtitle]) {
+      const text = part?.trim();
+      if (text) html = emphasize(html, text);
+    }
+    return html;
+  }
+  const host = escapeHtml(meta.host?.trim() || "");
+  if (!host || meta.host === HOST_MISSING) return html;
+  const from = titleAt >= 0 ? titleAt + title.length : 0;
+  const at = html.indexOf(host, from);
+  return at >= 0 ? `${html.slice(0, at)}<em>${host}</em>${html.slice(at + host.length)}` : html;
+}
+
+/**
+ * The year of a composed line, marked as supplied when the printed line does not have it so (Sébastien, 9 Nov 2026):
+ * taken from the volume it is in, printed in two digits, or not printed at all.
+ */
+function markYear(html: string, meta: { citation?: string; pubyear?: string; yearMachine?: string }, notes: { notPrinted?: string; short?: string; fromHost?: string }): string {
+  const year = meta.pubyear;
+  if (!year || !/^\d{4}$/.test(year) || !meta.citation || !yearIn(html, year)) return html;
+  const printed = meta.citation;
+  let note = "";
+  if (meta.yearMachine === "1" && !yearIn(printed, year)) note = notes.fromHost || "";
+  else if (!yearIn(printed, year)) note = new RegExp(`(?<!\\d)${year.slice(2)}(?!\\d)`).test(printed) ? notes.short || "" : notes.notPrinted || "";
+  if (!note) return html;
+  const at = html.search(new RegExp(`(?<!\\d)${year}(?!\\d)`));
+  return `${html.slice(0, at)}<span class="derived" title="${escapeHtml(note)}">${year}</span>${html.slice(at + 4)}`;
+}
 
 /** Journal and monograph titles (and their subtitles) are italic; an article or chapter title and subtitle stay roman. */
 export function citationHtml(
@@ -433,7 +477,7 @@ export function foldQuery(query: string): string {
   return query.normalize("NFD").replace(/\p{M}/gu, "");
 }
 
-export type SearchField = "all" | "author" | "title" | "host" | "series";
+export type SearchField = "all" | "author" | "title" | "host" | "series" | "publisher";
 
 /** One word of a query as an index word: whole (``tag_word_``, the index's closing "_") or, with ``prefix``, every word it begins. */
 function indexWord(tag: string, word: string, prefix: boolean): string {
@@ -470,6 +514,7 @@ export function fieldTag(field: SearchField, translations: boolean): string {
   if (field === "all") return translations ? "aw" : "og";
   if (field === "title") return translations ? "ti" : "ot";
   if (field === "author") return "au";
+  if (field === "publisher") return "pu";
   return field === "series" ? "se" : "in";
 }
 

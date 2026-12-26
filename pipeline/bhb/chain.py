@@ -51,6 +51,7 @@ STEPS: tuple[Step, ...] = (
     Step("topicmap-layout", ("topicmap", "layout"), "about 5 minutes", map_only=True),
     Step("topicmap-names", ("topicmap", "names"), "the local model, about two hours; --remote-names: OpenRouter, minutes", map_only=True),
     Step("topicmap-apply", ("topicmap", "apply")),
+    Step("display", ("display", "apply"), "the line composed from the fields, after every step that changes them"),
     Step("compare", ("compare",), "with the data on the site; stops the chain when something went missing"),
     Step("release", ("release",), "packs the dataset; publishes nothing"),
 )

@@ -29,7 +29,8 @@
     "author": "Auteur",
     "title": "Titre",
     "host": "Revue ou livre",
-    "series": "Collection"
+    "series": "Collection",
+    "publisher": "Éditeur"
   },
   "theme": "Thème",
   "language": "Langue",
@@ -166,7 +167,8 @@
       "paragraphs": [
         "Une recherche trouve les notices qui contiennent chacun des mots saisis, où qu’ils figurent : dans la référence, les noms, la revue ou la rubrique. Les mots courts comme <em>de</em>, <em>van</em>, <em>la</em> ou <em>of</em> sont facultatifs : les notices qui contiennent tous les mots viennent d’abord, puis celles où seuls ces mots manquent. Une recherche par auteur les conserve, car ils font partie du nom de famille.",
         "Ensuite, <em>Pertinence</em> place en tête les notices où vos mots sont rares dans l’ensemble de la bibliographie et fréquents dans la notice elle-même. La longueur de la notice compte un peu. Un nom cherché dans tout le texte donne d’abord les publications qu’une personne de ce nom a écrites ou éditées, quand elles forment une bonne part des résultats. C’est un ordre statistique, non un jugement d’importance : vous pouvez aussi trier les résultats par année de publication, par volume de la bibliographie, par auteur ou par titre.",
-        "Les noms sont comparés tels qu’ils sont imprimés. Les homonymes ne sont pas distingués et les graphies différentes d’un même nom ne sont pas réunies : essayez donc les variantes que vous connaissez."
+        "Les noms sont comparés tels qu’ils sont imprimés. Les homonymes ne sont pas distingués et les graphies différentes d’un même nom ne sont pas réunies : essayez donc les variantes que vous connaissez.",
+        "Recherche avec opérateurs : mettez une expression entre guillemets (<em>\"suffrage des femmes\"</em>) pour trouver ses mots dans cet ordre ; écrivez OU entre des alternatives (<em>vrouwenkiesrecht OU \"suffrage féminin\"</em>) et SAUF ou un tiret devant un mot à exclure (<em>Congo SAUF Rwanda</em>, <em>Congo -Rwanda</em>). Les opérateurs s’écrivent en majuscules, aussi en néerlandais (OF, NIET) ou en anglais (OR, NOT). Une expression est cherchée dans le texte de la notice même, pas dans les traductions automatiques."
       ]
     },
     {
@@ -332,5 +334,12 @@
   "searchAllText": "Chercher « {q} » dans tout le texte",
   "nameVariants": "Ce nom s’écrit ici de plusieurs façons :",
   "alsoListed": "Aussi ailleurs dans la Bibliographie",
-  "alsoListedNote": "La même publication, imprimée à nouveau dans un autre volume de la Bibliographie ou sous une autre rubrique du même volume, est réunie ici en une seule notice."
+  "alsoListedNote": "La même publication, imprimée à nouveau dans un autre volume de la Bibliographie ou sous une autre rubrique du même volume, est réunie ici en une seule notice.",
+  "phraseChecked": "L’expression exacte a été vérifiée dans les {checked} premières des {total} notices qui contiennent tous ses mots ; celles qui la contiennent viennent en tête, les autres suivent sans vérification. Plus de mots ou un filtre rendent la liste exacte.",
+  "placeOriginLabel": "Origine des lieux",
+  "placeOriginBoth": "Tous les lieux",
+  "placeOriginIndex": "De l’index des lieux (1993–2007)",
+  "placeOriginTitle": "Proposés d’après les titres",
+  "placeOriginChip": "Origine :",
+  "composedNote": "Composée à partir des champs de cette notice, pour qu’elle se lise seule (p. ex. la revue d’un « Ibid. »). La notice telle qu’imprimée figure sur la page de la notice."
 }

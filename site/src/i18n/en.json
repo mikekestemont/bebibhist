@@ -29,7 +29,8 @@
     "author": "Author",
     "title": "Title",
     "host": "Journal / book",
-    "series": "Series"
+    "series": "Series",
+    "publisher": "Publisher"
   },
   "theme": "Theme",
   "language": "Language",
@@ -166,7 +167,8 @@
       "paragraphs": [
         "A search finds the entries that contain every word you type, wherever it occurs: in the citation, the names, the journal or the heading. Short words such as <em>de</em>, <em>van</em>, <em>la</em> or <em>of</em> are optional: the entries with every word come first, then the entries that miss only such words. A search for an author keeps them, because they belong to the surname.",
         "Within that, <em>Relevance</em> puts first the entries in which your words are rare in the bibliography as a whole and occur often in the entry itself. The length of an entry counts a little. A name searched in all text first lists the publications that someone of that name wrote or edited, when they are a fair share of the results. This is a statistical order, not a judgement of importance: you can sort the results by publication year, by volume of the bibliography, by author or by title instead.",
-        "Names are matched as they are printed. Namesakes are not told apart, and different spellings of one name are not joined, so try the variants you know."
+        "Names are matched as they are printed. Namesakes are not told apart, and different spellings of one name are not joined, so try the variants you know.",
+        "Search syntax: put a phrase between quotes (<em>\"suffrage des femmes\"</em>) to find its words in that order; write OR between alternatives (<em>vrouwenkiesrecht OR \"suffrage féminin\"</em>) and NOT or a minus sign before a word to leave out (<em>Congo NOT Rwanda</em>, <em>Congo -Rwanda</em>). Operators are written in capitals, also in Dutch (OF, NIET) or French (OU, SAUF). A phrase is searched in the entry's own text, not in the machine translations."
       ]
     },
     {
@@ -332,5 +334,12 @@
   "searchAllText": "Search all text for “{q}”",
   "nameVariants": "This name is written in more than one way here:",
   "alsoListed": "Also listed elsewhere in the Bibliography",
-  "alsoListedNote": "The same publication, printed again in another volume of the Bibliography or under another heading of the same volume, is shown here as one record."
+  "alsoListedNote": "The same publication, printed again in another volume of the Bibliography or under another heading of the same volume, is shown here as one record.",
+  "phraseChecked": "The exact phrase was checked in the first {checked} of the {total} entries with all its words; those with the phrase come first, the rest follow unchecked. More words or a filter make the list exact.",
+  "placeOriginLabel": "Origin of the places",
+  "placeOriginBoth": "All places",
+  "placeOriginIndex": "From the place index (1993–2007)",
+  "placeOriginTitle": "Suggested from the titles",
+  "placeOriginChip": "Origin:",
+  "composedNote": "Composed from this entry's fields, so that it reads on its own (e.g. the journal of an 'Ibid.'). The entry as printed is on the entry's page."
 }

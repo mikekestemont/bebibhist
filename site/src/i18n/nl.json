@@ -29,7 +29,8 @@
     "author": "Auteur",
     "title": "Titel",
     "host": "Tijdschrift of boek",
-    "series": "Reeks"
+    "series": "Reeks",
+    "publisher": "Uitgever"
   },
   "theme": "Thema",
   "language": "Taal",
@@ -166,7 +167,8 @@
       "paragraphs": [
         "Een zoekopdracht vindt de vermeldingen die elk woord bevatten dat u typt, waar het ook staat: in de bibliografische beschrijving, de namen, het tijdschrift of de rubriek. Korte woorden zoals <em>de</em>, <em>van</em>, <em>la</em> of <em>of</em> zijn facultatief: eerst komen de vermeldingen met alle woorden, daarna die waarin alleen zulke woorden ontbreken. Bij een zoekopdracht op auteur blijven ze behouden, omdat ze tot de familienaam behoren.",
         "Daarbinnen zet <em>Relevantie</em> de vermeldingen vooraan waarin uw woorden zeldzaam zijn in de hele bibliografie en vaak voorkomen in de vermelding zelf. De lengte van een vermelding telt een beetje mee. Een naam die u in alle tekst zoekt, geeft eerst de publicaties die iemand met die naam schreef of uitgaf, als die een flink deel van de resultaten zijn. Dit is een statistische volgorde, geen oordeel over het belang: u kunt de resultaten ook ordenen op jaar van verschijnen, op jaargang van de bibliografie, op auteur of op titel.",
-        "Namen worden vergeleken zoals ze gedrukt zijn. Naamgenoten worden niet onderscheiden en verschillende spellingen van één naam niet samengevoegd; probeer dus de varianten die u kent."
+        "Namen worden vergeleken zoals ze gedrukt zijn. Naamgenoten worden niet onderscheiden en verschillende spellingen van één naam niet samengevoegd; probeer dus de varianten die u kent.",
+        "Zoeken met tekens: zet een woordgroep tussen aanhalingstekens (<em>\"suffrage des femmes\"</em>) om de woorden in die volgorde te vinden; schrijf OF tussen alternatieven (<em>vrouwenkiesrecht OF \"suffrage féminin\"</em>) en NIET of een minteken voor een woord dat niet mag voorkomen (<em>Congo NIET Rwanda</em>, <em>Congo -Rwanda</em>). De operatoren staan in hoofdletters, ook in het Frans (OU, SAUF) of Engels (OR, NOT). Een woordgroep wordt gezocht in de tekst van de vermelding zelf, niet in de machinevertalingen."
       ]
     },
     {
@@ -332,5 +334,12 @@
   "searchAllText": "“{q}” zoeken in alle tekst",
   "nameVariants": "Deze naam wordt hier op meer dan één manier geschreven:",
   "alsoListed": "Ook elders in de Bibliografie",
-  "alsoListedNote": "Dezelfde publicatie, nog eens opgenomen in een ander volume van de Bibliografie of onder een andere rubriek van hetzelfde volume, staat hier als één beschrijving."
+  "alsoListedNote": "Dezelfde publicatie, nog eens opgenomen in een ander volume van de Bibliografie of onder een andere rubriek van hetzelfde volume, staat hier als één beschrijving.",
+  "phraseChecked": "De exacte woordgroep is nagekeken in de eerste {checked} van de {total} vermeldingen met al haar woorden; die met de woordgroep staan bovenaan, de overige volgen ongecontroleerd. Meer woorden of een filter maken de lijst exact.",
+  "placeOriginLabel": "Herkomst van de plaatsen",
+  "placeOriginBoth": "Alle plaatsen",
+  "placeOriginIndex": "Uit de plaatsnamenindex (1993–2007)",
+  "placeOriginTitle": "Voorgesteld uit de titels",
+  "placeOriginChip": "Herkomst:",
+  "composedNote": "Opgebouwd uit de velden van deze beschrijving, zodat ze op zichzelf leesbaar is (bv. het tijdschrift voor ‘Ibid.’). De vermelding zoals gedrukt staat op de pagina van de vermelding."
 }
