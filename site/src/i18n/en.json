@@ -167,8 +167,16 @@
       "paragraphs": [
         "A search finds the entries that contain every word you type, wherever it occurs: in the citation, the names, the journal or the heading. Short words such as <em>de</em>, <em>van</em>, <em>la</em> or <em>of</em> are optional: the entries with every word come first, then the entries that miss only such words. A search for an author keeps them, because they belong to the surname.",
         "Within that, <em>Relevance</em> puts first the entries in which your words are rare in the bibliography as a whole and occur often in the entry itself. The length of an entry counts a little. A name searched in all text first lists the publications that someone of that name wrote or edited, when they are a fair share of the results. This is a statistical order, not a judgement of importance: you can sort the results by publication year, by volume of the bibliography, by author or by title instead.",
-        "Names are matched as they are printed. Namesakes are not told apart, and different spellings of one name are not joined, so try the variants you know.",
-        "Search syntax: put a phrase between quotes (<em>\"suffrage des femmes\"</em>) to find its words in that order; write OR between alternatives (<em>vrouwenkiesrecht OR \"suffrage féminin\"</em>) and NOT or a minus sign before a word to leave out (<em>Congo NOT Rwanda</em>, <em>Congo -Rwanda</em>). Operators are written in capitals, also in Dutch (OF, NIET) or French (OU, SAUF). A phrase is searched in the entry's own text, not in the machine translations."
+        "Names are matched as they are printed. Namesakes are not told apart, and different spellings of one name are not joined, so try the variants you know."
+      ]
+    },
+    {
+      "title": "Searching with quotes and operators",
+      "paragraphs": [
+        "Without signs, a search finds the entries that hold all your words, in any order. Put words between quotes to search them as a phrase: <em>\"suffrage des femmes\"</em> finds only entries in which those words follow each other, in that order, and not <em>femmes … suffrage</em>. Straight and curly quotes and « » all work. Capitals, accents and punctuation do not count: <em>\"België en Congo\"</em> also finds <em>Belgie, en Congo</em>.",
+        "A phrase is searched in the entry's own text: the description, the title, the journal or book, the series. Not in the machine translations of the titles, so a phrase in another language finds only titles in that language. If you choose a field (for example <em>Title</em>), the phrase must be in that field.",
+        "For a common phrase, the site checks the order in the first 200 entries that hold all its words. Those with the phrase come first, the rest follow unchecked, and a note above the results says so. The number of results is then that of the entries with all the words.",
+        "Operators in capitals combine searches. OR between alternatives finds either: <em>\"women's suffrage\" OR vrouwenkiesrecht OR \"suffrage féminin\"</em>. NOT or a minus sign leaves out entries with a word: <em>Congo NOT Rwanda</em> or <em>Congo -Rwanda</em>; it applies to the whole search, also after an OR. AND is allowed but changes nothing: all words are already required. The operators work in the three languages (OR/OF/OU, NOT/NIET/SAUF, AND/EN/ET). In lower case, <em>or</em>, <em>of</em> and <em>et</em> are ordinary words."
       ]
     },
     {
